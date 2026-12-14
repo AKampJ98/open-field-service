@@ -47,7 +47,7 @@ const TABLES = [
   { table: "ofs_bookableresource", criteria: 3, filter: fetch("ofs_bookableresource", `<filter type="and">${active}<condition attribute="ofs_userid" operator="eq-userid" /></filter>`) },
   related("ofs_resourcerequirement"),
   ...["ofs_bookingstatus", "ofs_bookingsetupmetadata", "ofs_priority", "ofs_workordertype", "ofs_workordersubstatus", "ofs_incidenttype",
-    "ofs_incidenttypeproduct", "ofs_incidenttypeservice", "ofs_incidenttypeservicetask", "ofs_servicetasktype", "ofs_product", "ofs_uom", "ofs_uomschedule",
+    "ofs_incidenttypeproduct", "ofs_incidenttypeservice", "ofs_incidenttypeservicetask", "ofs_servicetasktype", "ofs_product", "ofs_uom", "ofs_uomschedule", "ofs_warehouse",
     "ofs_inspection", "ofs_inspectiondefinition"].map(activeRows),
 ];
 

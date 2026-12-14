@@ -913,6 +913,31 @@ const SCENARIOS = {
     await expectError("a crew with no one on it that day can't be booked", () => bookCrew(empty, monday, 1), "No one is on");
     await expectError("only a crew can be booked as a crew", () => bookCrew(carl, monday, 1), "isn't a crew");
   },
+
+  async warehouses(d) {
+    console.log("Warehouses (D50, BL08.14)");
+    const van = await create("ofs_warehouse", { ofs_name: "OFS TEST Van 1" });
+    const depot = await create("ofs_warehouse", { ofs_name: "OFS TEST Main depot" });
+    await update("ofs_bookableresource", d.resource, await b("ofs_bookableresource", "ofs_warehouse", van));
+    const wo = await newWorkOrder(d);
+    const req = await primaryRequirement(wo);
+    const annaBooking = await newBooking(d, req.ofs_resourcerequirementid, d.resource, 8);
+    const benBooking = await newBooking(d, req.ofs_resourcerequirementid, d.resource2, 10);
+    const line = async (name, extra = {}) => create("ofs_workorderproduct", { ofs_name: name, ofs_quantity: 1, ofs_linestatus: LINE.Used,
+      ...(await b("ofs_workorderproduct", "ofs_workorder", wo)), ...(await b("ofs_workorderproduct", "ofs_product", d.product)), ...(await b("ofs_workorderproduct", "ofs_unit", d.each)), ...extra });
+    const warehouseOf = async (id) => (await read("ofs_workorderproduct", id, "_ofs_warehouse_value"))[lk("ofs_warehouse")] ?? null;
+    const onAnna = await line("On Anna's booking", await b("ofs_workorderproduct", "ofs_booking", annaBooking));
+    check("a line added on a booking gets the booked resource's default warehouse (BL08.14)", await warehouseOf(onAnna), van);
+    const chosen = await line("Chosen warehouse", { ...(await b("ofs_workorderproduct", "ofs_booking", annaBooking)), ...(await b("ofs_workorderproduct", "ofs_warehouse", depot)) });
+    check("a warehouse chosen on the line is kept (BL08.14)", await warehouseOf(chosen), depot);
+    const onBen = await line("On Ben's booking", await b("ofs_workorderproduct", "ofs_booking", benBooking));
+    check("a resource without a default warehouse leaves it empty (BL08.14)", await warehouseOf(onBen), null);
+    const noBooking = await line("Without a booking");
+    check("a line without a booking gets no warehouse (BL08.14)", await warehouseOf(noBooking), null);
+    let blocked = false;
+    try { await del(`${await entitySet("ofs_warehouse")}(${van})`); } catch { blocked = true; }
+    check("a warehouse used by a work order product can't be deleted (Restrict, D50)", blocked, true);
+  },
 };
 
 // ---------------- Cleanup ----------------

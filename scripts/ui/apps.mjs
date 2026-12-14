@@ -35,7 +35,7 @@ export const APPS = [
         { title: "Inspections", items: [list("ofs_workorderservicetask", "Inspections", "Inspections"), sub("ofs_inspection", "Inspection Templates")] },
         { title: "Territories", items: [sub("territory", "Territories"), sub("ofs_postalcode", "Postal Codes")] },
         { title: "Scheduling", items: [sub("ofs_bookingstatus", "Booking Statuses"), sub("ofs_requirementstatus", "Requirement Statuses"), sub("ofs_bookingsetupmetadata", "Booking Setup Metadata")] },
-        { title: "Products", items: [sub("ofs_product", "Products"), sub("ofs_uomschedule", "Unit Groups"), sub("ofs_uom", "Units")] },
+        { title: "Products", items: [sub("ofs_product", "Products"), sub("ofs_uomschedule", "Unit Groups"), sub("ofs_uom", "Units"), sub("ofs_warehouse", "Warehouses")] },
         { title: "Agreements", items: [sub("ofs_fieldservicesetting", "Field Service Settings"), sub("ofs_agreementsubstatus", "Agreement Substatuses")] },
       ] },
     ],
@@ -63,7 +63,7 @@ export const APPS = [
     extraTables: ["ofs_workorderincident", "ofs_workorderproduct", "ofs_workorderservice", "ofs_workorderservicetask", "ofs_resourcerequirement",
       "ofs_bookableresource", "ofs_bookingstatus", "ofs_bookingsetupmetadata", "ofs_priority", "ofs_workordertype", "ofs_workordersubstatus",
       "ofs_incidenttype", "ofs_incidenttypeproduct", "ofs_incidenttypeservice", "ofs_incidenttypeservicetask", "ofs_servicetasktype",
-      "ofs_product", "ofs_uom", "ofs_uomschedule", "contact", "annotation",
+      "ofs_product", "ofs_uom", "ofs_uomschedule", "ofs_warehouse", "contact", "annotation",
       "ofs_inspection", "ofs_inspectiondefinition", "ofs_inspectionresponse", "ofs_inspectionattachment"],
     // SR08: technicians get the phone-friendly forms.
     forms: { ofs_workorder: ["Technician", ...BOOKING_FORMS], ofs_bookableresourcebooking: ["Technician"] },

@@ -58,6 +58,8 @@ export const VIEW_COLUMNS = {
   ofs_postalcode: { cols: ["ofs_name", "ofs_country", "ofs_serviceterritory"], find: ["ofs_name"] },
   ofs_requirementresourcepreference: { cols: ["ofs_name", "ofs_bookableresource", "ofs_account", "ofs_workorder"] },
   ofs_bookableresourcegroup: { cols: ["ofs_name", "ofs_parentresource", "ofs_childresource", "ofs_crewmembertype", "ofs_fromdate", "ofs_todate"] },
+  // Warehouses (D50)
+  ofs_warehouse: { cols: ["ofs_name", "ofs_description"] },
   // Inspections (D42)
   ofs_inspection: { cols: ["ofs_name", "ofs_state", "ofs_version", "ofs_publishedon", "modifiedon"] },
   ofs_inspectiondefinition: { cols: ["ofs_name", "ofs_version", "ofs_isdefault", "ofs_parentinspectionid", "createdon"] },

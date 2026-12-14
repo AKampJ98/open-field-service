@@ -35,6 +35,7 @@
     <AppModuleComponent type="1" schemaName="ofs_timeoffrequest" />
     <AppModuleComponent type="1" schemaName="ofs_uom" />
     <AppModuleComponent type="1" schemaName="ofs_uomschedule" />
+    <AppModuleComponent type="1" schemaName="ofs_warehouse" />
     <AppModuleComponent type="1" schemaName="ofs_workorder" />
     <AppModuleComponent type="1" schemaName="ofs_workorderincident" />
     <AppModuleComponent type="1" schemaName="ofs_workorderproduct" />

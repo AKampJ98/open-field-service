@@ -249,6 +249,11 @@
             <Title LCID="1033" Title="Units" />
           </Titles>
         </SubArea>
+        <SubArea Id="sub_products_ofs_warehouse" Entity="ofs_warehouse" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Warehouses" />
+          </Titles>
+        </SubArea>
       </Group>
       <Group Id="grp_settings_agreements" IsProfile="false">
         <Titles>

@@ -29,7 +29,7 @@ const SPECS: Record<Kind, Spec> = {
   tasks: { table: "ofs_workorderservicetask", label: "Service tasks", noun: "service task", plural: "service tasks",
     select: ["ofs_name", "_ofs_tasktype_value", "ofs_percentcomplete", "ofs_estimatedduration", "ofs_inspectionenabled", "_ofs_inspection_value", "ofs_lineorder", "createdon"] },
   products: { table: "ofs_workorderproduct", label: "Products", noun: "product", plural: "products", itemColumn: "_ofs_product_value", itemNav: "ofs_Product",
-    select: ["ofs_name", "_ofs_product_value", "ofs_quantity", "_ofs_unit_value", "ofs_linestatus", "ofs_unitamount", "ofs_totalamount", "ofs_lineorder", "createdon"] },
+    select: ["ofs_name", "_ofs_product_value", "ofs_quantity", "_ofs_unit_value", "ofs_linestatus", "ofs_unitamount", "ofs_totalamount", "ofs_lineorder", "createdon", "_ofs_warehouse_value"] },
   services: { table: "ofs_workorderservice", label: "Services", noun: "service", plural: "services", itemColumn: "_ofs_service_value", itemNav: "ofs_Service",
     select: ["ofs_name", "_ofs_service_value", "ofs_duration", "ofs_estimateduration", "_ofs_unit_value", "ofs_linestatus", "ofs_unitamount", "ofs_totalamount", "ofs_lineorder", "createdon"] },
 };
@@ -42,6 +42,8 @@ interface Line {
   /** A service's Estimate Duration; minutes is its Duration, the actual one. */
   estimate: number | null;
   quantity: number | null; unit: string; amount: number | null; itemId: string; edit: unknown;
+  /** A product's Warehouse, by name (D50); empty for services and tasks. */
+  warehouse: string;
   /** The line's currency symbol, read from its Unit Amount: Total Amount is a decimal formula column without one. */
   symbol: string;
 }
@@ -193,7 +195,7 @@ export class WorkOrderLines implements ComponentFramework.StandardControl<IInput
     // A line without a name shows its task type, product or service.
     const fallback = this.kind === "tasks" ? r[`_ofs_tasktype_value${FORMATTED}`] : r[`${this.spec.itemColumn}${FORMATTED}`];
     const name = String(r.ofs_name || fallback || `Unnamed ${this.spec.noun}`);
-    const base = { id, name, edit: this.edit ? r[this.edit.column] : undefined, itemId: "", quantity: null, unit: "", amount: null, minutes: null, estimate: null, inspection: false, done: false, symbol: "" };
+    const base = { id, name, edit: this.edit ? r[this.edit.column] : undefined, itemId: "", quantity: null, unit: "", warehouse: "", amount: null, minutes: null, estimate: null, inspection: false, done: false, symbol: "" };
     if (this.kind === "tasks") {
       return { ...base, done: isDone(num(r.ofs_percentcomplete)), inspection: r.ofs_inspectionenabled === true || !!r._ofs_inspection_value, minutes: num(r.ofs_estimatedduration) };
     }
@@ -205,6 +207,7 @@ export class WorkOrderLines implements ComponentFramework.StandardControl<IInput
       minutes: num(r.ofs_duration),
       estimate: num(r.ofs_estimateduration),
       unit: String(r[`_ofs_unit_value${FORMATTED}`] ?? ""),
+      warehouse: String(r[`_ofs_warehouse_value${FORMATTED}`] ?? ""),
       amount: num(r.ofs_totalamount),
       symbol: currencySymbol(r[`ofs_unitamount${FORMATTED}`]),
     };
@@ -467,6 +470,7 @@ export class WorkOrderLines implements ComponentFramework.StandardControl<IInput
       // A used service also shows its estimate, beside the actual duration it is changed to.
       const extra = [
         this.kind === "services" && line.done && line.estimate !== null ? `est. ${durationText(line.estimate)}` : "",
+        line.warehouse ? `from ${line.warehouse}` : "", // D50: the product's warehouse
         line.amount !== null ? this.money(line.amount, line.symbol) : "",
       ].filter(Boolean);
       if (extra.length) v.meta.append(el("span", "ofs-wol-meta-text", extra.join(" · ")));

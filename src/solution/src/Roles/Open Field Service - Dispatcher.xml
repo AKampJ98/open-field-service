@@ -84,6 +84,7 @@
     <RolePrivilege name="prvAppendToofs_TimeOffRequest" level="Global" />
     <RolePrivilege name="prvAppendToofs_uom" level="Global" />
     <RolePrivilege name="prvAppendToofs_uomschedule" level="Global" />
+    <RolePrivilege name="prvAppendToofs_Warehouse" level="Global" />
     <RolePrivilege name="prvAppendToofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvAppendToofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvAppendToofs_WorkOrder" level="Global" />
@@ -206,6 +207,7 @@
     <RolePrivilege name="prvReadofs_TimeOffRequest" level="Global" />
     <RolePrivilege name="prvReadofs_uom" level="Global" />
     <RolePrivilege name="prvReadofs_uomschedule" level="Global" />
+    <RolePrivilege name="prvReadofs_Warehouse" level="Global" />
     <RolePrivilege name="prvReadofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvReadofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvReadofs_WorkOrder" level="Global" />

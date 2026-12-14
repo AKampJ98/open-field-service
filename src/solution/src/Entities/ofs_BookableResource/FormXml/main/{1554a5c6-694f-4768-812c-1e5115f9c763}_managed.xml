@@ -62,6 +62,12 @@
                       </cell>
                     </row>
                     <row>
+                      <cell id="{a9da43f1-49b0-5a4d-a891-1c341b3b7926}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_warehouse" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_warehouse" disabled="false" />
+                      </cell>
                       <cell id="{26004b35-183c-46a4-8cd1-f1c8ff03715c}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="" languagecode="1033" />

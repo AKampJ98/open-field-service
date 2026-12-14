@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="OpenFieldService" constructor="WorkOrderLines" version="1.0.5" display-name-key="Work Order Lines" description-key="Service tasks, products or services of a work order as a list for the technician: tick a task done or a line used, change a quantity, edit one chosen column, add several at once or scan a product, and open any row in a dialog (D49). Works offline." control-type="standard">
+  <control namespace="OpenFieldService" constructor="WorkOrderLines" version="1.0.6" display-name-key="Work Order Lines" description-key="Service tasks, products or services of a work order as a list for the technician: tick a task done or a line used, change a quantity, edit one chosen column, add several at once or scan a product, and open any row in a dialog (D49). Works offline." control-type="standard">
     <external-service-usage enabled="false" />
     <data-set name="lines" display-name-key="Lines" />
     <property name="kind" display-name-key="Lines" description-key="Which lines the subgrid holds." of-type="Enum" usage="input" required="true" default-value="tasks">

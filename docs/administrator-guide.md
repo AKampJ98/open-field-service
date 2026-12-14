@@ -86,6 +86,7 @@ All of these are in the back-office app's **Settings** and **Resources** areas.
 | Booking statuses and colours | Settings › Booking Statuses | The colour shows on the schedule board. Keep the five starting statuses: the logic relies on their Field Service Status. |
 | Work order types, incident types, priorities | Settings › Work Orders | Incident types bring their products, services, service tasks and characteristics to new work orders. |
 | Products, services and units | Settings › Products | Products of type Service are used as services on work orders. A product's Product ID is also its barcode value for scanning. |
+| Warehouses (optional) | Settings › Products › Warehouses | Places products are taken from, such as a depot or a van. Give a technician a default warehouse on their resource (General tab): products they add on their bookings get it, and it can be changed on the line. The technician sees it on each product in the list. Nothing is counted: stock stays in the ERP. |
 | Territories (optional) | Settings › Territories | Create territories, add each technician's territories on their resource (Territories and Crews tab), and optionally import postal codes for each territory. A new work order gets its territory from its postal code, otherwise from its customer's Service Territory (account form, Field Service tab). |
 | Crews (optional) | Resources › Crews | A crew is a resource of type Crew with a time zone. Plan who is on it in **Resources › Crew Planner**, or with the **Crew planner** button on the resource lists. |
 

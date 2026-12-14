@@ -56,6 +56,7 @@
     <RolePrivilege name="prvAppendofs_TimeOffRequest" level="Global" />
     <RolePrivilege name="prvAppendofs_uom" level="Global" />
     <RolePrivilege name="prvAppendofs_uomschedule" level="Global" />
+    <RolePrivilege name="prvAppendofs_Warehouse" level="Global" />
     <RolePrivilege name="prvAppendofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvAppendofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvAppendofs_WorkOrder" level="Global" />
@@ -118,6 +119,7 @@
     <RolePrivilege name="prvAppendToofs_TimeOffRequest" level="Global" />
     <RolePrivilege name="prvAppendToofs_uom" level="Global" />
     <RolePrivilege name="prvAppendToofs_uomschedule" level="Global" />
+    <RolePrivilege name="prvAppendToofs_Warehouse" level="Global" />
     <RolePrivilege name="prvAppendToofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvAppendToofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvAppendToofs_WorkOrder" level="Global" />
@@ -174,6 +176,7 @@
     <RolePrivilege name="prvAssignofs_ServiceTaskType" level="Global" />
     <RolePrivilege name="prvAssignofs_TimeEntry" level="Global" />
     <RolePrivilege name="prvAssignofs_TimeOffRequest" level="Global" />
+    <RolePrivilege name="prvAssignofs_Warehouse" level="Global" />
     <RolePrivilege name="prvAssignofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvAssignofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvAssignofs_WorkOrder" level="Global" />
@@ -235,6 +238,7 @@
     <RolePrivilege name="prvCreateofs_TimeOffRequest" level="Global" />
     <RolePrivilege name="prvCreateofs_uom" level="Global" />
     <RolePrivilege name="prvCreateofs_uomschedule" level="Global" />
+    <RolePrivilege name="prvCreateofs_Warehouse" level="Global" />
     <RolePrivilege name="prvCreateofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvCreateofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvCreateofs_WorkOrder" level="Global" />
@@ -299,6 +303,7 @@
     <RolePrivilege name="prvDeleteofs_TimeOffRequest" level="Global" />
     <RolePrivilege name="prvDeleteofs_uom" level="Global" />
     <RolePrivilege name="prvDeleteofs_uomschedule" level="Global" />
+    <RolePrivilege name="prvDeleteofs_Warehouse" level="Global" />
     <RolePrivilege name="prvDeleteofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvDeleteofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvDeleteofs_WorkOrder" level="Global" />
@@ -362,6 +367,7 @@
     <RolePrivilege name="prvReadofs_TimeOffRequest" level="Global" />
     <RolePrivilege name="prvReadofs_uom" level="Global" />
     <RolePrivilege name="prvReadofs_uomschedule" level="Global" />
+    <RolePrivilege name="prvReadofs_Warehouse" level="Global" />
     <RolePrivilege name="prvReadofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvReadofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvReadofs_WorkOrder" level="Global" />
@@ -421,6 +427,7 @@
     <RolePrivilege name="prvShareofs_ServiceTaskType" level="Global" />
     <RolePrivilege name="prvShareofs_TimeEntry" level="Global" />
     <RolePrivilege name="prvShareofs_TimeOffRequest" level="Global" />
+    <RolePrivilege name="prvShareofs_Warehouse" level="Global" />
     <RolePrivilege name="prvShareofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvShareofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvShareofs_WorkOrder" level="Global" />
@@ -482,6 +489,7 @@
     <RolePrivilege name="prvWriteofs_TimeOffRequest" level="Global" />
     <RolePrivilege name="prvWriteofs_uom" level="Global" />
     <RolePrivilege name="prvWriteofs_uomschedule" level="Global" />
+    <RolePrivilege name="prvWriteofs_Warehouse" level="Global" />
     <RolePrivilege name="prvWriteofs_WorkHourAssignment" level="Global" />
     <RolePrivilege name="prvWriteofs_WorkHourTemplate" level="Global" />
     <RolePrivilege name="prvWriteofs_WorkOrder" level="Global" />

@@ -223,6 +223,7 @@ export const TABLES = [
       lookup("ofs_contactid", "Contact", "contact", referential),
       lookup("ofs_accountid", "Account", "account", referential),
       whole("ofs_timezone", "Time Zone", { format: "TimeZone", min: -1500, max: 1500, ...REQUIRED }),
+      lookup("ofs_warehouse", "Warehouse", "ofs_warehouse", referential), // D50: the resource's default warehouse
     ],
   }),
   table({
@@ -279,6 +280,13 @@ export const TABLES = [
       text("ofs_country", "Country/Region", 80),
       lookup("ofs_serviceterritory", "Service Territory", "territory", cascadeDelete, REQUIRED),
     ],
+  }),
+
+  // ---------- Warehouses (D50) ----------
+  table({
+    name: "ofs_warehouse", display: "Warehouse", plural: "Warehouses",
+    description: "A place products are taken from, such as a depot or a technician's van: a resource's default warehouse and a work order product's (D50).",
+    columns: [memo("ofs_description", "Description", 2000)],
   }),
 
   // ---------- Preferred resources (D45) ----------
@@ -464,6 +472,7 @@ export const TABLES = [
       memo("ofs_description", "Description", 2000),
       whole("ofs_lineorder", "Line Order"),
       lookup("ofs_agreementbookingproduct", "Agreement Booking Product", "ofs_agreementbookingproduct", referential),
+      lookup("ofs_warehouse", "Warehouse", "ofs_warehouse", restrict), // D50
     ],
   }),
   table({

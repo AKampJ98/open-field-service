@@ -18,7 +18,7 @@ Depth: **Org** = organization, **User** = records the user owns or that are shar
 
 | Tables | Administrator | Dispatcher | Resource |
 | --- | --- | --- | --- |
-| Configuration: Work Order Type, Work Order Substatus, Incident Type and its product, service, service task and characteristic lines, Service Task Type, Booking Status, Booking Setup Metadata, Requirement Status, Priority, Bookable Resource Category, Characteristic, Product, Unit, Unit Group, Work Hour Template, Calendar Rule, Business Closure Calendar, Business Closure, Inspection Template, Inspection Template Version (D42), Territory, Resource Territory and Postal Code (D44) | Org CRWD | Org R | Org R |
+| Configuration: Work Order Type, Work Order Substatus, Incident Type and its product, service, service task and characteristic lines, Service Task Type, Booking Status, Booking Setup Metadata, Requirement Status, Priority, Bookable Resource Category, Characteristic, Product, Unit, Unit Group, Work Hour Template, Calendar Rule, Business Closure Calendar, Business Closure, Inspection Template, Inspection Template Version (D42), Territory, Resource Territory and Postal Code (D44), Warehouse (D50) | Org CRWD | Org R | Org R |
 | Customers and places: Account, Contact, Functional Location, Customer Asset | Org CRWD | Org CRW | Org R |
 | Work Order and Work Order Incident | Org CRWD | Org CRW | Org RW |
 | Work Order Product, Work Order Service, Work Order Service Task, work order notes | Org CRWD | Org CRW | User C, Org RW |

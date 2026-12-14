@@ -1,6 +1,6 @@
 # Technician mobile and offline profile
 
-**Accepted as the starting profile · project owner · 25 November 2026. Time Off Request added with D03 on 27 November 2026, inspections with D42 on 3 December 2026.** It holds the standard Field Service tables plus the ones our forms need offline, because a lookup works offline only when its table is in the profile. Administrators adjust tables, filters and sync intervals later in Power Apps, as they can with Microsoft's profile. Under D26, everything that works offline in the standard Field Service mobile app also works offline in ours. Technicians use the model-driven app in Power Apps mobile with an offline profile that mirrors Microsoft's **Field Service Mobile - Offline Profile**. [Set up the offline profile](https://learn.microsoft.com/en-us/dynamics365/field-service/mobile/set-up-offline-profile) · [Offline best practices and limitations](https://learn.microsoft.com/en-us/dynamics365/field-service/mobile/best-practices-limitations-offline-profile)
+**Accepted as the starting profile · project owner · 25 November 2026. Time Off Request added with D03 on 27 November 2026, inspections with D42 on 3 December 2026, Warehouse with D50 on 13 December 2026.** It holds the standard Field Service tables plus the ones our forms need offline, because a lookup works offline only when its table is in the profile. Administrators adjust tables, filters and sync intervals later in Power Apps, as they can with Microsoft's profile. Under D26, everything that works offline in the standard Field Service mobile app also works offline in ours. Technicians use the model-driven app in Power Apps mobile with an offline profile that mirrors Microsoft's **Field Service Mobile - Offline Profile**. [Set up the offline profile](https://learn.microsoft.com/en-us/dynamics365/field-service/mobile/set-up-offline-profile) · [Offline best practices and limitations](https://learn.microsoft.com/en-us/dynamics365/field-service/mobile/best-practices-limitations-offline-profile)
 
 ## Open Field Service Mobile - Offline Profile
 
@@ -14,7 +14,7 @@
 | Time Off Request | Requests for the user's own resource that end today or later, and new requests the user creates | Not listed. Technicians add their own time off in the app (D03). |
 | Account, Contact, Functional Location, Customer Asset | Related to those work orders and incidents | Not listed |
 | Bookable Resource, Resource Requirement | The user's own resource, and requirements related to the bookings | Not listed |
-| Booking Status, Booking Setup Metadata, Priority, Work Order Type, Work Order Substatus, Incident Type and its lines, Service Task Type, Product, Unit, Unit Group | Active rows | Not listed |
+| Booking Status, Booking Setup Metadata, Priority, Work Order Type, Work Order Substatus, Incident Type and its lines, Service Task Type, Product, Unit, Unit Group, Warehouse (D50) | Active rows | Not listed |
 | Inspection Template, Inspection Template Version | Active rows, so the checklist has its questions and a task added on the phone gets its template's version (D42, BL17.6) | Included in Microsoft's profile |
 | Inspection Response, Inspection Attachment and the attachments' notes | Related to the downloaded work order service tasks, so answers and photos work offline (BL17.6) | Included in Microsoft's profile |
 

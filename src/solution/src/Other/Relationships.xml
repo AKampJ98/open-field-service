@@ -43,6 +43,7 @@
   <EntityRelationship Name="business_unit_ofs_servicetasktype" />
   <EntityRelationship Name="business_unit_ofs_timeentry" />
   <EntityRelationship Name="business_unit_ofs_timeoffrequest" />
+  <EntityRelationship Name="business_unit_ofs_warehouse" />
   <EntityRelationship Name="business_unit_ofs_workhourassignment" />
   <EntityRelationship Name="business_unit_ofs_workhourtemplate" />
   <EntityRelationship Name="business_unit_ofs_workorder" />
@@ -149,6 +150,8 @@
   <EntityRelationship Name="lk_ofs_uom_modifiedby" />
   <EntityRelationship Name="lk_ofs_uomschedule_createdby" />
   <EntityRelationship Name="lk_ofs_uomschedule_modifiedby" />
+  <EntityRelationship Name="lk_ofs_warehouse_createdby" />
+  <EntityRelationship Name="lk_ofs_warehouse_modifiedby" />
   <EntityRelationship Name="lk_ofs_workhourassignment_createdby" />
   <EntityRelationship Name="lk_ofs_workhourassignment_modifiedby" />
   <EntityRelationship Name="lk_ofs_workhourtemplate_createdby" />
@@ -205,6 +208,7 @@
   <EntityRelationship Name="ofs_bookableresource_accountid" />
   <EntityRelationship Name="ofs_bookableresource_contactid" />
   <EntityRelationship Name="ofs_bookableresource_userid" />
+  <EntityRelationship Name="ofs_bookableresource_warehouse" />
   <EntityRelationship Name="ofs_bookableresourcebooking_bookingstatus" />
   <EntityRelationship Name="ofs_bookableresourcebooking_crew" />
   <EntityRelationship Name="ofs_bookableresourcebooking_resource" />
@@ -309,6 +313,7 @@
   <EntityRelationship Name="ofs_workorderproduct_customerasset" />
   <EntityRelationship Name="ofs_workorderproduct_product" />
   <EntityRelationship Name="ofs_workorderproduct_unit" />
+  <EntityRelationship Name="ofs_workorderproduct_warehouse" />
   <EntityRelationship Name="ofs_workorderproduct_workorder" />
   <EntityRelationship Name="ofs_workorderproduct_workorderincident" />
   <EntityRelationship Name="ofs_workorderservice_agreementbookingservice" />
@@ -377,6 +382,7 @@
   <EntityRelationship Name="owner_ofs_servicetasktype" />
   <EntityRelationship Name="owner_ofs_timeentry" />
   <EntityRelationship Name="owner_ofs_timeoffrequest" />
+  <EntityRelationship Name="owner_ofs_warehouse" />
   <EntityRelationship Name="owner_ofs_workhourassignment" />
   <EntityRelationship Name="owner_ofs_workhourtemplate" />
   <EntityRelationship Name="owner_ofs_workorder" />
@@ -428,6 +434,7 @@
   <EntityRelationship Name="team_ofs_servicetasktype" />
   <EntityRelationship Name="team_ofs_timeentry" />
   <EntityRelationship Name="team_ofs_timeoffrequest" />
+  <EntityRelationship Name="team_ofs_warehouse" />
   <EntityRelationship Name="team_ofs_workhourassignment" />
   <EntityRelationship Name="team_ofs_workhourtemplate" />
   <EntityRelationship Name="team_ofs_workorder" />
@@ -485,6 +492,7 @@
   <EntityRelationship Name="user_ofs_servicetasktype" />
   <EntityRelationship Name="user_ofs_timeentry" />
   <EntityRelationship Name="user_ofs_timeoffrequest" />
+  <EntityRelationship Name="user_ofs_warehouse" />
   <EntityRelationship Name="user_ofs_workhourassignment" />
   <EntityRelationship Name="user_ofs_workhourtemplate" />
   <EntityRelationship Name="user_ofs_workorder" />

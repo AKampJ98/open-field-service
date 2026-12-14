@@ -1,6 +1,6 @@
 # Work Order Product
 
-**Approved · project owner · 23 November 2026.**
+**Approved · project owner · 23 November 2026. Warehouse added with D50 · 13 December 2026.**
 
 ## A. General information
 
@@ -28,13 +28,14 @@ A product estimated for or used on a job, added directly or from an incident typ
 | Description | ofs_description | Multiline text, 2,000 | Optional | None | — | msdyn_description | Map | |
 | Line Order | ofs_lineorder | Whole number | Optional | Next number | — | msdyn_lineorder | Map | |
 | Agreement Booking Product | ofs_agreementbookingproduct | Lookup | Optional | Set when generated from an agreement (BL16.9) | ofs_agreementbookingproduct | msdyn_agreementbookingproduct | Map agreement line first | The agreement line it came from (D41). |
+| Warehouse | ofs_warehouse | Lookup | Optional | The booked resource's default warehouse, on create with a Booking (BL08.14) | ofs_warehouse | msdyn_warehouse | Map warehouse first | Where the product was taken from (D50). Can be changed on the line; no stock is kept or moved. Shown on product rows in the Work Order Lines control. A warehouse in use can't be deleted (Restrict, as in Field Service). |
 | Owner, Status | ownerid, statecode / statuscode | Standard | Yes | — | — | Same | Map | |
 
-Field Service columns not included: msdyn_pricelist (required in Field Service), msdyn_taxable (required), the other price and cost columns (msdyn_subtotal, msdyn_discountamount, msdyn_unitcost, msdyn_totalcost, msdyn_additionalcost, msdyn_commissioncosts and the estimate price and cost columns), msdyn_warehouse, msdyn_allocated, msdyn_entitlement, msdyn_disableentitlement, msdyn_purchaseorderreceiptproduct, msdyn_internaldescription. Dataverse adds Currency and Exchange Rate itself with the money columns.
+Field Service columns not included: msdyn_pricelist (required in Field Service), msdyn_taxable (required), the other price and cost columns (msdyn_subtotal, msdyn_discountamount, msdyn_unitcost, msdyn_totalcost, msdyn_additionalcost, msdyn_commissioncosts and the estimate price and cost columns), msdyn_allocated, msdyn_entitlement, msdyn_disableentitlement, msdyn_purchaseorderreceiptproduct, msdyn_internaldescription. Dataverse adds Currency and Exchange Rate itself with the money columns.
 
 ## C. Relationships
 
-Many lines per work order. Each line references one product and unit, and optionally the incident, asset and booking. Restrict deletion of a referenced product.
+Many lines per work order. Each line references one product and unit, and optionally the incident, asset, booking and [warehouse](ofs_warehouse.md) (D50). Restrict deletion of a referenced product.
 
 ## D. Choices and status values
 

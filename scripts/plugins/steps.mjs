@@ -60,6 +60,9 @@ export const STEPS = [
     images: [{ alias: "pre", type: "pre", attributes: INCIDENT_COLUMNS }] },
   { rule: "BL03.5-BL03.7", type: T("IncidentTemplateCopy"), message: "Create", entity: "ofs_workorderincident", stage: "postoperation", mode: "async" },
 
+  // Work order product warehouse (D50)
+  { rule: "BL08.14", type: T("WorkOrderProductWarehouse"), message: "Create", entity: "ofs_workorderproduct", stage: "preoperation" },
+
   // Work order service durations
   { rule: "BL04.2", type: T("WorkOrderServiceDuration"), message: "Create", entity: "ofs_workorderservice", stage: "postoperation",
     images: [{ alias: "post", type: "post", attributes: ["ofs_workorder"] }] },

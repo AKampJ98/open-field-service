@@ -1,6 +1,6 @@
 # Bookable Resource
 
-**Approved · project owner · 23 November 2026. Crew resource type, territories, crews and preferences accepted and built with D44–D46 · 4 December 2026.**
+**Approved · project owner · 23 November 2026. Crew resource type, territories, crews and preferences accepted and built with D44–D46 · 4 December 2026. Warehouse added with D50 · 13 December 2026.**
 
 ## A. General information
 
@@ -17,16 +17,19 @@ A person, organization, equipment item, facility, generic resource or crew that 
 | Contact | ofs_contactid | Lookup | Contact type | Selected contact | contact | contactid | Resolve contact | A subcontractor can be scheduled without a login. |
 | Account | ofs_accountid | Lookup | Account type | Selected account | account | accountid | Resolve account | Provider organization, independent of the customer receiving service. |
 | Time Zone | ofs_timezone | Whole number, time zone code | Yes | Owner's time zone | — | timezone | Map | The local time of the resource's work hours, time off and closures (D03). |
+| Warehouse | ofs_warehouse | Lookup | Optional | None | ofs_warehouse | msdyn_warehouse | Map warehouse first | The resource's default warehouse, where they get their parts (D50). A product line added on this resource's booking gets it ([BL08.14](../../03-business-logic/bl08-products-and-services.md)). Deleting the warehouse clears it. |
 | Owner | ownerid | Owner | Yes | Calling user or assigned team | systemuser / team | ownerid | Resolve | Administers the row. |
 | Status / Status Reason | statecode / statuscode | Standard choices | Yes | Active | — | statecode / statuscode | Map | Deactivated resources remain visible on historical visits. |
 
-Field Service columns not included: msdyn_organizationalunit (not in the first version, D25), calendarid (work hours come from [Work Hour Assignments](ofs_workhourassignment.md), D03), msdyn_displayonscheduleboard, msdyn_displayonscheduleassistant, msdyn_startlocation / msdyn_endlocation, msdyn_primaryemail, msdyn_hourlyrate, msdyn_warehouse, msdyn_latitude / msdyn_longitude, msdyn_targetutilization, msdyn_pooltype, msdyn_crewstrategy (no crew strategies, D46), msdyn_optimalcrewsize, msdyn_enableappointments, msdyn_enabledripscheduling. [Base reference](https://learn.microsoft.com/en-us/dynamics365/developer/reference/entities/bookableresource) · [Field Service extension](https://learn.microsoft.com/en-us/dynamics365/field-service/developer/reference/entities/bookableresource)
+Field Service columns not included: msdyn_organizationalunit (not in the first version, D25), calendarid (work hours come from [Work Hour Assignments](ofs_workhourassignment.md), D03), msdyn_displayonscheduleboard, msdyn_displayonscheduleassistant, msdyn_startlocation / msdyn_endlocation, msdyn_primaryemail, msdyn_hourlyrate, msdyn_latitude / msdyn_longitude, msdyn_targetutilization, msdyn_pooltype, msdyn_crewstrategy (no crew strategies, D46), msdyn_optimalcrewsize, msdyn_enableappointments, msdyn_enabledripscheduling. [Base reference](https://learn.microsoft.com/en-us/dynamics365/developer/reference/entities/bookableresource) · [Field Service extension](https://learn.microsoft.com/en-us/dynamics365/field-service/developer/reference/entities/bookableresource)
 
 ## C. Relationships
 
 User, Contact and Account resources reference their standard Dataverse identity. Populate only the identity for the selected type. Equipment, Facility and Generic have no identity lookup. A booking always points to the resource row. A resource follows work hour templates through [Work Hour Assignments](ofs_workhourassignment.md) and has [Time Off Requests](ofs_timeoffrequest.md) (D03). It holds categories through [Bookable Resource Category Assn](ofs_bookableresourcecategoryassn.md) (D33), and skills and certifications through [Bookable Resource Characteristic](ofs_bookableresourcecharacteristic.md) (D36). The logged-in person updating a booking is a separate security principal.
 
 Added with D44–D46: a resource is in territories through [Resource Territories](ofs_resourceterritory.md) (BL18); a crew has members, and a member belongs to crews, through [Bookable Resource Groups](ofs_bookableresourcegroup.md) (BL20); a resource can be a customer's or job's [preferred resource](ofs_requirementresourcepreference.md) (BL19), which restricts deleting it.
+
+Added with D50: a resource can have a default [Warehouse](ofs_warehouse.md).
 
 ## D. Choices and status values
 

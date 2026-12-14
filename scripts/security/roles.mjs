@@ -10,7 +10,8 @@ const CONFIG = ["ofs_workordertype", "ofs_workordersubstatus", "ofs_incidenttype
   "ofs_incidenttypeservicetask", "ofs_incidenttypecharacteristic", "ofs_servicetasktype", "ofs_bookingstatus", "ofs_bookingsetupmetadata",
   "ofs_requirementstatus", "ofs_priority", "ofs_bookableresourcecategory", "ofs_characteristic", "ofs_product", "ofs_uom", "ofs_uomschedule",
   "ofs_workhourtemplate", "ofs_calendarrule", "ofs_businessclosurecalendar", "ofs_businessclosure", "ofs_inspection", "ofs_inspectiondefinition",
-  "territory", "ofs_resourceterritory", "ofs_postalcode"]; // territories (D44): set up by administrators
+  "territory", "ofs_resourceterritory", "ofs_postalcode", // territories (D44): set up by administrators
+  "ofs_warehouse"]; // warehouses (D50): set up by administrators, read by everyone for the lookups
 
 // [tables, administrator, dispatcher, resource]; each access is a string like "org:crwd" or "user:c,org:rw".
 const MATRIX = [

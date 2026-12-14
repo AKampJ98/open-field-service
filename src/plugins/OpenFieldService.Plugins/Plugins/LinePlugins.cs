@@ -109,6 +109,27 @@ namespace OpenFieldService.Plugins
     }
 
     /// <summary>
+    /// Work order product, before create (pre-operation). BL08.14: a line added on a booking with no
+    /// Warehouse gets the booked resource's default warehouse (D50, approved by the project owner).
+    /// </summary>
+    public class WorkOrderProductWarehouse : OfsPlugin
+    {
+        public WorkOrderProductWarehouse(string unsecure, string secure) : base(typeof(WorkOrderProductWarehouse)) { }
+
+        protected override void Execute(Run run)
+        {
+            var target = run.Context.Target();
+            if (target.Contains("ofs_warehouse")) return;
+            var bookingRef = target.GetAttributeValue<EntityReference>("ofs_booking");
+            if (bookingRef == null) return;
+            var resourceRef = run.System.Retrieve("ofs_bookableresourcebooking", bookingRef.Id, new ColumnSet("ofs_resource")).GetAttributeValue<EntityReference>("ofs_resource");
+            if (resourceRef == null) return;
+            var warehouse = run.System.Retrieve("ofs_bookableresource", resourceRef.Id, new ColumnSet("ofs_warehouse")).GetAttributeValue<EntityReference>("ofs_warehouse");
+            if (warehouse != null) target["ofs_warehouse"] = warehouse;
+        }
+    }
+
+    /// <summary>
     /// Work order service, after create, update and delete. BL04.2: the Estimate Duration of
     /// services counts towards the primary requirement's duration (BL03.10).
     /// </summary>

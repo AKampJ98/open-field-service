@@ -107,7 +107,7 @@ export const MAIN_FORMS = [
   {
     table: "ofs_workorderproduct", name: "Work Order Product",
     tabs: [tab("General", [
-      section("Product", 2, ["ofs_name", "ofs_workorder", "ofs_product", "ofs_linestatus", "ofs_unit", "ofs_workorderincident", "ofs_customerasset", "ofs_booking", "ofs_lineorder", "ofs_description"]),
+      section("Product", 2, ["ofs_name", "ofs_workorder", "ofs_product", "ofs_linestatus", "ofs_unit", "ofs_workorderincident", "ofs_customerasset", "ofs_booking", "ofs_warehouse", "ofs_lineorder", "ofs_description"]),
       section("Quantity and Price", 2, ["ofs_estimatequantity", "ofs_unitamount", "ofs_quantity", "ofs_discountpercent", "ofs_qtytobill", "ofs_totalamount"]),
     ])],
     libraries: [LINE_JS], onLoad: [{ fn: "OFS.WorkOrderLine.onLoad", lib: LINE_JS }],
@@ -174,7 +174,7 @@ export const MAIN_FORMS = [
   },
   {
     table: "ofs_bookableresource", name: "Bookable Resource",
-    tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_resourcetype", "ofs_userid", "ofs_contactid", "ofs_accountid", "ofs_timezone", "ownerid"])]),
+    tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_resourcetype", "ofs_userid", "ofs_contactid", "ofs_accountid", "ofs_timezone", "ofs_warehouse", "ownerid"])]),
       tab("Work Hours", [section("Work Hours Calendar", 1, [fieldControl("Work Hours Calendar", "ofs_timezone", "ofs_OpenFieldService.WorkHoursCalendar", "timeZone", 10)]),
         section("Work Hour Assignments", 1, [grid("Work Hour Assignments", "ofs_workhourassignment", "ofs_resource")]), section("Time Off", 1, [grid("Time Off Requests", "ofs_timeoffrequest", "ofs_resource")])]),
       tab("Categories and Characteristics", [section("Categories", 1, [grid("Resource Categories", "ofs_bookableresourcecategoryassn", "ofs_resource")]), section("Characteristics", 1, [grid("Characteristics", "ofs_bookableresourcecharacteristic", "ofs_resource")])]),
@@ -213,6 +213,8 @@ export const MAIN_FORMS = [
   { table: "ofs_product", name: "Product",
     tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_productnumber", "ofs_fieldserviceproducttype", "ofs_price", "ofs_defaultuomscheduleid", "ofs_defaultuomid", "ofs_quantitydecimal", "ofs_description"])])] },
   { table: "ofs_uomschedule", name: "Unit Group", tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_baseuomname", "ofs_description"]), section("Units", 1, [grid("Units", "ofs_uom", "ofs_uomscheduleid")])])] },
+  // Warehouses (D50)
+  { table: "ofs_warehouse", name: "Warehouse", tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_description", "ownerid"])])] },
   { table: "ofs_uom", name: "Unit", tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_uomscheduleid", "ofs_quantity", "ofs_baseuom", "ofs_isschedulebaseuom"])])] },
   { table: "ofs_workhourtemplate", name: "Work Hour Template",
     tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_repeateverydays", "ofs_cyclestart", "ofs_businessclosurecalendar", "ofs_description"]),
