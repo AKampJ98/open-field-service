@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="TimeOnly" version="1.0.3" display-name-key="Time Only" description-key="Shows a date and time column as a time of day only, for columns where only the time is used, such as Preferred Start Time (D41)." control-type="standard">
+    <external-service-usage enabled="false" />
+    <property name="value" display-name-key="Time" description-key="A time zone independent date and time column whose date is not used." of-type="DateAndTime.DateAndTime" usage="bound" required="true" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/TimeOnly.css" order="1" />
+    </resources>
+  </control>
+</manifest>

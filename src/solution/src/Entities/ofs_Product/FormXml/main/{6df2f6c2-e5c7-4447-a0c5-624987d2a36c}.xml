@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{6df2f6c2-e5c7-4447-a0c5-624987d2a36c}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{57b84a92-ac99-4c91-b3dc-5dc392e287a0}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{852251dd-6644-4394-b622-1436482bdeae}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{f2c0f9b4-1af0-4e81-adad-7127008a4758}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{8e368cc3-2905-4181-aa53-734080a641fd}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Product ID" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_productnumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_productnumber" disabled="false" uniqueid="{e8bc71dd-53ee-42de-9808-b91737f6c45f}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{22c62570-b28a-4587-b778-b5fa1dfa2f23}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Field Service Product Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_fieldserviceproducttype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_fieldserviceproducttype" disabled="false" />
+                      </cell>
+                      <cell id="{9ce587e6-2156-45bc-8616-b083450bfc51}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="List Price" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_price" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="ofs_price" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8a2eb11e-addd-4477-82e4-aa27c26c5f93}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Unit Group" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_defaultuomscheduleid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_defaultuomscheduleid" disabled="false" />
+                      </cell>
+                      <cell id="{814e88c4-f828-45f9-94e4-891203c473f2}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Default Unit" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_defaultuomid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_defaultuomid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2368c806-7367-4f95-a96d-f8376c576cbc}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Decimals Supported" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_quantitydecimal" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_quantitydecimal" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{babdc4be-02bd-4a42-a58f-cf3f4bfa2db5}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{e8bc71dd-53ee-42de-9808-b91737f6c45f}">
+          <customControl formFactor="1" name="MscrmControls.FieldControls.BarCodeScannerControl">
+            <parameters>
+              <value>ofs_productnumber</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.FieldControls.BarCodeScannerControl">
+            <parameters>
+              <value>ofs_productnumber</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Product" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Product main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

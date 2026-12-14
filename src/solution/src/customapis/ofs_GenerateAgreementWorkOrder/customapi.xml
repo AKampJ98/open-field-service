@@ -1,0 +1,20 @@
+<customapi uniquename="ofs_GenerateAgreementWorkOrder">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>1</bindingtype>
+  <boundentitylogicalname>ofs_agreementbookingdate</boundentitylogicalname>
+  <description default="Generates the work order of one Active booking date at once, as the Generate Work Order button does (BL16.11).">
+    <label description="Generates the work order of one Active booking date at once, as the Generate Work Order button does (BL16.11)." languagecode="1033" />
+  </description>
+  <displayname default="Generate Agreement Work Order">
+    <label description="Generate Agreement Work Order" languagecode="1033" />
+  </displayname>
+  <executeprivilegename>prvWriteofs_AgreementBookingDate</executeprivilegename>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Generate Agreement Work Order</name>
+  <plugintypeid>
+    <plugintypeexportkey>A3A7791B0A3FD6BAC990D2A58ECAA78603122F128F9CDA35D1307470250DDAB7</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

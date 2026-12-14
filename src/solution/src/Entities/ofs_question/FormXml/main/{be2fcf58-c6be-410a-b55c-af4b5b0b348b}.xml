@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{be2fcf58-c6be-410a-b55c-af4b5b0b348b}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{a88b822a-635a-4d2a-8a8a-c1d132cb1445}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{5e7051b7-736b-4910-b54e-b5c22f82ce02}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{020422bc-c527-4a14-a4c1-68755658527d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="true" />
+                      </cell>
+                      <cell id="{c602e3a0-83b6-4201-ad07-e391f23ddaaf}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Question Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_questiontype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_questiontype" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0c384d77-9980-4b00-85fb-af44db254207}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Question Text" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_questiontext" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_questiontext" disabled="true" />
+                      </cell>
+                      <cell id="{be320701-2a9d-42cb-b353-bfbaa7e901ec}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_order" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_order" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6df3716d-fe43-4331-b9a2-edb0b89cac1e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Inspection Template Version" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_inspectiondefinition" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_inspectiondefinition" disabled="true" />
+                      </cell>
+                      <cell id="{8931a1f5-7cef-4cc8-985c-0bccab9f16f1}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Inspection Template" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_inspection" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_inspection" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Inspection Question" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Inspection Question main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

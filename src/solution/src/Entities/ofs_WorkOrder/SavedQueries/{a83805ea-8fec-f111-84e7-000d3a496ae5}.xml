@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{a83805ea-8fec-f111-84e7-000d3a496ae5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_workorderid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_serviceaccount" width="125" />
+          <cell name="ofs_primaryincidenttype" width="125" />
+          <cell name="ofs_systemstatus" width="125" />
+          <cell name="ofs_city" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_workorder">
+          <attribute name="ofs_workorderid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_serviceaccount" />
+          <attribute name="ofs_primaryincidenttype" />
+          <attribute name="ofs_systemstatus" />
+          <attribute name="ofs_city" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="ofs_bookableresourcebooking" from="ofs_workorder" to="ofs_workorderid" alias="bk" link-type="any">
+            <filter>
+              <condition attribute="statecode" operator="eq" value="0" />
+            </filter>
+            <link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" alias="bres">
+              <filter>
+                <condition attribute="ofs_userid" operator="eq-userid" />
+              </filter>
+            </link-entity>
+          </link-entity>
+          <order attribute="ofs_name" descending="true" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="My Booked Work Orders" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Work orders the current user is booked on (BL11.2)." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

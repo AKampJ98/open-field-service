@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{9c7e955f-4934-44b8-9ff2-bc0efbc4f4f5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_summary" id="{ddc759e0-2808-4530-86db-331f9c4eb52e}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Summary" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_invoice" showlabel="true" showbar="false" locklevel="0" id="{28d281ee-577b-40b2-8743-ae70536b195a}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Invoice" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4156eea1-4ec5-498f-8d8e-067fc58ce886}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Invoice ID" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_invoicenumber" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_invoicenumber" disabled="false" />
+                      </cell>
+                      <cell id="{3aa23759-cf59-4348-99c6-6ab27ffae6c9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b95e4ea1-17f9-41d9-9eb9-cdd5c9389727}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Customer" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_customerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_customerid" disabled="false" />
+                      </cell>
+                      <cell id="{f50e86d7-fcd4-40dd-86cf-da2909ab253b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Work Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorder" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7d05ca95-9360-47f8-8715-3692f39f868f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Date Delivered" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_datedelivered" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_datedelivered" disabled="false" />
+                      </cell>
+                      <cell id="{c3d38104-10e1-4f8b-97b3-741485f94aa3}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e1a00064-b177-4b0b-a2e0-0417db9b12b1}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_invoice_products" showlabel="false" showbar="false" locklevel="0" id="{b0387dbe-248e-42bb-a2f8-c20e0515946b}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Invoice Products" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{db56dfc1-614c-4ce0-8aee-48e590011061}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Invoice Products" languagecode="1033" />
+                        </labels>
+                        <control id="grid_invoicedetail_invoiceid" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{6ea8cf04-7b8c-4ce2-b367-c0f732dc3c8d}">
+                          <parameters>
+                            <ViewId>{bd8c9422-a166-450e-93e1-43cb54064782}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_invoicedetail_invoiceid</RelationshipName>
+                            <TargetEntityType>ofs_invoicedetail</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{74df7b0e-0049-4bea-8e59-38168da80317}" celllabelposition="Top" columns="11" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{67f6c312-8b80-4993-b29f-74e4713a33a5}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Status Reason" languagecode="1033" />
+              </labels>
+              <control id="statuscode" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="statuscode" disabled="false" />
+            </cell>
+            <cell id="{f7173641-7754-4f44-a7db-295548b0eedc}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Customer" languagecode="1033" />
+              </labels>
+              <control id="ofs_customerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_customerid" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Invoice" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Invoice main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

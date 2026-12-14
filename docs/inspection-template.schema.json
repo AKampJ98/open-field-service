@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open Field Service inspection template",
+  "description": "The subset of SurveyJS JSON that Open Field Service inspection templates use (D42, BL17). Field Service stores its templates in the same format. Properties that aren't listed are allowed and kept. Names must be unique across the template; the designer and the server check that, and the rules' expressions, when a template is imported or published.",
+  "type": "object",
+  "required": ["pages"],
+  "properties": {
+    "title": { "$ref": "#/$defs/text" },
+    "description": { "$ref": "#/$defs/text" },
+    "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/page" } }
+  },
+  "$defs": {
+    "text": {
+      "description": "A text, or a text per language with a default.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object", "properties": { "default": { "type": "string" } }, "additionalProperties": { "type": "string" } }
+      ]
+    },
+    "name": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$", "description": "Letters, digits, - and _. The answer's key and the name rules refer to." },
+    "expression": { "type": "string", "description": "A SurveyJS expression, such as {doors_close} = 'No' or {row.ok} empty." },
+    "choice": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "number" },
+        { "type": "object", "required": ["value"], "properties": { "value": { "type": ["string", "number"] }, "text": { "$ref": "#/$defs/text" } } }
+      ]
+    },
+    "choices": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/choice" } },
+    "rules": {
+      "properties": {
+        "isRequired": { "type": "boolean" },
+        "visibleIf": { "$ref": "#/$defs/expression" },
+        "requiredIf": { "$ref": "#/$defs/expression" },
+        "enableIf": { "$ref": "#/$defs/expression" }
+      }
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "title": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" },
+        "visibleIf": { "$ref": "#/$defs/expression" },
+        "elements": { "type": "array", "items": { "$ref": "#/$defs/question" } }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["type", "name"],
+      "allOf": [{ "$ref": "#/$defs/rules" }],
+      "properties": {
+        "type": { "enum": ["text", "comment", "radiogroup", "dropdown", "checkbox", "file", "matrixdynamic"] },
+        "name": { "$ref": "#/$defs/name" },
+        "title": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" }
+      },
+      "oneOf": [
+        { "properties": { "type": { "const": "text" }, "inputType": { "enum": ["text", "number", "date", "datetime-local", "time"] }, "min": { "type": "number" }, "max": { "type": "number" }, "placeholder": { "$ref": "#/$defs/text" } } },
+        { "properties": { "type": { "const": "comment" }, "rows": { "type": "integer", "minimum": 1 } } },
+        { "required": ["choices"], "properties": { "type": { "enum": ["radiogroup", "dropdown", "checkbox"] }, "choices": { "$ref": "#/$defs/choices" } } },
+        { "properties": { "type": { "const": "file" }, "allowMultiple": { "type": "boolean" }, "acceptedTypes": { "type": "string" } } },
+        {
+          "required": ["columns"],
+          "properties": {
+            "type": { "const": "matrixdynamic" },
+            "columns": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/column" } },
+            "cellType": { "enum": ["text", "comment", "radiogroup", "dropdown", "checkbox"], "description": "The columns' type when a column has none. SurveyJS's default is dropdown." },
+            "choices": { "$ref": "#/$defs/choices", "description": "Choices for columns that have none of their own." },
+            "displayMode": { "enum": ["auto", "table", "list"], "description": "list shows each row as a block of fields, which suits phones." },
+            "rowCount": { "type": "integer", "minimum": 0 },
+            "minRowCount": { "type": "integer", "minimum": 0 },
+            "maxRowCount": { "type": "integer", "minimum": 1 },
+            "addRowText": { "$ref": "#/$defs/text" },
+            "removeRowText": { "$ref": "#/$defs/text" }
+          }
+        }
+      ]
+    },
+    "column": {
+      "type": "object",
+      "required": ["name"],
+      "allOf": [{ "$ref": "#/$defs/rules" }],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "title": { "$ref": "#/$defs/text" },
+        "cellType": { "enum": ["text", "comment", "radiogroup", "dropdown", "checkbox"] },
+        "inputType": { "enum": ["text", "number", "date", "datetime-local", "time"] },
+        "choices": { "$ref": "#/$defs/choices" }
+      }
+    }
+  }
+}

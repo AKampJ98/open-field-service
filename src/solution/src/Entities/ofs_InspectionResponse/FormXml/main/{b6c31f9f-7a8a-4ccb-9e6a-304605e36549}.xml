@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b6c31f9f-7a8a-4ccb-9e6a-304605e36549}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{20d61878-63d1-485b-9b78-515a385c175c}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{2a024f09-a044-4637-9f37-c55664312f07}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7399a829-f46e-471b-8c68-9e2500d7f2c2}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{c0175d0b-f692-4c7d-a3d9-afd8860799b0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Inspection Response Status" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_status" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_status" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3b2a0693-b2b7-4e44-aafe-cd219f25f683}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Inspection Template Version" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_inspectiondefinition" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_inspectiondefinition" disabled="true" />
+                      </cell>
+                      <cell id="{4b32b467-6bde-4d86-9ee6-29645db94c79}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_response_json_content" showlabel="true" showbar="false" locklevel="0" id="{ec0c5b29-3749-4e8d-81db-954cbab64ba0}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Response JSON Content" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{acac7cd8-dce6-4cf8-a2e3-c73535d0cd60}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Response JSON Content" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_responsejsoncontent" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_responsejsoncontent" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_attachments" showlabel="false" showbar="false" locklevel="0" id="{8a1667f7-2280-469e-892c-d5e1dfc3f3b1}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Attachments" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3c4234e4-95ca-441b-b3a9-7dd6027e4d18}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Attachments" languagecode="1033" />
+                        </labels>
+                        <control id="grid_inspectionattachment_inspectionresponseid" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{a3b4da82-eacc-4279-8dcf-b333c0b1325c}">
+                          <parameters>
+                            <ViewId>{be07a1e6-5441-4ea2-aa8d-ea425826d652}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_inspectionattachment_inspectionresponseid</RelationshipName>
+                            <TargetEntityType>ofs_inspectionattachment</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_answers" id="{c42df17c-e7ca-4cf7-b5d8-7fb3d4feba9e}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Answers" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_answers" showlabel="false" showbar="false" locklevel="0" id="{918393f6-4063-49b4-b944-0f39f0f82383}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Answers" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{62f732f7-e754-47d5-b97d-775339ea2ad5}" showlabel="true" rowspan="14" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Answers" languagecode="1033" />
+                        </labels>
+                        <control id="grid_questionresponse_inspectionresponseid" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{328313f4-4b3e-46d1-bb34-ed58d3eb817f}">
+                          <parameters>
+                            <ViewId>{e4ed224e-28e4-4202-8087-88390d49475a}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_questionresponse_inspectionresponseid</RelationshipName>
+                            <TargetEntityType>ofs_questionresponse</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Inspection Response" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Inspection Response main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

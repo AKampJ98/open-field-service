@@ -1,0 +1,495 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="ofs_timeofday" localizedName="Time of Day" description="15-minute times of day. Value = prefix × 10,000 + minutes after midnight (D03)." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Time of Day" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="15-minute times of day. Value = prefix × 10,000 + minutes after midnight (D03)." languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="583120000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="00:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120015" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="00:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120030" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="00:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120045" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="00:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120060" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="01:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120075" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="01:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120090" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="01:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120105" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="01:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120120" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="02:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120135" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="02:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120150" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="02:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120165" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="02:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120180" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="03:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120195" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="03:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120210" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="03:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120225" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="03:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120240" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="04:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120255" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="04:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120270" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="04:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120285" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="04:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120300" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="05:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120315" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="05:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120330" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="05:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120345" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="05:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120360" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="06:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120375" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="06:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120390" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="06:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120405" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="06:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120420" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="07:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120435" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="07:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120450" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="07:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120465" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="07:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120480" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="08:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120495" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="08:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120510" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="08:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120525" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="08:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120540" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="09:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120555" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="09:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120570" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="09:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120585" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="09:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120600" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="10:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120615" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="10:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120630" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="10:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120645" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="10:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120660" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="11:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120675" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="11:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120690" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="11:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120705" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="11:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120720" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="12:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120735" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="12:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120750" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="12:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120765" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="12:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120780" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="13:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120795" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="13:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120810" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="13:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120825" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="13:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120840" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="14:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120855" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="14:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120870" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="14:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120885" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="14:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120900" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="15:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120915" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="15:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120930" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="15:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120945" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="15:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120960" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="16:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120975" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="16:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120990" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="16:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121005" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="16:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121020" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="17:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121035" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="17:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121050" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="17:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121065" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="17:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121080" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="18:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121095" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="18:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121110" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="18:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121125" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="18:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121140" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="19:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121155" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="19:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121170" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="19:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121185" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="19:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121200" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="20:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121215" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="20:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121230" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="20:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121245" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="20:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121260" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="21:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121275" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="21:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121290" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="21:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121305" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="21:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121320" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="22:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121335" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="22:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121350" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="22:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121365" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="22:45" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121380" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="23:00" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121395" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="23:15" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121410" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="23:30" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583121425" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="23:45" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

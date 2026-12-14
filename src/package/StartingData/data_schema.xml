@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<entities>
+  <entity name="ofs_bookingstatus" displayname="Booking Status" primaryidfield="ofs_bookingstatusid" primarynamefield="ofs_name" disableplugins="false">
+    <fields>
+      <field displayname="Booking Status" name="ofs_bookingstatusid" type="guid" primaryKey="true" />
+      <field displayname="Name" name="ofs_name" type="string" customfield="true" />
+      <field displayname="Status" name="ofs_status" type="optionsetvalue" customfield="true" />
+      <field displayname="Field Service Status" name="ofs_fieldservicestatus" type="optionsetvalue" customfield="true" />
+      <field displayname="Status Completes Work Order" name="ofs_statuscompletesworkorder" type="bool" customfield="true" />
+      <field displayname="Status Color" name="ofs_statuscolor" type="string" customfield="true" />
+      <field displayname="Description" name="ofs_description" type="string" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="ofs_requirementstatus" displayname="Requirement Status" primaryidfield="ofs_requirementstatusid" primarynamefield="ofs_name" disableplugins="false">
+    <fields>
+      <field displayname="Requirement Status" name="ofs_requirementstatusid" type="guid" primaryKey="true" />
+      <field displayname="Name" name="ofs_name" type="string" customfield="true" />
+      <field displayname="Requirement Status" name="ofs_status" type="optionsetvalue" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="ofs_bookingsetupmetadata" displayname="Booking Setup Metadata" primaryidfield="ofs_bookingsetupmetadataid" primarynamefield="ofs_entitylogicalname" disableplugins="false">
+    <fields>
+      <field displayname="Booking Setup Metadata" name="ofs_bookingsetupmetadataid" type="guid" primaryKey="true" />
+      <field displayname="Entity Logical Name" name="ofs_entitylogicalname" type="string" customfield="true" />
+      <field displayname="Default Booking Committed Status" name="ofs_defaultbookingcommittedstatus" type="entityreference" lookupType="ofs_bookingstatus" customfield="true" />
+      <field displayname="Default Booking Canceled Status" name="ofs_defaultbookingcanceledstatus" type="entityreference" lookupType="ofs_bookingstatus" customfield="true" />
+      <field displayname="Default Booking Completed Status" name="ofs_defaultbookingcompletedstatus" type="entityreference" lookupType="ofs_bookingstatus" customfield="true" />
+      <field displayname="Default Requirement Active Status" name="ofs_defaultrequirementactivestatus" type="entityreference" lookupType="ofs_requirementstatus" customfield="true" />
+      <field displayname="Default Requirement Completed Status" name="ofs_defaultrequirementcompletedstatus" type="entityreference" lookupType="ofs_requirementstatus" customfield="true" />
+      <field displayname="Default Requirement Canceled Status" name="ofs_defaultrequirementcanceledstatus" type="entityreference" lookupType="ofs_requirementstatus" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="ofs_workhourtemplate" displayname="Work Hour Template" primaryidfield="ofs_workhourtemplateid" primarynamefield="ofs_name" disableplugins="false">
+    <fields>
+      <field displayname="Work Hour Template" name="ofs_workhourtemplateid" type="guid" primaryKey="true" />
+      <field displayname="Name" name="ofs_name" type="string" customfield="true" />
+      <field displayname="Description" name="ofs_description" type="string" customfield="true" />
+      <field displayname="Repeats Every (days)" name="ofs_repeateverydays" type="number" customfield="true" />
+      <field displayname="Cycle Start" name="ofs_cyclestart" type="datetime" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="ofs_calendarrule" displayname="Calendar Rule" primaryidfield="ofs_calendarruleid" primarynamefield="ofs_name" disableplugins="false">
+    <fields>
+      <field displayname="Calendar Rule" name="ofs_calendarruleid" type="guid" primaryKey="true" />
+      <field displayname="Name" name="ofs_name" type="string" customfield="true" />
+      <field displayname="Start Day" name="ofs_startday" type="number" customfield="true" />
+      <field displayname="End Day" name="ofs_endday" type="number" customfield="true" />
+      <field displayname="Start Time" name="ofs_starttime" type="optionsetvalue" customfield="true" />
+      <field displayname="End Time" name="ofs_endtime" type="optionsetvalue" customfield="true" />
+      <field displayname="Work Hour Template" name="ofs_workhourtemplate" type="entityreference" lookupType="ofs_workhourtemplate" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+  <entity name="ofs_fieldservicesetting" displayname="Field Service Setting" primaryidfield="ofs_fieldservicesettingid" primarynamefield="ofs_name" disableplugins="false">
+    <fields>
+      <field displayname="Field Service Setting" name="ofs_fieldservicesettingid" type="guid" primaryKey="true" />
+      <field displayname="Name" name="ofs_name" type="string" customfield="true" />
+      <field displayname="Generate Booking Dates X Months In Advance" name="ofs_generatebookingdatesxmonthsinadvance" type="number" customfield="true" />
+      <field displayname="Generate Agreement WO X Days In Advance" name="ofs_generateagreementwoxdaysinadvance" type="number" customfield="true" />
+      <field displayname="Agreement Record Generation Timing" name="ofs_agreementrecordgeneration" type="datetime" customfield="true" />
+      <field displayname="Auto Generate WO for Agreement Booking" name="ofs_autogeneratewoforagreementbooking" type="bool" customfield="true" />
+    </fields>
+    <relationships />
+  </entity>
+</entities>

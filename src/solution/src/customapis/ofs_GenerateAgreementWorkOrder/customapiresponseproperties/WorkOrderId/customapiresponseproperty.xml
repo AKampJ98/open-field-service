@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="WorkOrderId">
+  <description default="Work Order Id">
+    <label description="Work Order Id" languagecode="1033" />
+  </description>
+  <displayname default="Work Order Id">
+    <label description="Work Order Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Work Order Id</name>
+  <type>12</type>
+</customapiresponseproperty>

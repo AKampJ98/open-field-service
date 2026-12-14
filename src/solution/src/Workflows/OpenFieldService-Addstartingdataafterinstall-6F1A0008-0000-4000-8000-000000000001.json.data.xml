@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{6f1a0008-0000-4000-8000-000000000001}" Name="Open Field Service - Add starting data after install" Description="Adds the starting data when Open Field Service was imported without its package, by calling Set Up Open Field Service (ofs_SetUp), then switches itself off. Runs right after the import (D48)." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/OpenFieldService-Addstartingdataafterinstall-6F1A0008-0000-4000-8000-000000000001.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Open Field Service - Add starting data after install" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="Adds the starting data when Open Field Service was imported without its package, by calling Set Up Open Field Service (ofs_SetUp), then switches itself off. Runs right after the import (D48)." />
+  </Descriptions>
+</Workflow>

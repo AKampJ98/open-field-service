@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{b0cc8a26-315c-4096-a6d6-d74cf0404dc6}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_invoicedetailname" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_invoicedetailid">
+          <cell name="ofs_invoicedetailname" width="200" />
+          <cell name="ofs_lineitemnumber" width="125" />
+          <cell name="ofs_productid" width="125" />
+          <cell name="ofs_quantity" width="125" />
+          <cell name="ofs_uomid" width="125" />
+          <cell name="ofs_priceperunit" width="125" />
+          <cell name="ofs_extendedamount" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_invoicedetail">
+          <attribute name="ofs_invoicedetailid" />
+          <attribute name="ofs_invoicedetailname" />
+          <attribute name="ofs_lineitemnumber" />
+          <attribute name="ofs_productid" />
+          <attribute name="ofs_quantity" />
+          <attribute name="ofs_uomid" />
+          <attribute name="ofs_priceperunit" />
+          <attribute name="ofs_extendedamount" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <order attribute="ofs_invoicedetailname" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Invoice Products" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

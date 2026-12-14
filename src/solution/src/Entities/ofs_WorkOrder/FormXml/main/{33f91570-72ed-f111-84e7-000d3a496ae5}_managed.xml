@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{33f91570-72ed-f111-84e7-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_work_order" id="{77473dda-6b39-408f-bee9-fdc6360c30be}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Work Order" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_work_order" showlabel="true" showbar="false" locklevel="0" id="{864e08d8-b099-413c-ae82-e55024b3a298}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Work Order" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{45bf2a7d-dea4-413a-96bd-8968f8c3e5ce}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{3acbae52-fbc5-42d6-9644-862b544006be}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_serviceaccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_serviceaccount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{eb1ac330-81e4-4e36-93d2-feea772e69f9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workordertype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workordertype" disabled="false" />
+                      </cell>
+                      <cell id="{28c65cfa-468c-462f-8a9c-94041fe5f10c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_priority" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_priority" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a3f7ee19-4327-47bc-bb51-e3a09b5a1fe8}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_systemstatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_systemstatus" disabled="true" />
+                      </cell>
+                      <cell id="{077dc554-71e2-483e-b8a0-136562ddc715}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_substatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_substatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3c10bc2d-78f5-4405-a4d3-32d414bee988}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_primaryincidenttype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_primaryincidenttype" disabled="false" />
+                      </cell>
+                      <cell id="{f0dfd6dc-2267-4689-a3c2-bd2f400cb376}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_customerasset" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_customerasset" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{218a209c-a211-45f6-8920-12eeaf92deec}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workordersummary" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_workordersummary" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{335f1162-5256-4c0e-84a4-c38603890a8b}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_primaryincidentdescription" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_primaryincidentdescription" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_location" showlabel="true" showbar="false" locklevel="0" id="{38ea4480-f8ec-4ff2-be28-895ba6263e4c}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Location" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a55cfb1f-4fe3-4389-8bf8-ad45fbe44aab}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_functionallocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_functionallocation" disabled="false" />
+                      </cell>
+                      <cell id="{12803e14-2ea5-48de-a9cb-8e10491f0a2e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_address1" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_address1" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4c61b1a5-cf4f-4e08-9700-ac0dde79960b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_address2" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_address2" disabled="false" />
+                      </cell>
+                      <cell id="{ca7df62e-4f97-4e32-aeec-817a3e47ce27}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_address3" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_address3" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c7a595c9-4d38-4ba8-b394-516a9d5d959b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_city" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_city" disabled="false" />
+                      </cell>
+                      <cell id="{c23b095f-0145-49f1-b3be-062a919020f4}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_stateorprovince" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_stateorprovince" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f6feae62-6cb3-47f1-bcbb-d492e5303254}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_postalcode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_postalcode" disabled="false" />
+                      </cell>
+                      <cell id="{7d391519-0b31-4401-b87d-f27a213bfd8e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_country" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_country" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8af25424-bc98-4135-94e1-3006123e0031}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_latitude" classid="{0D2C745A-E5A8-4c8f-BA63-C6D3BB604660}" datafieldname="ofs_latitude" disabled="false" />
+                      </cell>
+                      <cell id="{a30807b0-a6f6-4f34-9961-7ea9becc738a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_longitude" classid="{0D2C745A-E5A8-4c8f-BA63-C6D3BB604660}" datafieldname="ofs_longitude" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{55818f21-e5a2-43cc-a585-50c0005df27d}" celllabelposition="Top" columns="11" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{6d8b19c9-3ddd-4d41-9fdb-66eb05f02d1f}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="ofs_systemstatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_systemstatus" disabled="true" />
+            </cell>
+            <cell id="{cd3bf2d5-ee70-4455-9133-36bb1da16f29}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="ofs_priority" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_priority" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <formLibraries>
+        <Library name="ofs_/scripts/workorder.js" libraryUniqueId="{a8ebd032-bc39-4ae7-a56e-9f4603d53265}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onLoad" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{b5d3aa33-998b-4145-8661-9108f3763b5e}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_workordertype">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onWorkOrderTypeChange" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{c39aa6eb-a3cd-4fe2-a699-5908e7f1903c}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_primaryincidenttype">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onPrimaryIncidentTypeChange" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{c7a3daf8-f0b2-43c1-aa4b-740e8cbeeac7}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_functionallocation">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onAddressSourceChange" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{d1666b23-2e3a-455d-9513-57123ed6e772}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_serviceaccount">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onAddressSourceChange" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{e5c65ff7-cb50-4eae-9ea6-6af93f73cf24}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions Order="2" FallbackForm="false">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Booking - Work Order" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="The work order's details on the booking form (form component, SR08)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

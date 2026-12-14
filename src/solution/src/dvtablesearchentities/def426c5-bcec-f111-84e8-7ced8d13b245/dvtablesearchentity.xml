@@ -1,0 +1,9 @@
+<dvtablesearchentity dvtablesearchentityid="def426c5-bcec-f111-84e8-7ced8d13b245">
+  <dvtablesearch>
+    <dvtablesearchid>f8d5acac-90ec-f111-84e8-7ced8d13b245</dvtablesearchid>
+  </dvtablesearch>
+  <entitylogicalname>ofs_workorderproduct</entitylogicalname>
+  <iscustomizable>1</iscustomizable>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</dvtablesearchentity>

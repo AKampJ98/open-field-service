@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="OFS BL16.8, BL16.9, BL16.10, BL16.12: AgreementBookingDateGenerate on Update of ofs_agreementbookingdate (postoperation, async)" SdkMessageProcessingStepId="{24d76e54-aaed-f111-84e7-000d3a496ae5}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>20bebb1b-ea3e-db11-86a7-000a3a5473e8</SdkMessageId>
+  <PluginTypeExportKey>C07D5954295D85EB42D5DC70596C44CB4F1806321D30EDE2E6FC594AC7CA5DD4</PluginTypeExportKey>
+  <PrimaryEntity>ofs_agreementbookingdate</PrimaryEntity>
+  <AsyncAutoDelete>1</AsyncAutoDelete>
+  <Description>BL16.8, BL16.9, BL16.10, BL16.12</Description>
+  <FilteringAttributes>ofs_processstartedon</FilteringAttributes>
+  <ImpersonatingUserIdName></ImpersonatingUserIdName>
+  <InvocationSource>1</InvocationSource>
+  <Mode>1</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>40</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages>
+    <SdkMessageProcessingStepImage Name="post">
+      <SdkMessageProcessingStepImageId>{27d76e54-aaed-f111-84e7-000d3a496ae5}</SdkMessageProcessingStepImageId>
+      <Attributes>ofs_processstartedon</Attributes>
+      <EntityAlias>post</EntityAlias>
+      <ImageType>1</ImageType>
+      <MessagePropertyName>Target</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+  </SdkMessageProcessingStepImages>
+</SdkMessageProcessingStep>

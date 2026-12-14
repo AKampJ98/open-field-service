@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="AgreementsExpired">
+  <description default="Agreements Expired">
+    <label description="Agreements Expired" languagecode="1033" />
+  </description>
+  <displayname default="Agreements Expired">
+    <label description="Agreements Expired" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Agreements Expired</name>
+  <type>7</type>
+</customapiresponseproperty>

@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="UpdateMembers">
+  <description default="Update Members">
+    <label description="Update Members" languagecode="1033" />
+  </description>
+  <displayname default="Update Members">
+    <label description="Update Members" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Update Members</name>
+  <type>0</type>
+</customapirequestparameter>

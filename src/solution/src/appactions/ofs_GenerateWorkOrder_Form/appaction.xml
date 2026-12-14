@@ -1,0 +1,41 @@
+<appaction uniquename="ofs_GenerateWorkOrder_Form">
+  <appmoduleid>
+    <uniquename>ofs_OpenFieldService</uniquename>
+  </appmoduleid>
+  <buttonaccessibilitytext default="Generate Work Order">
+    <label description="Generate Work Order" languagecode="1033" />
+  </buttonaccessibilitytext>
+  <buttonlabeltext default="Generate Work Order">
+    <label description="Generate Work Order" languagecode="1033" />
+  </buttonlabeltext>
+  <buttontooltipdescription default="Generate the work order of this booking date now, whatever the agreement's timing says (BL16.11).">
+    <label description="Generate the work order of this booking date now, whatever the agreement's timing says (BL16.11)." languagecode="1033" />
+  </buttontooltipdescription>
+  <buttontooltiptitle default="Generate Work Order">
+    <label description="Generate Work Order" languagecode="1033" />
+  </buttontooltiptitle>
+  <context>1</context>
+  <contextentity>
+    <logicalname>ofs_agreementbookingdate</logicalname>
+  </contextentity>
+  <contextvalue>ofs_agreementbookingdate</contextvalue>
+  <fonticon>$clientsvg:Add</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>ofs_GenerateWorkOrder_Form</name>
+  <onclickeventjavascriptfunctionname>OFS.Agreement.generateFromForm</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":4,"value":null}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>22e8c57c-aced-f111-84e7-000d3a496ae5</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>10.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

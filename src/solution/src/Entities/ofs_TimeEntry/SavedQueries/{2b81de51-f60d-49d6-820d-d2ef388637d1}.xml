@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{2b81de51-f60d-49d6-820d-d2ef388637d1}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_description" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_timeentryid">
+          <cell name="ofs_description" width="200" />
+          <cell name="ofs_type" width="125" />
+          <cell name="ofs_bookableresource" width="125" />
+          <cell name="ofs_start" width="125" />
+          <cell name="ofs_end" width="125" />
+          <cell name="ofs_duration" width="125" />
+          <cell name="ofs_workorder" width="125" />
+          <cell name="ofs_entrystatus" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_timeentry">
+          <attribute name="ofs_timeentryid" />
+          <attribute name="ofs_description" />
+          <attribute name="ofs_type" />
+          <attribute name="ofs_bookableresource" />
+          <attribute name="ofs_start" />
+          <attribute name="ofs_end" />
+          <attribute name="ofs_duration" />
+          <attribute name="ofs_workorder" />
+          <attribute name="ofs_entrystatus" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <order attribute="ofs_description" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Time Entries" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

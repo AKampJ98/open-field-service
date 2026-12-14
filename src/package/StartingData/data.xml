@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<entities xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <entity name="ofs_bookingstatus" displayname="Booking Status">
+    <records>
+      <record id="6f1a0001-0000-4000-8000-000000000001">
+        <field name="ofs_name" value="Scheduled" />
+        <field name="ofs_status" value="583120001" />
+        <field name="ofs_fieldservicestatus" value="583120000" />
+        <field name="ofs_statuscompletesworkorder" value="True" />
+        <field name="ofs_statuscolor" value="#2B88D8" />
+        <field name="ofs_description" value="The visit is planned." />
+      </record>
+      <record id="6f1a0001-0000-4000-8000-000000000002">
+        <field name="ofs_name" value="In Progress" />
+        <field name="ofs_status" value="583120001" />
+        <field name="ofs_fieldservicestatus" value="583120001" />
+        <field name="ofs_statuscompletesworkorder" value="True" />
+        <field name="ofs_statuscolor" value="#E3008C" />
+        <field name="ofs_description" value="The technician is working on the visit." />
+      </record>
+      <record id="6f1a0001-0000-4000-8000-000000000003">
+        <field name="ofs_name" value="Completed" />
+        <field name="ofs_status" value="583120001" />
+        <field name="ofs_fieldservicestatus" value="583120002" />
+        <field name="ofs_statuscompletesworkorder" value="True" />
+        <field name="ofs_statuscolor" value="#107C10" />
+        <field name="ofs_description" value="The visit is done and the work is finished." />
+      </record>
+      <record id="6f1a0001-0000-4000-8000-000000000004">
+        <field name="ofs_name" value="Canceled" />
+        <field name="ofs_status" value="583120002" />
+        <field name="ofs_fieldservicestatus" value="583120003" />
+        <field name="ofs_statuscompletesworkorder" value="True" />
+        <field name="ofs_statuscolor" value="#8A8886" />
+        <field name="ofs_description" value="The visit won't happen. Its time is released." />
+      </record>
+      <record id="6f1a0001-0000-4000-8000-000000000005">
+        <field name="ofs_name" value="Follow-up required" />
+        <field name="ofs_status" value="583120001" />
+        <field name="ofs_fieldservicestatus" value="583120002" />
+        <field name="ofs_statuscompletesworkorder" value="False" />
+        <field name="ofs_statuscolor" value="#8764B8" />
+        <field name="ofs_description" value="The visit is done, but a return visit is needed." />
+      </record>
+    </records>
+    <m2mrelationships />
+  </entity>
+  <entity name="ofs_requirementstatus" displayname="Requirement Status">
+    <records>
+      <record id="6f1a0002-0000-4000-8000-000000000001">
+        <field name="ofs_name" value="Active" />
+        <field name="ofs_status" value="583120000" />
+      </record>
+      <record id="6f1a0002-0000-4000-8000-000000000002">
+        <field name="ofs_name" value="Completed" />
+        <field name="ofs_status" value="583120001" />
+      </record>
+      <record id="6f1a0002-0000-4000-8000-000000000003">
+        <field name="ofs_name" value="Canceled" />
+        <field name="ofs_status" value="583120002" />
+      </record>
+    </records>
+    <m2mrelationships />
+  </entity>
+  <entity name="ofs_bookingsetupmetadata" displayname="Booking Setup Metadata">
+    <records>
+      <record id="6f1a0003-0000-4000-8000-000000000001">
+        <field name="ofs_entitylogicalname" value="ofs_workorder" />
+        <field name="ofs_defaultbookingcommittedstatus" value="6f1a0001-0000-4000-8000-000000000001" lookupentity="ofs_bookingstatus" lookupentityname="Scheduled" />
+        <field name="ofs_defaultbookingcanceledstatus" value="6f1a0001-0000-4000-8000-000000000004" lookupentity="ofs_bookingstatus" lookupentityname="Canceled" />
+        <field name="ofs_defaultbookingcompletedstatus" value="6f1a0001-0000-4000-8000-000000000003" lookupentity="ofs_bookingstatus" lookupentityname="Completed" />
+        <field name="ofs_defaultrequirementactivestatus" value="6f1a0002-0000-4000-8000-000000000001" lookupentity="ofs_requirementstatus" lookupentityname="Active" />
+        <field name="ofs_defaultrequirementcompletedstatus" value="6f1a0002-0000-4000-8000-000000000002" lookupentity="ofs_requirementstatus" lookupentityname="Completed" />
+        <field name="ofs_defaultrequirementcanceledstatus" value="6f1a0002-0000-4000-8000-000000000003" lookupentity="ofs_requirementstatus" lookupentityname="Canceled" />
+      </record>
+    </records>
+    <m2mrelationships />
+  </entity>
+  <entity name="ofs_workhourtemplate" displayname="Work Hour Template">
+    <records>
+      <record id="6f1a0004-0000-4000-8000-000000000001">
+        <field name="ofs_name" value="Standard week" />
+        <field name="ofs_description" value="Monday to Friday, 08:00–16:00." />
+        <field name="ofs_repeateverydays" value="7" />
+        <field name="ofs_cyclestart" value="2026-01-05T00:00:00.0000000" />
+      </record>
+    </records>
+    <m2mrelationships />
+  </entity>
+  <entity name="ofs_calendarrule" displayname="Calendar Rule">
+    <records>
+      <record id="6f1a0005-0000-4000-8000-000000000001">
+        <field name="ofs_name" value="Day 1–5 08:00–16:00" />
+        <field name="ofs_startday" value="1" />
+        <field name="ofs_endday" value="5" />
+        <field name="ofs_starttime" value="583120480" />
+        <field name="ofs_endtime" value="583120960" />
+        <field name="ofs_workhourtemplate" value="6f1a0004-0000-4000-8000-000000000001" lookupentity="ofs_workhourtemplate" lookupentityname="Standard week" />
+      </record>
+    </records>
+    <m2mrelationships />
+  </entity>
+  <entity name="ofs_fieldservicesetting" displayname="Field Service Setting">
+    <records>
+      <record id="6f1a0006-0000-4000-8000-000000000001">
+        <field name="ofs_name" value="Field Service Settings" />
+        <field name="ofs_generatebookingdatesxmonthsinadvance" value="12" />
+        <field name="ofs_generateagreementwoxdaysinadvance" value="7" />
+        <field name="ofs_agreementrecordgeneration" value="2000-01-01T02:00:00.0000000" />
+        <field name="ofs_autogeneratewoforagreementbooking" value="True" />
+      </record>
+    </records>
+    <m2mrelationships />
+  </entity>
+</entities>

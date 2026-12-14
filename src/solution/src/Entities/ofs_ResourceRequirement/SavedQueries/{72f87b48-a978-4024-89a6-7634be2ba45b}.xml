@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{72f87b48-a978-4024-89a6-7634be2ba45b}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_resourcerequirementid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_workorder" width="125" />
+          <cell name="ofs_status" width="125" />
+          <cell name="ofs_priority" width="125" />
+          <cell name="ofs_duration" width="125" />
+          <cell name="ofs_fromdate" width="125" />
+          <cell name="ofs_todate" width="125" />
+          <cell name="ofs_territory" width="125" />
+          <cell name="ofs_isprimary" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_resourcerequirement">
+          <attribute name="ofs_resourcerequirementid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_workorder" />
+          <attribute name="ofs_status" />
+          <attribute name="ofs_priority" />
+          <attribute name="ofs_duration" />
+          <attribute name="ofs_fromdate" />
+          <attribute name="ofs_todate" />
+          <attribute name="ofs_territory" />
+          <attribute name="ofs_isprimary" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <order attribute="ofs_name" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Resource Requirements" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{a9fe6a57-90a9-4144-8b9d-23a5ce3e13ff}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{c97839fd-8e42-4f61-aeea-7b647d07f448}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{8f1089f1-919b-4ed7-a404-2c968c57bcd0}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6065b2f9-9c4f-488a-9a3a-93fc59cc68fb}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{b52a22e3-6987-4ae8-b1db-ca38ae27b679}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Repeats Every (days)" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_repeateverydays" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_repeateverydays" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dd15f0da-d42f-4078-a789-63befdd7d2a5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Cycle Start" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_cyclestart" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_cyclestart" disabled="false" />
+                      </cell>
+                      <cell id="{24699af8-4c36-4b60-b159-d61861701dd7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Business Closure Calendar" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_businessclosurecalendar" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_businessclosurecalendar" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e8cfcc3c-8211-4542-a982-80b7ad5e8a33}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_work_hours" showlabel="false" showbar="false" locklevel="0" id="{ee6d0e31-ed24-42cf-bfd9-1ad0c5f67eac}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Work Hours" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{fcbf8ab0-e5df-4c99-b5b0-0936eff08c59}" showlabel="false" rowspan="18" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Work Hours" languagecode="1033" />
+                        </labels>
+                        <control id="grid_calendarrule_workhourtemplate" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{a6896a9f-b33b-4e35-a00e-1095b23e3d7a}">
+                          <parameters>
+                            <ViewId>{09e9c5c0-254c-4b4a-afe1-a6ad39364542}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_calendarrule_workhourtemplate</RelationshipName>
+                            <TargetEntityType>ofs_calendarrule</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_assignments" id="{759c26e4-8a09-42f5-b20b-e66379ad70e9}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Assignments" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_work_hour_assignments" showlabel="false" showbar="false" locklevel="0" id="{d2e7eb05-0349-4aea-977c-a7534b60951c}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Work Hour Assignments" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5384d7e1-365b-48c6-895d-94fae9d874dc}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Work Hour Assignments" languagecode="1033" />
+                        </labels>
+                        <control id="grid_workhourassignment_workhourtemplate" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{478fda85-009c-496e-8a91-b7408876ddbc}">
+                          <parameters>
+                            <ViewId>{9dd603ec-9c48-49e2-8daa-f970205053a0}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_workhourassignment_workhourtemplate</RelationshipName>
+                            <TargetEntityType>ofs_workhourassignment</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{a6896a9f-b33b-4e35-a00e-1095b23e3d7a}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.WorkHoursEditor">
+            <parameters>
+              <data-set name="rules">
+                <ViewId>{09e9c5c0-254c-4b4a-afe1-a6ad39364542}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_calendarrule_workhourtemplate</RelationshipName>
+                <TargetEntityType>ofs_calendarrule</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.WorkHoursEditor">
+            <parameters>
+              <data-set name="rules">
+                <ViewId>{09e9c5c0-254c-4b4a-afe1-a6ad39364542}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_calendarrule_workhourtemplate</RelationshipName>
+                <TargetEntityType>ofs_calendarrule</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.WorkHoursEditor">
+            <parameters>
+              <data-set name="rules">
+                <ViewId>{09e9c5c0-254c-4b4a-afe1-a6ad39364542}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_calendarrule_workhourtemplate</RelationshipName>
+                <TargetEntityType>ofs_calendarrule</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Work Hour Template" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Work Hour Template main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

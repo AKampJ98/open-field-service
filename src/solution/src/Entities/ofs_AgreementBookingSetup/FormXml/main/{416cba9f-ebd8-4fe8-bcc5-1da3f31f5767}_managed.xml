@@ -1,0 +1,515 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{416cba9f-ebd8-4fe8-bcc5-1da3f31f5767}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{5359e6e8-130e-46c9-8903-8b6c0b36f48d}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{1226d711-095e-4ad7-9843-20fd6445c4fc}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9ef55a29-daaa-43d2-b23c-367f697233bd}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{03752b50-2a64-46f9-b823-407d007f5a85}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_agreement" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_agreement" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c650fc72-f31d-43ec-86c0-fda18a728ae5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workordertype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workordertype" disabled="false" />
+                      </cell>
+                      <cell id="{7f6dfb8c-8bf1-4a9c-b25a-03348feda789}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_priority" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_priority" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{640f23f0-670b-480c-a098-8f5c3754c0b7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_worklocation" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_worklocation" disabled="false" />
+                      </cell>
+                      <cell id="{09d16304-6600-43d6-a60e-df8190d736b1}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1e6c953c-fb9a-4269-b518-0f536492d84c}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workordersummary" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_workordersummary" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_recurrence" showlabel="true" showbar="false" locklevel="0" id="{62dcae5c-141c-4e6b-906b-8911b3674ae6}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Recurrence" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{edf0d00a-bc79-4e38-ab5f-8c310b5883aa}" showlabel="false" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Recurrence" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_recurrencesettings1" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_recurrencesettings" disabled="false" uniqueid="{1f4a381e-0b99-410e-8289-8dccce3ca00c}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_work_order_settings" showlabel="true" showbar="false" locklevel="0" id="{c821aee0-f8c7-4eaa-8f96-c8f41eb0b06b}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Work Order Settings" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2f7e3434-d297-477c-9fc4-8f92954af280}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_autogeneratewo" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_autogeneratewo" disabled="false" />
+                      </cell>
+                      <cell id="{6447e578-7875-4223-b9a6-1c1748ce0a3b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_generatewodaysinadvance" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_generatewodaysinadvance" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0f256918-7481-499a-80a8-cadf4d436783}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_postponegenerationuntil" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_postponegenerationuntil" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_booking_settings" showlabel="true" showbar="false" locklevel="0" id="{2b8b384f-964b-4bd4-9ac7-3adc591389f4}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Booking Settings" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{72c489d7-38fd-4dde-b6a9-eb0fe5dcefb2}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_autogeneratebooking" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_autogeneratebooking" disabled="false" />
+                      </cell>
+                      <cell id="{45a7ac5a-95f0-4dbf-9571-4de4c1f2730b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_preferredresource" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_preferredresource" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{ca9d2265-c2ef-f111-84ea-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{ca9d2265-c2ef-f111-84ea-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{35cbeac4-420e-40e6-8fdf-9a8548e4c34b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_preferredstarttime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_preferredstarttime" disabled="false" uniqueid="{9dd37690-923c-4c90-99d1-299c17ad1771}" />
+                      </cell>
+                      <cell id="{641c6e95-62c7-4b10-b985-681dc2cf0a2a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_estimatedduration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_estimatedduration" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6ac2cdd6-dba9-4a56-beb9-b9b5ae3c919f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_prebookingflexibility" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_prebookingflexibility" disabled="false" />
+                      </cell>
+                      <cell id="{75312be2-f4a0-4d4b-a00f-628cc3dc756e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_postbookingflexibility" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_postbookingflexibility" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fab120fd-c733-46fb-8c00-fd8279cc5290}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_timewindowstart" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_timewindowstart" disabled="false" uniqueid="{f47eb2d6-cde6-4866-a61e-17fcad9ac9d5}" />
+                      </cell>
+                      <cell id="{b3968139-33fc-405c-8665-b0c63e6e7195}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_timewindowend" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_timewindowend" disabled="false" uniqueid="{a2e08f77-dbba-4d23-9cbc-8368994ef5ec}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_incidents_products_and_services" id="{09e3dded-74b8-4ad8-a034-44b332b167fd}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Incidents, Products and Services" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_incidents" showlabel="false" showbar="false" locklevel="0" id="{de9a59f0-a9ff-4577-a6d9-47c2829f6e76}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Incidents" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{91a28dce-8d5a-4386-bfd9-7c33bc08ca24}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Incidents" languagecode="1033" />
+                        </labels>
+                        <control id="grid_agreementbookingincident_agreementbookingsetup" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{55274c6a-223d-45de-a660-075f1424d043}">
+                          <parameters>
+                            <ViewId>{8c806f82-ed2d-494e-9480-cdabcc832b97}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_agreementbookingincident_agreementbookingsetup</RelationshipName>
+                            <TargetEntityType>ofs_agreementbookingincident</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_products" showlabel="false" showbar="false" locklevel="0" id="{09a91615-69a3-4aaa-9c7b-d29479bf94fb}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Products" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e1337846-fbbd-4d51-9fba-73cde4a8d6a1}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Products" languagecode="1033" />
+                        </labels>
+                        <control id="grid_agreementbookingproduct_agreementbookingsetup" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{b2e9f022-a9c8-4dc0-9e71-a5f91791e114}">
+                          <parameters>
+                            <ViewId>{585c7a4e-b9a3-4d39-a3a0-85aaa4f0bc36}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_agreementbookingproduct_agreementbookingsetup</RelationshipName>
+                            <TargetEntityType>ofs_agreementbookingproduct</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_services" showlabel="false" showbar="false" locklevel="0" id="{ab85e7f5-ca99-40b2-99cd-c72c21b287ef}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Services" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{11e5b7ad-3803-445f-8acc-f859b04300b8}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Services" languagecode="1033" />
+                        </labels>
+                        <control id="grid_agreementbookingservice_agreementbookingsetup" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{23e0ccd2-0550-4b2f-85fe-27da5daeea23}">
+                          <parameters>
+                            <ViewId>{2af31cab-7f6e-4853-8b41-3e8e44f4cad7}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_agreementbookingservice_agreementbookingsetup</RelationshipName>
+                            <TargetEntityType>ofs_agreementbookingservice</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_service_tasks" showlabel="false" showbar="false" locklevel="0" id="{9fb78acc-c0cd-4ab4-bfcc-c5513dba31f6}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Service Tasks" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ef0870f0-89e2-48d1-9b19-a4890404ba2a}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Service Tasks" languagecode="1033" />
+                        </labels>
+                        <control id="grid_agreementbookingservicetask_agreementbookingsetup" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{f07b3cf4-d22d-434e-b932-ac502ef166bb}">
+                          <parameters>
+                            <ViewId>{bbae1f57-c7d9-4362-b4df-1ebd6076bd79}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_agreementbookingservicetask_agreementbookingsetup</RelationshipName>
+                            <TargetEntityType>ofs_agreementbookingservicetask</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_booking_dates" id="{0cd16f9d-7cd6-4968-ac1d-ff8364114045}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Booking Dates" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_booking_dates" showlabel="false" showbar="false" locklevel="0" id="{445f5753-f1d9-4df0-8319-5b7a28b2b03f}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Booking Dates" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{abbbfcb6-f63a-47a6-8367-f0723a7f2f54}" showlabel="true" rowspan="14" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Booking Dates" languagecode="1033" />
+                        </labels>
+                        <control id="grid_agreementbookingdate_bookingsetup" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{10f63c87-9d79-4477-b0f3-0c2ec15f2e93}">
+                          <parameters>
+                            <ViewId>{3d0638fb-896e-4f2f-9e39-08adcca6bb7e}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_agreementbookingdate_bookingsetup</RelationshipName>
+                            <TargetEntityType>ofs_agreementbookingdate</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/agreement.js" libraryUniqueId="{25e4d809-8bec-4523-ba76-4ca3b82aff35}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="OFS.Agreement.onBookingSetupLoad" libraryName="ofs_/scripts/agreement.js" handlerUniqueId="{35f8d5f9-f555-498c-b327-d199d094af96}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{1f4a381e-0b99-410e-8289-8dccce3ca00c}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.AgreementRecurrence">
+            <parameters>
+              <recurrence>ofs_recurrencesettings</recurrence>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.AgreementRecurrence">
+            <parameters>
+              <recurrence>ofs_recurrencesettings</recurrence>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.AgreementRecurrence">
+            <parameters>
+              <recurrence>ofs_recurrencesettings</recurrence>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{9dd37690-923c-4c90-99d1-299c17ad1771}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_preferredstarttime</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_preferredstarttime</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_preferredstarttime</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{f47eb2d6-cde6-4866-a61e-17fcad9ac9d5}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_timewindowstart</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_timewindowstart</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_timewindowstart</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{a2e08f77-dbba-4d23-9cbc-8368994ef5ec}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_timewindowend</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_timewindowend</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_timewindowend</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Agreement Booking Setup" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Agreement Booking Setup main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{fbdcb632-b978-4857-80f3-b958ac5ed86a}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{b482bdc6-c9c9-4088-9e9e-b47262f64c76}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{629273af-9596-4c70-bff0-beab1911b9fd}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{68f1a221-28fc-4a95-88c3-cb8bde861ccf}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{ff17f4c2-097e-40ab-967f-38e9f158b812}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_estimatedduration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_estimatedduration" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{49cd38ee-d395-4f65-ac80-7d67e2946c8f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_inspection" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_inspection" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{d65a64c5-14ef-f111-84e9-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{d65a64c5-14ef-f111-84e9-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{8b620eab-5590-4b24-ac84-c5327ff7e775}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_inspectionenabled" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_inspectionenabled" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0f355788-d1ad-4f2b-83c6-117f74c3a701}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/servicetask.js" libraryUniqueId="{c07e0409-fe32-46bd-83aa-03d5da3a8099}" />
+      </formLibraries>
+      <events>
+        <event name="onchange" application="false" active="false" attribute="ofs_inspection">
+          <Handlers>
+            <Handler functionName="OFS.ServiceTask.onInspectionChange" libraryName="ofs_/scripts/servicetask.js" handlerUniqueId="{5585972c-7e78-4bd4-878a-eb72138eab6f}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Service Task Type" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Service Task Type main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

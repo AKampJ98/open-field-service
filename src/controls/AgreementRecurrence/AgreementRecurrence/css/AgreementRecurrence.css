@@ -1,0 +1,28 @@
+/* Open Field Service · agreement recurrence editor. Matches the work hours editor's look. */
+.ofs-rec { font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; color: #242424; display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
+.ofs-rec-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ofs-rec-label { width: 80px; flex: none; color: #616161; font-weight: 600; font-size: 13px; }
+.ofs-rec-text, .ofs-rec-unit { color: #424242; }
+.ofs-rec-hint { color: #8a8886; font-size: 12px; }
+.ofs-rec-input { font: inherit; border: 1px solid #d1d1d1; border-radius: 4px; padding: 4px 8px; background: #fff; color: inherit; min-height: 30px; box-sizing: border-box; }
+.ofs-rec-input:focus { outline: 2px solid #0f6cbd; outline-offset: -1px; border-color: #0f6cbd; }
+.ofs-rec-number { width: 72px; }
+.ofs-rec-choice, .ofs-rec-ends { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ofs-rec-ends { gap: 8px 18px; }
+.ofs-rec-radio { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.ofs-rec-days { display: flex; flex-wrap: wrap; gap: 6px; }
+.ofs-rec-day { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 32px; border: 1px solid #d1d1d1; border-radius: 16px; cursor: pointer; user-select: none; background: #fff; }
+.ofs-rec-day input { position: absolute; opacity: 0; width: 0; height: 0; }
+.ofs-rec-day-on { background: #0f6cbd; border-color: #0f6cbd; color: #fff; font-weight: 600; }
+.ofs-rec-day:focus-within { outline: 2px solid #0f6cbd; outline-offset: 2px; }
+.ofs-rec-extra { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.ofs-rec-chip { display: inline-flex; align-items: center; gap: 4px; background: #ebf3fc; border: 1px solid #b4d6fa; border-radius: 12px; padding: 2px 4px 2px 10px; font-size: 13px; }
+.ofs-rec-chip .ofs-rec-btn { border: none; background: transparent; padding: 0 6px; font-size: 15px; line-height: 1; }
+.ofs-rec-btn { border: 1px solid #d1d1d1; background: #fff; border-radius: 4px; padding: 4px 10px; font: inherit; cursor: pointer; color: inherit; }
+.ofs-rec-btn:hover { background: #f5f5f5; }
+.ofs-rec-summary { background: #f5f5f5; border-left: 3px solid #0f6cbd; padding: 8px 12px; border-radius: 2px; }
+.ofs-rec-summary.ofs-rec-empty { border-left-color: #e3a21a; background: #fff8e6; }
+.ofs-rec-disabled .ofs-rec-day, .ofs-rec-disabled .ofs-rec-radio { cursor: default; opacity: 0.75; }
+/* The option not chosen: muted, but still usable (using it chooses it). */
+.ofs-rec-inactive .ofs-rec-input { opacity: 0.45; background: #f5f5f5; }
+.ofs-rec-inactive .ofs-rec-text, .ofs-rec-inactive .ofs-rec-radio { color: #8a8886; }

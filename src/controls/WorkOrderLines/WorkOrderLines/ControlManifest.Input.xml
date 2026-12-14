@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="WorkOrderLines" version="1.0.5" display-name-key="Work Order Lines" description-key="Service tasks, products or services of a work order as a list for the technician: tick a task done or a line used, change a quantity, edit one chosen column, add several at once or scan a product, and open any row in a dialog (D49). Works offline." control-type="standard">
+    <external-service-usage enabled="false" />
+    <data-set name="lines" display-name-key="Lines" />
+    <property name="kind" display-name-key="Lines" description-key="Which lines the subgrid holds." of-type="Enum" usage="input" required="true" default-value="tasks">
+      <value name="tasks" display-name-key="Service tasks">tasks</value>
+      <value name="products" display-name-key="Products">products</value>
+      <value name="services" display-name-key="Services">services</value>
+    </property>
+    <property name="editColumn" display-name-key="Editable column" description-key="Logical name of a column to show and edit on every row, for example ofs_description. Text, number, choice and yes or no columns. Leave empty for none." of-type="SingleLine.Text" usage="input" required="false" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/WorkOrderLines.css" order="1" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+      <uses-feature name="Utility" required="true" />
+      <uses-feature name="Device.getBarcodeValue" required="false" />
+    </feature-usage>
+  </control>
+</manifest>

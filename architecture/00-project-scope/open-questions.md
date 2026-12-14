@@ -1,0 +1,15 @@
+# Open questions and assumptions
+
+| Question | Working assumption | Who should resolve it and how |
+| --- | --- | --- |
+| Who performs the first rollout, and at what scale? | Decided 28 November 2026: no target is set now. The board performance test in step 8 of the [build plan](../08-build-plan/README.md) sets it, with a real customer's numbers if there is one by then. | — |
+| Can work be completed without connectivity? | Yes. Everything that works offline in Field Service mobile works offline (D26). The device holds the technician's bookings for today and the next seven days, Microsoft's default range ([offline profile](../04-components/mobile-offline-profile.md)). Microsoft documents no separate offline licence, so Power Apps Premium covers it. | — |
+| Which target column stores the work order type’s account setting? | Microsoft's how-to page puts the setting on Work Order Type, but its table reference doesn't name the column, so `ofs_requireserviceaccount` is a placeholder. | Build task, accepted 25 November 2026: in step 2 of the [build plan](../08-build-plan/README.md), read the real name from a Field Service environment's metadata and name ours to match (D22). |
+| What constitutes completion? | Decided: a work order is Completed when all its bookings are completed or canceled, unless only non-completing statuses such as Follow-up required are left (D34, [BL06](../03-business-logic/bl06-work-order-status.md)). Unfinished service tasks don't block it. | — |
+| Does completing a job require consumed parts or chargeable services? | Decided 27 November 2026: no. Products and services are optional, and Used lines go to the invoice basis ([BL08](../03-business-logic/bl08-products-and-services.md), D35). | — |
+| Can technicians see other visits or past customer jobs? | Decided 25 November 2026: their app shows their own bookings and the work orders they are booked on. The Resource role can read and update all work orders, so online they can also search for other jobs (D29, BL11). | — |
+| Where will customers migrate? | Decided 28 November 2026: the same environment first. Field Service is installed where Open Field Service runs, so accounts, contacts, users and teams stay, and only `ofs_` records are copied into Field Service's tables ([migration](../06-migration/README.md)). A new environment is documented if someone asks. | — |
+| Must actual start and end be entered before a visit is completed? | Decided 27 November 2026: no, they stay optional (D16). | — |
+| Must every work order have an incident? | Decided 27 November 2026: no, incidents are optional, as in Field Service (D11). | — |
+| Are the standard Product, Unit and Unit Group tables absent from an environment without Dynamics 365 apps? | Closed 25 November 2026: the project has its own approved Product, Unit and Unit Group tables (D23), so the answer doesn't change anything. | — |
+| What can be distributed? | Decided 28 November 2026: publisher prefix `ofs` (D38) and the Apache 2.0 licence (D39). | — |

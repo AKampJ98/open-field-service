@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{3329a328-6d82-4089-882a-c7165c666180}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{0b3fc569-cd50-4ac2-a3da-59c3dbdce7ce}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{2a229e06-9d3f-405b-845b-494ccc35582f}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7cfd442e-f499-4f1c-af93-7e34174afa9d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{a1d7d35b-6eb6-4e6e-8b93-cbfc2b345b7c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Resource Requirement" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_resourcerequirement" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_resourcerequirement" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fede37cd-29e1-4425-9a4c-4dc89c10fc1b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Characteristic" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_characteristic" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_characteristic" disabled="false" />
+                      </cell>
+                      <cell id="{1d7e0af7-cdd7-4e67-a95d-6a9548b09c0b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Work Order Incident" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorderincident" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorderincident" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Requirement Characteristic" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Requirement Characteristic main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

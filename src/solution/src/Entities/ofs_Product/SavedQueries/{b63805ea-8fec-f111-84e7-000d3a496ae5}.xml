@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{b63805ea-8fec-f111-84e7-000d3a496ae5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_productid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_productnumber" width="125" />
+          <cell name="ofs_fieldserviceproducttype" width="125" />
+          <cell name="ofs_price" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_product">
+          <attribute name="ofs_productid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_productnumber" />
+          <attribute name="ofs_fieldserviceproducttype" />
+          <attribute name="ofs_price" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="ofs_fieldserviceproducttype" operator="in">
+              <value>583120000</value>
+              <value>583120001</value>
+            </condition>
+          </filter>
+          <order attribute="ofs_name" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Products for work orders" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Active products of type Inventory or Non-Inventory (BL08.1)." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

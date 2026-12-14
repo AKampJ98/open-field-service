@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{d6ce4c77-4471-4e1a-8be3-7fd266372300}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_agreementbookingsetupid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_agreement" width="125" />
+          <cell name="ofs_workordertype" width="125" />
+          <cell name="ofs_autogeneratewo" width="125" />
+          <cell name="ofs_autogeneratebooking" width="125" />
+          <cell name="ofs_preferredresource" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_agreementbookingsetup">
+          <attribute name="ofs_agreementbookingsetupid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_agreement" />
+          <attribute name="ofs_workordertype" />
+          <attribute name="ofs_autogeneratewo" />
+          <attribute name="ofs_autogeneratebooking" />
+          <attribute name="ofs_preferredresource" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="ofs_name" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Agreement Booking Setup Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

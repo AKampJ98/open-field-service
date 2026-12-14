@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="CanceledCount">
+  <description default="Canceled Count">
+    <label description="Canceled Count" languagecode="1033" />
+  </description>
+  <displayname default="Canceled Count">
+    <label description="Canceled Count" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Canceled Count</name>
+  <type>7</type>
+</customapiresponseproperty>

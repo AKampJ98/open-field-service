@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="RecordsCreated">
+  <description default="Records Created">
+    <label description="Records Created" languagecode="1033" />
+  </description>
+  <displayname default="Records Created">
+    <label description="Records Created" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Records Created</name>
+  <type>7</type>
+</customapiresponseproperty>

@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{2474525c-aaae-43ce-97e2-7adb3ed7efa5}</formid>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="general" verticallayout="true" id="{480c8ffd-7aca-42a0-acda-20cb36999b8c}" IsUserDefined="0" ordinalvalue="0">
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="territory information" showlabel="false" showbar="false" id="{3b868bd2-5800-4d97-b6a7-d1765c80b68e}" IsUserDefined="0" ordinalvalue="0">
+                  <rows>
+                    <row>
+                      <cell id="{baa52233-5f58-4d73-89bd-7bd572f8735d}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Territory Name" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                      <cell id="{fb1cd164-6443-45c7-96df-a49b0e12e98d}" ordinalvalue="20001">
+                        <labels>
+                          <label description="Manager" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="description" showlabel="true" showbar="true" id="{808CD9BD-B6B4-4fdd-A08A-FC70D749B722}" IsUserDefined="0" height="auto" ordinalvalue="1">
+                  <rows>
+                    <row>
+                      <cell colspan="2" showlabel="false" rowspan="5" auto="true" id="{a6184bda-e745-43e1-b2ea-da671f7924be}" ordinalvalue="10000">
+                        <labels>
+                          <label description="Description" languagecode="1033" solutionaction="Modified" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="ofs_tab_resources_and_postal_codes" id="{924ef361-858a-4ec7-a6df-7d0ab556ad3f}" IsUserDefined="1" locklevel="0" showlabel="true" expanded="true" verticallayout="true" ordinalvalue="2" solutionaction="Added">
+          <labels>
+            <label description="Resources and Postal Codes" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="section_resources" showlabel="false" showbar="false" locklevel="0" id="{d4563ed6-666c-4d49-b878-e6321c91f622}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="0">
+                  <labels>
+                    <label description="Resources" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{d109d273-7193-4aa2-90ca-656d4308bb16}" showlabel="true" rowspan="8" auto="false" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Resources" languagecode="1033" />
+                        </labels>
+                        <control id="grid_resourceterritory_territory" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{b7f3cfee-2e20-48ec-a674-83043a0b8432}">
+                          <parameters>
+                            <ViewId>{79c350cc-2c9a-4ba4-b1bd-94bf664ea74e}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_resourceterritory_territory</RelationshipName>
+                            <TargetEntityType>ofs_resourceterritory</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_postal_codes" showlabel="false" showbar="false" locklevel="0" id="{a9b9d397-b7b8-4618-a9d6-419c75538032}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="1">
+                  <labels>
+                    <label description="Postal Codes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{482fa24b-14ae-4ad5-8035-4ec034bff497}" showlabel="true" rowspan="8" auto="false" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Postal Codes" languagecode="1033" />
+                        </labels>
+                        <control id="grid_postalcode_serviceterritory" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{2e295e4a-fc70-4428-b1a8-cd49ce6f8ab8}">
+                          <parameters>
+                            <ViewId>{572cba5a-4b64-4ce7-96f4-e244cb1c3e42}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_postalcode_serviceterritory</RelationshipName>
+                            <TargetEntityType>ofs_postalcode</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

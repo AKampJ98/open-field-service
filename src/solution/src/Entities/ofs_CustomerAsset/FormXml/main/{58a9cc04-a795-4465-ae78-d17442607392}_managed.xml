@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{58a9cc04-a795-4465-ae78-d17442607392}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_summary" id="{5ee8dfae-9e78-48ec-9b56-e27e83d23e24}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Summary" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{dc0179f5-5734-4daa-b566-28c1db9b3594}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0f911c8e-f016-4565-a3b6-d3572956b6ef}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{2990b9d9-592d-4d4b-b84d-973656a3ae52}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_assettag" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_assettag" disabled="false" uniqueid="{71b11157-91ad-48f6-bbd2-1058e17a9d83}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bef1717e-f00c-4b77-a0eb-30798184e4af}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_account" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_account" disabled="false" />
+                      </cell>
+                      <cell id="{c240b1c8-2606-4f8a-b2af-5cdf73d39884}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_functionallocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_functionallocation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a8c35792-0a50-4394-b325-ef961d0b8706}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_parentasset" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_parentasset" disabled="false" />
+                      </cell>
+                      <cell id="{ca1b1695-bdff-4207-afae-2d32633f31c3}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_masterasset" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_masterasset" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_timeline" showlabel="false" showbar="false" locklevel="0" id="{467707a4-ca78-43c5-a221-e62663e71a54}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Timeline" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{145b89b2-4c2a-4739-ac11-4ee7e76786c6}" showlabel="false" rowspan="12" locklevel="0">
+                        <labels>
+                          <label description="Timeline" languagecode="1033" />
+                        </labels>
+                        <control id="notescontrol" classid="{06375649-C143-495E-A496-C962E5B4488E}">
+                          <parameters>
+                            <DefaultTabId>NotesTab</DefaultTabId>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_components" id="{fe399fb1-ed08-421a-8a7f-dfc8e3b94c23}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Components" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_components" showlabel="false" showbar="false" locklevel="0" id="{e69cda73-11cd-40c6-a1f4-53fd95c81534}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Components" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a8c92dd3-f08a-47f4-8cef-6d8a28dd9d18}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Sub-assets" languagecode="1033" />
+                        </labels>
+                        <control id="grid_customerasset_parentasset" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{81b255fa-90c2-479a-b41a-a3f098267c5c}">
+                          <parameters>
+                            <ViewId>{eba84c97-1626-4498-987f-e2db9e1d4592}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_customerasset_parentasset</RelationshipName>
+                            <TargetEntityType>ofs_customerasset</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{71b11157-91ad-48f6-bbd2-1058e17a9d83}">
+          <customControl formFactor="1" name="MscrmControls.FieldControls.BarCodeScannerControl">
+            <parameters>
+              <value>ofs_assettag</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.FieldControls.BarCodeScannerControl">
+            <parameters>
+              <value>ofs_assettag</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Customer Asset" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Customer Asset main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

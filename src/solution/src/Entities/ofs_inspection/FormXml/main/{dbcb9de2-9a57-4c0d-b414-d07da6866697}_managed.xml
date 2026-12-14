@@ -1,0 +1,236 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{dbcb9de2-9a57-4c0d-b414-d07da6866697}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{0715a4cf-ef76-4ad4-8459-8bc29be3e779}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{193fa5c4-2773-4dcc-baa0-abd2cc412420}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2bd1f803-3913-4a43-9228-52a11274a696}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{69cd8387-8b08-4ed6-9e66-aafc79ede691}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_state" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_state" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{577aa6aa-96cf-4332-992a-f6c42ecc23e1}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3f6ecca3-3c5d-4b38-9ff2-befff86a53ae}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_version" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_version" disabled="true" />
+                      </cell>
+                      <cell id="{5e997382-54ce-4607-893a-82956155bf12}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_publishedon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_publishedon" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{476ae687-365a-471d-b8ba-276a36d4f5af}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_designer" showlabel="true" showbar="false" locklevel="0" id="{745d50b2-a3a5-4c46-9140-9d01962538c3}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Designer" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0fc29ba8-3913-41de-8e6e-d1de93bbdceb}" showlabel="false" rowspan="30" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Designer" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_surveydefinition1" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_surveydefinition" disabled="false" uniqueid="{72c404ed-5fb5-4ce5-94cc-fe538639d70c}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_versions" id="{ea1cb5df-4808-4c78-9128-ea8c16dd9056}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Versions" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_versions" showlabel="false" showbar="false" locklevel="0" id="{f94f69e5-485d-4a71-8a8c-c90d2c89400a}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Versions" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{552c9d50-4884-472b-94f5-e7edbac1a3ce}" showlabel="true" rowspan="12" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Versions" languagecode="1033" />
+                        </labels>
+                        <control id="grid_inspectiondefinition_parentinspectionid" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{e1bf8549-42a1-4a78-98cc-270ecd79cac6}">
+                          <parameters>
+                            <ViewId>{f97efed9-314d-4916-92e2-860755e05921}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_inspectiondefinition_parentinspectionid</RelationshipName>
+                            <TargetEntityType>ofs_inspectiondefinition</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{f6f0cc20-ad7d-4787-9504-c57be95b9ac5}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{e3008a19-9833-470b-89c7-83b42eb04998}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="ofs_state" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_state" disabled="true" />
+            </cell>
+            <cell id="{86757055-1528-46a8-8fb5-b78f33ed09e7}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="ofs_version" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_version" disabled="true" />
+            </cell>
+            <cell id="{33b694fc-78c3-4d51-bc61-adb80d3704f4}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{72c404ed-5fb5-4ce5-94cc-fe538639d70c}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.InspectionDesigner">
+            <parameters>
+              <definition>ofs_surveydefinition</definition>
+              <state>ofs_state</state>
+              <name>ofs_name</name>
+              <version>ofs_version</version>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.InspectionDesigner">
+            <parameters>
+              <definition>ofs_surveydefinition</definition>
+              <state>ofs_state</state>
+              <name>ofs_name</name>
+              <version>ofs_version</version>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.InspectionDesigner">
+            <parameters>
+              <definition>ofs_surveydefinition</definition>
+              <state>ofs_state</state>
+              <name>ofs_name</name>
+              <version>ofs_version</version>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Inspection Template" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Inspection Template main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

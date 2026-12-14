@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="StartTime">
+  <description default="Start Time">
+    <label description="Start Time" languagecode="1033" />
+  </description>
+  <displayname default="Start Time">
+    <label description="Start Time" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>Start Time</name>
+  <type>1</type>
+</customapirequestparameter>

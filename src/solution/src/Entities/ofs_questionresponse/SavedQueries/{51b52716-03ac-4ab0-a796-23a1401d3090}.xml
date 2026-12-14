@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{51b52716-03ac-4ab0-a796-23a1401d3090}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_questionresponseid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_response" width="125" />
+          <cell name="ofs_numericvalue" width="125" />
+          <cell name="ofs_row" width="125" />
+          <cell name="ofs_workorder" width="125" />
+          <cell name="ofs_customerasset" width="125" />
+          <cell name="ofs_serviceaccount" width="125" />
+          <cell name="ofs_resource" width="125" />
+          <cell name="ofs_submittedon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_questionresponse">
+          <attribute name="ofs_questionresponseid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_response" />
+          <attribute name="ofs_numericvalue" />
+          <attribute name="ofs_row" />
+          <attribute name="ofs_workorder" />
+          <attribute name="ofs_customerasset" />
+          <attribute name="ofs_serviceaccount" />
+          <attribute name="ofs_resource" />
+          <attribute name="ofs_submittedon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="ofs_name" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Inspection Question Responses" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

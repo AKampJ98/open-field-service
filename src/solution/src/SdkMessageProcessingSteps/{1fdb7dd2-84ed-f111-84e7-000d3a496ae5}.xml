@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="OFS BL03.3, BL03.4, BL03.13, BL04.2: IncidentPostOperation on Update of ofs_workorderincident (postoperation)" SdkMessageProcessingStepId="{1fdb7dd2-84ed-f111-84e7-000d3a496ae5}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>20bebb1b-ea3e-db11-86a7-000a3a5473e8</SdkMessageId>
+  <PluginTypeExportKey>DDB15A0A9A732D649501498827C5367F85DCDD6A4CEB75E532A21E58A6893ABA</PluginTypeExportKey>
+  <PrimaryEntity>ofs_workorderincident</PrimaryEntity>
+  <AsyncAutoDelete>0</AsyncAutoDelete>
+  <Description>BL03.3, BL03.4, BL03.13, BL04.2</Description>
+  <FilteringAttributes>ofs_isprimary,ofs_workorder,ofs_incidenttype,ofs_description,ofs_estimatedduration,ofs_customerasset,statecode</FilteringAttributes>
+  <ImpersonatingUserIdName></ImpersonatingUserIdName>
+  <InvocationSource>1</InvocationSource>
+  <Mode>0</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>40</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages>
+    <SdkMessageProcessingStepImage Name="post">
+      <SdkMessageProcessingStepImageId>{23db7dd2-84ed-f111-84e7-000d3a496ae5}</SdkMessageProcessingStepImageId>
+      <Attributes>ofs_isprimary,ofs_workorder,ofs_incidenttype,ofs_description,ofs_estimatedduration,ofs_customerasset,statecode</Attributes>
+      <EntityAlias>post</EntityAlias>
+      <ImageType>1</ImageType>
+      <MessagePropertyName>Target</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+    <SdkMessageProcessingStepImage Name="pre">
+      <SdkMessageProcessingStepImageId>{22db7dd2-84ed-f111-84e7-000d3a496ae5}</SdkMessageProcessingStepImageId>
+      <Attributes>ofs_isprimary,ofs_workorder,ofs_incidenttype,ofs_description,ofs_estimatedduration,ofs_customerasset,statecode</Attributes>
+      <EntityAlias>pre</EntityAlias>
+      <ImageType>0</ImageType>
+      <MessagePropertyName>Target</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+  </SdkMessageProcessingStepImages>
+</SdkMessageProcessingStep>

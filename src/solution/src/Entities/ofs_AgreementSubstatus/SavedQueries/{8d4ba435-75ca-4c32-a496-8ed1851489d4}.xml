@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{8d4ba435-75ca-4c32-a496-8ed1851489d4}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_agreementsubstatusid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_systemstatus" width="125" />
+          <cell name="ofs_defaultsubstatus" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_agreementsubstatus">
+          <attribute name="ofs_agreementsubstatusid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_systemstatus" />
+          <attribute name="ofs_defaultsubstatus" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <order attribute="ofs_name" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Agreement Substatuses" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

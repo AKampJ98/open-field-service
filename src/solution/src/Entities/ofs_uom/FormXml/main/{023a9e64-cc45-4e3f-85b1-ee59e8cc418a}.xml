@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{023a9e64-cc45-4e3f-85b1-ee59e8cc418a}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{6d37b801-1124-4db7-838b-67808a5d474f}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{349f2848-8556-4207-8fb8-f94fe2d741d4}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{59ecd7e8-734e-43fe-ab3e-78001590ce32}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{37c7ddfa-ad95-4a7c-98b5-7e73c88b328d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Unit Schedule" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_uomscheduleid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_uomscheduleid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{95d21452-80fd-46f8-94df-765bb43f2082}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Quantity" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_quantity" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="ofs_quantity" disabled="false" />
+                      </cell>
+                      <cell id="{dab4dcba-bddc-495e-9679-c99b81e8cacc}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Base Unit" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_baseuom" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_baseuom" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1ea03f66-eab8-4310-a16d-09b2433c0810}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Is Schedule Base Unit" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_isschedulebaseuom" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_isschedulebaseuom" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Unit" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Unit main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

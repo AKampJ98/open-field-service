@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="WorkHoursEditor" version="1.0.8" display-name-key="Work Hours Editor" description-key="Edits the pattern of a work hour template visually and writes its Calendar Rule rows (D03, BL13.13)." control-type="standard">
+    <external-service-usage enabled="false" />
+    <data-set name="rules" display-name-key="Calendar Rules" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/WorkHoursEditor.css" order="1" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

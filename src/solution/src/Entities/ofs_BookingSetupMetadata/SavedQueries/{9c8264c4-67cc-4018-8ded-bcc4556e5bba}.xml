@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{9c8264c4-67cc-4018-8ded-bcc4556e5bba}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_entitylogicalname" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_bookingsetupmetadataid">
+          <cell name="ofs_entitylogicalname" width="200" />
+          <cell name="ofs_defaultbookingcommittedstatus" width="125" />
+          <cell name="ofs_defaultbookingduration" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>2</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_bookingsetupmetadata">
+          <attribute name="ofs_bookingsetupmetadataid" />
+          <attribute name="ofs_entitylogicalname" />
+          <attribute name="ofs_defaultbookingcommittedstatus" />
+          <attribute name="ofs_defaultbookingduration" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="ofs_entitylogicalname" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Booking Setup Metadata Associated View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

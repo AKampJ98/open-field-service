@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="AlreadySetUp">
+  <description default="Already Set Up">
+    <label description="Already Set Up" languagecode="1033" />
+  </description>
+  <displayname default="Already Set Up">
+    <label description="Already Set Up" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Already Set Up</name>
+  <type>0</type>
+</customapiresponseproperty>

@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{21dd1d3b-90ec-f111-84e7-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{66c0125c-6396-4264-83ea-d94623ac82b6}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{74ddd925-a9b1-4645-91ce-3299fc2abe8b}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ada732e7-f804-4322-888a-8a2bf8cea92a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_resourcerequirement" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_resourcerequirement" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b4172fd4-c7ae-4323-92a2-dd3605ae1324}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_resource" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_resource" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{ca9d2265-c2ef-f111-84ea-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{ca9d2265-c2ef-f111-84ea-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b77f0893-307a-4c1f-87bc-c40e7751c731}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_starttime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_starttime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6adc8263-b6f5-464c-bfc5-ba1cf56ddab5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_endtime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_endtime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3cbae9ae-1e65-4252-95db-b8a07d5ad9c5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_bookingstatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_bookingstatus" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Quick create form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

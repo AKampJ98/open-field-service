@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="EndTime">
+  <description default="End Time">
+    <label description="End Time" languagecode="1033" />
+  </description>
+  <displayname default="End Time">
+    <label description="End Time" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>End Time</name>
+  <type>1</type>
+</customapirequestparameter>

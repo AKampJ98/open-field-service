@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>ofs_OpenFieldService</UniqueName>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="account" />
+    <AppModuleComponent type="1" schemaName="annotation" />
+    <AppModuleComponent type="1" schemaName="contact" />
+    <AppModuleComponent type="1" schemaName="ofs_agreement" />
+    <AppModuleComponent type="1" schemaName="ofs_agreementbookingdate" />
+    <AppModuleComponent type="1" schemaName="ofs_agreementbookingincident" />
+    <AppModuleComponent type="1" schemaName="ofs_agreementbookingproduct" />
+    <AppModuleComponent type="1" schemaName="ofs_agreementbookingservice" />
+    <AppModuleComponent type="1" schemaName="ofs_agreementbookingservicetask" />
+    <AppModuleComponent type="1" schemaName="ofs_agreementbookingsetup" />
+    <AppModuleComponent type="1" schemaName="ofs_agreementsubstatus" />
+    <AppModuleComponent type="1" schemaName="ofs_bookableresource" />
+    <AppModuleComponent type="1" schemaName="ofs_bookableresourcebooking" />
+    <AppModuleComponent type="1" schemaName="ofs_bookableresourcecategory" />
+    <AppModuleComponent type="1" schemaName="ofs_bookableresourcecategoryassn" />
+    <AppModuleComponent type="1" schemaName="ofs_bookableresourcecharacteristic" />
+    <AppModuleComponent type="1" schemaName="ofs_bookableresourcegroup" />
+    <AppModuleComponent type="1" schemaName="ofs_bookingsetupmetadata" />
+    <AppModuleComponent type="1" schemaName="ofs_bookingstatus" />
+    <AppModuleComponent type="1" schemaName="ofs_businessclosure" />
+    <AppModuleComponent type="1" schemaName="ofs_businessclosurecalendar" />
+    <AppModuleComponent type="1" schemaName="ofs_calendarrule" />
+    <AppModuleComponent type="1" schemaName="ofs_characteristic" />
+    <AppModuleComponent type="1" schemaName="ofs_customerasset" />
+    <AppModuleComponent type="1" schemaName="ofs_fieldservicesetting" />
+    <AppModuleComponent type="1" schemaName="ofs_functionallocation" />
+    <AppModuleComponent type="1" schemaName="ofs_incidenttype" />
+    <AppModuleComponent type="1" schemaName="ofs_incidenttypecharacteristic" />
+    <AppModuleComponent type="1" schemaName="ofs_incidenttypeproduct" />
+    <AppModuleComponent type="1" schemaName="ofs_incidenttypeservice" />
+    <AppModuleComponent type="1" schemaName="ofs_incidenttypeservicetask" />
+    <AppModuleComponent type="1" schemaName="ofs_inspection" />
+    <AppModuleComponent type="1" schemaName="ofs_inspectionattachment" />
+    <AppModuleComponent type="1" schemaName="ofs_inspectiondefinition" />
+    <AppModuleComponent type="1" schemaName="ofs_inspectionresponse" />
+    <AppModuleComponent type="1" schemaName="ofs_invoice" />
+    <AppModuleComponent type="1" schemaName="ofs_invoicedetail" />
+    <AppModuleComponent type="1" schemaName="ofs_postalcode" />
+    <AppModuleComponent type="1" schemaName="ofs_priority" />
+    <AppModuleComponent type="1" schemaName="ofs_product" />
+    <AppModuleComponent type="1" schemaName="ofs_question" />
+    <AppModuleComponent type="1" schemaName="ofs_questionresponse" />
+    <AppModuleComponent type="1" schemaName="ofs_requirementcharacteristic" />
+    <AppModuleComponent type="1" schemaName="ofs_requirementresourcepreference" />
+    <AppModuleComponent type="1" schemaName="ofs_requirementstatus" />
+    <AppModuleComponent type="1" schemaName="ofs_resourcerequirement" />
+    <AppModuleComponent type="1" schemaName="ofs_resourceterritory" />
+    <AppModuleComponent type="1" schemaName="ofs_servicetasktype" />
+    <AppModuleComponent type="1" schemaName="ofs_timeentry" />
+    <AppModuleComponent type="1" schemaName="ofs_timeoffrequest" />
+    <AppModuleComponent type="1" schemaName="ofs_uom" />
+    <AppModuleComponent type="1" schemaName="ofs_uomschedule" />
+    <AppModuleComponent type="1" schemaName="ofs_workhourassignment" />
+    <AppModuleComponent type="1" schemaName="ofs_workhourtemplate" />
+    <AppModuleComponent type="1" schemaName="ofs_workorder" />
+    <AppModuleComponent type="1" schemaName="ofs_workorderincident" />
+    <AppModuleComponent type="1" schemaName="ofs_workorderproduct" />
+    <AppModuleComponent type="1" schemaName="ofs_workorderservice" />
+    <AppModuleComponent type="1" schemaName="ofs_workorderservicetask" />
+    <AppModuleComponent type="1" schemaName="ofs_workordersubstatus" />
+    <AppModuleComponent type="1" schemaName="ofs_workordertype" />
+    <AppModuleComponent type="1" schemaName="systemuser" />
+    <AppModuleComponent type="1" schemaName="team" />
+    <AppModuleComponent type="1" schemaName="territory" />
+    <AppModuleComponent type="60" id="{21dd1d3b-90ec-f111-84e7-000d3a496ae5}" />
+    <AppModuleComponent type="60" id="{33f91570-72ed-f111-84e7-000d3a496ae5}" />
+    <AppModuleComponent type="60" id="{ae5fa276-72ed-f111-84e7-000d3a496ae5}" />
+    <AppModuleComponent type="60" id="{b45fa276-72ed-f111-84e7-000d3a496ae5}" />
+    <AppModuleComponent type="60" id="{93568f6b-3e63-42af-b46e-043aa737bdfd}" />
+    <AppModuleComponent type="60" id="{200a37c5-2bdd-4a10-8b9a-412b4af1066c}" />
+    <AppModuleComponent type="60" id="{c808cf1a-e77b-4df0-8601-539b0f9ed459}" />
+    <AppModuleComponent type="60" id="{0264b540-a65f-4b02-9d28-9b16e83852a9}" />
+    <AppModuleComponent type="60" id="{c7f22842-e662-49fe-9f2a-e832b4c5f01e}" />
+    <AppModuleComponent type="60" id="{dc796968-78eb-4416-912f-f601f1c68e48}" />
+    <AppModuleComponent type="62" schemaName="ofs_OpenFieldService" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{ea497c85-90ec-f111-84e7-000d3a496ae5}" />
+    <Role id="{fbdb7a8b-90ec-f111-84e7-000d3a496ae5}" />
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Open Field Service" languagecode="1033" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description description="Back office: dispatchers, coordinators and administrators (SR07)." languagecode="1033" />
+  </Descriptions>
+  <appelements>
+    <appelement uniquename="ofs_ofs_OpenFieldService_canvasappid_ofs_crewplanner_e1bf9">
+      <canvasappid>
+        <name>ofs_crewplanner_e1bf9</name>
+      </canvasappid>
+      <iscustomizable>1</iscustomizable>
+      <name>ofs_ofs_OpenFieldService_canvasappid_ofs_crewplanner_e1bf9</name>
+    </appelement>
+    <appelement uniquename="ofs_ofs_OpenFieldService_canvasappid_ofs_scheduleboard_c9d37">
+      <canvasappid>
+        <name>ofs_scheduleboard_c9d37</name>
+      </canvasappid>
+      <iscustomizable>1</iscustomizable>
+      <name>ofs_ofs_OpenFieldService_canvasappid_ofs_scheduleboard_c9d37</name>
+    </appelement>
+  </appelements>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

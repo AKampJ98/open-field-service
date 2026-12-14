@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{1f8f2ea0-f34f-4fdf-9ef1-606369264fc5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{76be1d1f-5971-4adc-8571-20705e68f3a1}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{9908b763-ea03-4ea2-8f6e-8e7659971e09}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5b04a8a5-2356-4704-8d00-f6d7079edda3}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{6e436a23-fdf3-4e5d-943e-2e0bfb353f2a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Agreement Booking Setup" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_agreementbookingsetup" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_agreementbookingsetup" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5d9d3ae9-7157-4957-b399-a3abac4a75cf}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Task Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_tasktype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_tasktype" disabled="false" />
+                      </cell>
+                      <cell id="{ad1072ab-a470-4ad4-aba2-b17e2ebf4ad8}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Agreement Booking Incident" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_agreementbookingincident" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_agreementbookingincident" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ecab519c-c6ff-48db-9c57-32dd7192f94b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Estimated Duration" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_estimatedduration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_estimatedduration" disabled="false" />
+                      </cell>
+                      <cell id="{68fd212f-c48b-4531-8c61-39810905cbe9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Customer Asset" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_customerasset" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_customerasset" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f256672b-d79d-4cf8-8bf5-e5965cbbe593}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Line Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_lineorder" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_lineorder" disabled="false" />
+                      </cell>
+                      <cell id="{8b4bcfb9-da8d-4813-8229-d51c7eb5f733}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Agreement" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_agreement" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_agreement" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0883a1de-da64-4e9a-a6fe-30e5d1972e45}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Inspection Template" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_inspection" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_inspection" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{d65a64c5-14ef-f111-84e9-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{d65a64c5-14ef-f111-84e9-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{7d288c08-b939-4bbf-ae4a-48ef0bff9752}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Has Inspection" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_inspectionenabled" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_inspectionenabled" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a46c0e99-534d-4ce9-ba42-0663fb15840e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Is Copied" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_iscopied" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_iscopied" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{52d99d17-dee3-4d6f-bb98-8b02147ecc05}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/servicetask.js" libraryUniqueId="{c37fbd1f-85c1-4dee-9038-c65558ece0b1}" />
+      </formLibraries>
+      <events>
+        <event name="onchange" application="false" active="false" attribute="ofs_tasktype">
+          <Handlers>
+            <Handler functionName="OFS.ServiceTask.onTaskTypeChange" libraryName="ofs_/scripts/servicetask.js" handlerUniqueId="{4ba61354-1e47-4aa5-8cc0-b1c0437138cd}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_inspection">
+          <Handlers>
+            <Handler functionName="OFS.ServiceTask.onInspectionChange" libraryName="ofs_/scripts/servicetask.js" handlerUniqueId="{956341e8-63fc-457f-b022-11ce9053118b}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Agreement Booking Service Task" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Agreement Booking Service Task main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

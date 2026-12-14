@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{aa7dd623-aded-f111-84e7-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{17e388bf-93f8-4cec-bac8-5355f10eae74}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{dec76dc6-7805-4c1a-bc84-2618e6f03d51}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{90e411a3-36da-4bb2-9615-026b42ba8987}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Task Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_tasktype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_tasktype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{83529565-9a39-43ee-9058-f065b54e74d7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c651e656-8e6d-4107-a867-437c3a0fc9d3}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Estimated Duration" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_estimatedduration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_estimatedduration" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{06936b30-b69d-4bfc-aa62-35b0ab72ef1f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Agreement Booking Incident" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_agreementbookingincident" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_agreementbookingincident" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{058f6769-2d01-4a07-85dc-2297df3f85f3}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Line Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_lineorder" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_lineorder" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/servicetask.js" libraryUniqueId="{7475a9ed-f5c0-4caa-b840-88c73e4009e3}" />
+      </formLibraries>
+      <events>
+        <event name="onchange" application="false" active="false" attribute="ofs_tasktype">
+          <Handlers>
+            <Handler functionName="OFS.ServiceTask.onTaskTypeChange" libraryName="ofs_/scripts/servicetask.js" handlerUniqueId="{c5a23ced-5879-4c5e-90f6-780f2b4def15}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Quick create form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

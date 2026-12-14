@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{1b90f71b-aded-f111-84e7-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{afe18981-9a91-42e3-afb1-a740f8579707}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{b71c87ce-3bd7-417c-b85e-0961950ae6d8}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{908fac69-59d1-4734-8f5a-724a540cf7ce}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_product" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_product" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{b63805ea-8fec-f111-84e7-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{b63805ea-8fec-f111-84e7-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6ac7f5a6-a521-4dc9-8e13-7a8c0ea647a8}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_unit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_unit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{47f913ec-83be-4874-9a74-493e31285426}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_quantity" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="ofs_quantity" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{28bf0547-10e2-4f39-836a-0656cf0dfa06}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_qtytobill" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="ofs_qtytobill" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ce4aa717-72f3-4892-8571-f76c21a0c3f3}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_unitamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="ofs_unitamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{72633d05-3bd7-44c1-875e-96db4396aa5e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_agreementbookingincident" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_agreementbookingincident" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f034c142-fa4a-426e-9e60-72f9601687f7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_lineorder" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_lineorder" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/workorderline.js" libraryUniqueId="{8789e415-df7e-40fe-a276-d9c28c77baaa}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrderLine.onLoad" libraryName="ofs_/scripts/workorderline.js" handlerUniqueId="{f25b98f5-ea85-43bc-af23-0f42898e7965}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_product">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrderLine.onProductChange" libraryName="ofs_/scripts/workorderline.js" handlerUniqueId="{f88712b6-fd13-40af-8d83-143718fdbab5}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_quantity">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrderLine.onQuantityChange" libraryName="ofs_/scripts/workorderline.js" handlerUniqueId="{a3a2861e-07c4-48da-b95e-5e3c4d008156}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_qtytobill">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrderLine.onQuantityChange" libraryName="ofs_/scripts/workorderline.js" handlerUniqueId="{7f7e65fa-31f6-4b12-a6fb-a5ad00242783}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Quick create form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

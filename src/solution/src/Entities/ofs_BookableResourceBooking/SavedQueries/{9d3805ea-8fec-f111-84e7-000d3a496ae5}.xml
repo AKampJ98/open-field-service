@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{9d3805ea-8fec-f111-84e7-000d3a496ae5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_workorder" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_bookableresourcebookingid">
+          <cell name="ofs_workorder" width="125" />
+          <cell name="wo.ofs_serviceaccount" width="200" />
+          <cell name="wo.ofs_city" width="200" />
+          <cell name="wo.ofs_primaryincidenttype" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_bookableresourcebooking">
+          <attribute name="ofs_bookableresourcebookingid" />
+          <attribute name="ofs_workorder" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="ofs_workorder" from="ofs_workorderid" to="ofs_workorder" link-type="outer" alias="wo">
+            <attribute name="ofs_serviceaccount" />
+            <attribute name="ofs_city" />
+            <attribute name="ofs_primaryincidenttype" />
+          </link-entity>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Schedule board card" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="The columns shown on a booking card on the schedule board, in order (BL15.3)." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

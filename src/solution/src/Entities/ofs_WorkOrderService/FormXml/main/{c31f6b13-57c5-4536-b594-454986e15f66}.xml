@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{c31f6b13-57c5-4536-b594-454986e15f66}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{5c4cd6e4-9a2b-4ed0-9f76-147690819186}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_service" showlabel="true" showbar="false" locklevel="0" id="{82922013-6556-4097-b6d7-eb49de1f7160}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Service" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{d7b3c65b-f48e-42d9-9fb2-5755032f43e0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{92a21afd-3b9e-40e9-ac80-e37c6527c5dd}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Work Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorder" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{447b49bc-b9fa-475a-af34-42b3c48b6897}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Service" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_service" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_service" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{bb3805ea-8fec-f111-84e7-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{bb3805ea-8fec-f111-84e7-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{a4b2c880-9594-4908-b8cc-818dd7f4a207}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Line Status" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_linestatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_linestatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{22c9d62b-0e26-4064-922b-0c3d74873f84}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Unit" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_unit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_unit" disabled="false" />
+                      </cell>
+                      <cell id="{b9aaec2a-4cd9-4db4-a986-3208bdef245b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Work Order Incident" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorderincident" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorderincident" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8db6eff5-e224-4b25-961f-78a0ed1c28b0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Customer Asset" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_customerasset" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_customerasset" disabled="false" />
+                      </cell>
+                      <cell id="{34eac6cf-570a-437e-bd97-db5c8d9bea20}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Booking" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_booking" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_booking" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5c384a4b-7739-4b47-b9fb-1d69da856e46}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Line Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_lineorder" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_lineorder" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{756ba518-29d4-4869-809d-70324647568d}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_duration_and_price" showlabel="true" showbar="false" locklevel="0" id="{d8c27cf5-4720-4815-bed3-410de58f42df}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Duration and Price" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9812ffc8-b76e-4e8d-9c02-5e351f7859cd}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Estimate Duration" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_estimateduration" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_estimateduration" disabled="false" />
+                      </cell>
+                      <cell id="{7f464bd5-16af-48e2-977a-e486d8103630}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Unit Amount" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_unitamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="ofs_unitamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bf9849fe-1bca-4077-a37d-98b07c56fb97}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Duration" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_duration" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_duration" disabled="false" />
+                      </cell>
+                      <cell id="{2748edfa-9005-4d29-b642-fa3dcdbf2fa1}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Discount %" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_discountpercent" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="ofs_discountpercent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{38f2dd8f-5e90-4033-9957-6072763d94fd}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Duration To Bill" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_durationtobill" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_durationtobill" disabled="false" />
+                      </cell>
+                      <cell id="{6d449237-d288-4b20-ac16-42a585212cb6}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Total Amount" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_totalamount" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="ofs_totalamount" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/workorderline.js" libraryUniqueId="{87d3e591-5fce-4fc0-9926-a47c89ae7a74}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrderLine.onLoad" libraryName="ofs_/scripts/workorderline.js" handlerUniqueId="{c9a9f420-9b29-46c9-a15f-4367bc57d9c4}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_service">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrderLine.onProductChange" libraryName="ofs_/scripts/workorderline.js" handlerUniqueId="{ef5da898-d134-4dd1-96bf-f7f4ae1ddbfb}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_workorderincident">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrderLine.onIncidentChange" libraryName="ofs_/scripts/workorderline.js" handlerUniqueId="{2f97ffbb-03c2-4e5c-bc8f-26499f8048aa}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Work Order Service" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Work Order Service main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

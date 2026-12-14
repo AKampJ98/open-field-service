@@ -1,0 +1,324 @@
+/* Open Field Service · schedule board (D37). Matches the work hours controls' look. */
+.ofs-sb { display: flex; flex-direction: column; position: relative; width: 100%; min-height: 0; background: #fff; box-sizing: border-box; padding: 6px 8px; container: ofs-sb / inline-size;
+  font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; color: #242424; }
+.ofs-sb *, .ofs-sb *::before, .ofs-sb *::after { box-sizing: border-box; }
+
+/* ---------- Top bar: one row, the filter row on demand ---------- */
+.ofs-sb-toolbar { flex: 0 0 auto; }
+.ofs-sb-row1, .ofs-sb-row2 { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.ofs-sb-row2 { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 6px; padding: 4px 6px; }
+/* Find availability: one panel of changeable filters (BL15.11). */
+.ofs-sb-find { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 6px; padding: 6px 10px; background: #f5f9fd; border: 1px solid #c7e0f4; border-radius: 6px; }
+.ofs-sb-findhead { display: inline-flex; align-items: center; gap: 6px; color: #0f6cbd; }
+.ofs-sb-findhead .ofs-sb-strong { color: #0b3a66; }
+.ofs-sb-findname { color: #242424; font-weight: 600; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-ffield { display: inline-flex; align-items: center; gap: 5px; }
+.ofs-sb-flabel { font-size: 12px; font-weight: 600; color: #424242; }
+.ofs-sb-find .ofs-sb-input, .ofs-sb-find .ofs-sb-select, .ofs-sb-find .ofs-sb-btn { height: 28px; }
+.ofs-sb-fdate { width: 132px; }
+.ofs-sb-stepper { display: inline-flex; }
+.ofs-sb-stepper .ofs-sb-step { width: 28px; padding: 0; font-weight: 600; }
+.ofs-sb-stepper .ofs-sb-step:first-child { border-radius: 4px 0 0 4px; border-right: 0; }
+.ofs-sb-stepper .ofs-sb-step:last-child { border-radius: 0 4px 4px 0; border-left: 0; }
+.ofs-sb-stepper .ofs-sb-fdur { width: 96px; border-radius: 0; text-align: center; }
+.ofs-sb-btn.ofs-sb-linkbtn { height: auto; border: 0; background: none; padding: 0 2px; color: #0f6cbd; text-decoration: underline; }
+.ofs-sb-btn.ofs-sb-linkbtn:hover:not(:disabled) { background: none; color: #115ea3; }
+.ofs-sb-selectionwrap { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 20; }
+.ofs-sb-selection { display: flex; align-items: center; gap: 6px; background: #fff8e6; border: 1px solid #f7e1a8; border-radius: 8px; padding: 6px 10px; box-shadow: 0 4px 14px rgba(0,0,0,.18); white-space: nowrap; }
+.ofs-sb-spacer { flex: 1 1 auto; }
+.ofs-sb-divider { width: 1px; height: 20px; background: #e0e0e0; margin: 0 2px; }
+.ofs-sb-btn { height: 30px; border: 1px solid #d1d1d1; background: #fff; border-radius: 4px; padding: 0 10px; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+.ofs-sb-btn:hover:not(:disabled) { background: #f5f5f5; }
+.ofs-sb-btn:disabled { color: #bdbdbd; cursor: default; }
+.ofs-sb-btn:focus-visible, .ofs-sb-select:focus-visible, .ofs-sb-input:focus-visible, .ofs-sb-card:focus-visible, .ofs-sb-reqrow:focus-visible, .ofs-sb-resname:focus-visible, .ofs-sb-splitter:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+.ofs-sb-primary { background: #0f6cbd; border-color: #0f6cbd; color: #fff; }
+.ofs-sb-primary:hover:not(:disabled) { background: #115ea3; }
+.ofs-sb-icon { width: 16px; height: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ofs-sb-ibtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 30px; padding: 0; }
+.ofs-sb-ibtn-text { width: auto; padding: 0 10px 0 8px; }
+.ofs-sb-seg { display: inline-flex; }
+.ofs-sb-seg .ofs-sb-btn { border-radius: 0; }
+.ofs-sb-seg .ofs-sb-btn + .ofs-sb-btn { border-left: 0; }
+.ofs-sb-seg .ofs-sb-btn:first-child { border-radius: 4px 0 0 4px; }
+.ofs-sb-seg .ofs-sb-btn:last-child { border-radius: 0 4px 4px 0; }
+.ofs-sb-on, .ofs-sb-on:hover:not(:disabled) { background: #0f6cbd; color: #fff; border-color: #0f6cbd; }
+.ofs-sb-select, .ofs-sb-input { height: 30px; border: 1px solid #d1d1d1; border-radius: 4px; padding: 0 6px; font: inherit; color: inherit; background: #fff; max-width: 240px; }
+.ofs-sb-view { max-width: 200px; }
+.ofs-sb-zone { max-width: none; width: 320px; }
+.ofs-sb-num { width: 80px; }
+/* The custom page's own styles give every range input a size and hide its track, so the slider is styled in full here. */
+.ofs-sb input.ofs-sb-zoom { display: inline-block; -webkit-appearance: none; appearance: none; width: 90px; height: 30px; margin: 0 4px; padding: 0; background: transparent; cursor: pointer; }
+.ofs-sb input.ofs-sb-zoom[hidden] { display: none; }
+.ofs-sb input.ofs-sb-zoom::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #d1d1d1; }
+.ofs-sb input.ofs-sb-zoom::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #0f6cbd; border: 2px solid #fff; box-shadow: 0 0 0 1px #0f6cbd; }
+.ofs-sb input.ofs-sb-zoom::-moz-range-track { height: 4px; border-radius: 2px; background: #d1d1d1; }
+.ofs-sb input.ofs-sb-zoom::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: #0f6cbd; border: 2px solid #fff; box-shadow: 0 0 0 1px #0f6cbd; }
+.ofs-sb input.ofs-sb-zoom:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+/* The date range is a button; the date field lies over it, invisible, so a click opens the browser's picker. */
+.ofs-sb-datebtn { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 8px; border: 1px solid transparent; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.ofs-sb-datebtn:hover { background: #f5f5f5; border-color: #d1d1d1; }
+.ofs-sb-datebtn:focus-within { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+.ofs-sb-range { font-weight: 600; }
+.ofs-sb-dateinput { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; cursor: pointer; }
+.ofs-sb-dateinput::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; cursor: pointer; }
+.ofs-sb-searchbox { position: relative; display: inline-flex; align-items: center; }
+.ofs-sb-searchbox .ofs-sb-icon { position: absolute; left: 8px; color: #616161; pointer-events: none; }
+.ofs-sb-searchbox .ofs-sb-input { width: 150px; padding-left: 30px; }
+.ofs-sb-toggle { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.ofs-sb-multi { position: relative; }
+.ofs-sb-multi-list { position: absolute; z-index: 30; top: calc(100% + 2px); left: 0; min-width: 220px; max-height: 280px; overflow: auto;
+  background: #fff; border: 1px solid #d1d1d1; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.15); padding: 6px; }
+.ofs-sb-multi-item { display: flex; align-items: center; gap: 6px; padding: 3px 2px; cursor: pointer; white-space: nowrap; }
+.ofs-sb-active { border-color: #0f6cbd; color: #0f6cbd; }
+.ofs-sb-on.ofs-sb-active { color: #fff; }
+.ofs-sb-chip-filter { display: inline-flex; align-items: center; gap: 2px; background: #ebf3fc; border: 1px solid #b4d6fa; border-radius: 12px; padding: 1px 2px 1px 10px; font-size: 12px; }
+.ofs-sb-chipx { height: auto; border: 0; background: transparent; padding: 0 6px; cursor: pointer; font: inherit; color: inherit; border-radius: 10px; }
+.ofs-sb-chipx:hover { background: rgba(0,0,0,.08); }
+.ofs-sb-muted { color: #616161; font-size: 12px; }
+.ofs-sb-strong { font-weight: 600; }
+/* Narrower boards: the time zone button keeps its clock (the tooltip names the zone), then Filters keeps its icon. */
+@container ofs-sb (max-width: 1250px) {
+  .ofs-sb-zonebtn { width: 30px; padding: 0; }
+  .ofs-sb-zonebtn > span { display: none; }
+}
+@container ofs-sb (max-width: 1100px) {
+  .ofs-sb-filterbtn:not(.ofs-sb-active) { width: 30px; padding: 0; }
+  .ofs-sb-filterbtn:not(.ofs-sb-active) > span { display: none; }
+  .ofs-sb-searchbox .ofs-sb-input { width: 120px; }
+}
+/* Popovers: the time zone and the legend. The legend also opens while the pointer is over its button. */
+.ofs-sb-pop { position: relative; display: inline-flex; }
+.ofs-sb-poppanel { display: none; position: absolute; z-index: 35; top: 100%; right: 0; padding-top: 4px; }
+.ofs-sb-pop-open .ofs-sb-poppanel, .ofs-sb-pop-hover:hover .ofs-sb-poppanel, .ofs-sb-pop-hover:has(> .ofs-sb-btn:focus-visible) .ofs-sb-poppanel { display: block; }
+.ofs-sb-pop-left .ofs-sb-poppanel { left: 0; right: auto; }
+.ofs-sb-popbox { background: #fff; border: 1px solid #d1d1d1; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.16); padding: 10px 12px; }
+.ofs-sb-popform { display: grid; gap: 8px; width: 340px; }
+.ofs-sb-popform .ofs-sb-muted { font-weight: 400; }
+
+/* ---------- Timeline ---------- */
+.ofs-sb-main { position: relative; flex: 1 1 auto; min-height: 160px; display: flex; flex-direction: column; }
+.ofs-sb-timeline { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; border: 1px solid #d1d1d1; border-radius: 4px; user-select: none; }
+.ofs-sb-head { position: sticky; top: 0; z-index: 6; background: #fafafa; border-bottom: 1px solid #d1d1d1; }
+.ofs-sb-headrow { display: flex; height: 40px; }
+.ofs-sb-corner { position: sticky; left: 0; z-index: 7; flex: 0 0 236px; width: 236px; background: #fafafa; border-right: 1px solid #d1d1d1;
+  padding: 0 8px; line-height: 40px; font-weight: 600; font-size: 12px; }
+.ofs-sb-ruler { position: relative; height: 40px; flex: 0 0 auto; }
+.ofs-sb-daylabel { position: absolute; top: 3px; font-weight: 600; font-size: 11px; white-space: nowrap; }
+.ofs-sb-tick { position: absolute; top: 20px; height: 20px; padding-left: 3px; border-left: 1px solid #d6d6d6; font-size: 11px; color: #424242; white-space: nowrap; }
+.ofs-sb-tick.ofs-sb-major { border-left: 2px solid #8a8886; }
+.ofs-sb-daycol { position: absolute; top: 0; height: 40px; line-height: 40px; padding: 0 6px; border-left: 1px solid #e0e0e0; font-size: 12px; white-space: nowrap; overflow: hidden; }
+.ofs-sb-daycol.ofs-sb-major { border-left: 2px solid #8a8886; font-weight: 600; }
+.ofs-sb-daycol.ofs-sb-today { background: #ebf3fc; }
+.ofs-sb-body { position: relative; }
+.ofs-sb-row { position: absolute; left: 0; border-bottom: 1px solid #e0e0e0; }
+.ofs-sb-name { position: sticky; left: 0; z-index: 4; width: 236px; height: 100%; padding: 4px 8px; background: #fff; border-right: 1px solid #d1d1d1; overflow: hidden; }
+.ofs-sb-nameline { display: flex; align-items: baseline; gap: 6px; }
+.ofs-sb-resname { flex: 1 1 auto; min-width: 0; text-align: left; border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: #0f6cbd; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-resname:hover { text-decoration: underline; }
+.ofs-sb-load { font-size: 11px; color: #424242; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ofs-sb-over { color: #a4262c; font-weight: 600; }
+.ofs-sb-meta { font-size: 11px; color: #616161; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-local { font-size: 11px; color: #0f6cbd; white-space: nowrap; }
+.ofs-sb-track { position: absolute; top: 0; bottom: 0; background: #fff; cursor: cell; }
+/* Outside working hours, closures and time off: darker grey with fine diagonal stripes (BL15.2). */
+.ofs-sb-off { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(45deg, #cfcfcf 0, #cfcfcf 2px, #e6e6e6 2px, #e6e6e6 7px); }
+.ofs-sb-dayline { position: absolute; top: 0; bottom: 0; border-left: 2px solid #8a8886; z-index: 1; }
+.ofs-sb-slot { position: absolute; top: 2px; bottom: 2px; background: rgba(16,124,16,.12); outline: 2px dashed #107c10; outline-offset: -2px; z-index: 1; }
+.ofs-sb-slotmark { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #0f6cbd; z-index: 2; }
+/* Hide non-working hours: a double line where time was left out (BL15.17). */
+.ofs-sb-gap { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-left: 1px solid #8a8886; border-right: 1px solid #8a8886; background: #f3f2f1; z-index: 1; }
+.ofs-sb-gaphead { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-left: 1px solid #8a8886; border-right: 1px solid #8a8886; background: #f3f2f1; }
+/* Marking empty time for the Book dialog (BL15.16). */
+.ofs-sb-ghost.ofs-sb-marking { border-color: #107c10; background: rgba(16,124,16,.14); color: #0e4e0e; }
+/* Under the sticky resource names (z-index 4), over the bookings. */
+.ofs-sb-now { position: absolute; top: 0; width: 2px; margin-left: -1px; height: 100%; background: #c50f1f; z-index: 3; pointer-events: none; }
+.ofs-sb-nowmark { position: absolute; bottom: 0; width: 0; height: 0; margin-left: -5px; border: 5px solid transparent; border-top: 6px solid #c50f1f; border-bottom: 0; pointer-events: none; }
+.ofs-sb-loading { background: linear-gradient(90deg, #f5f5f5 0%, #ebebeb 50%, #f5f5f5 100%); background-size: 400px 100%; animation: ofs-sb-shimmer 1.2s linear infinite; }
+@keyframes ofs-sb-shimmer { from { background-position: -400px 0; } to { background-position: 400px 0; } }
+.ofs-sb-empty { padding: 16px; color: #616161; }
+
+/* ---------- Booking cards ---------- */
+.ofs-sb-card { position: absolute; z-index: 2; border-radius: 3px; border-left: 5px solid; padding: 1px 6px 1px 5px; overflow: hidden;
+  font-size: 11px; line-height: 13px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.ofs-sb-card:hover { filter: brightness(1.06); }
+.ofs-sb-card.ofs-sb-selected { outline: 2px solid #242424; outline-offset: 1px; z-index: 3; }
+.ofs-sb-cardtitle { position: relative; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-cardline { position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-resize { position: absolute; top: 0; right: 0; bottom: 0; width: 8px; cursor: ew-resize; }
+/* The start handle, just inside the priority stripe: dragging it lengthens the booking back in time. */
+.ofs-sb-resize.ofs-sb-resize-start { left: 0; right: auto; }
+.ofs-sb-resize:hover { background: rgba(255,255,255,.35); }
+.ofs-sb-canceled { opacity: .55; text-decoration: line-through; cursor: pointer; }
+.ofs-sb-pending { background: repeating-linear-gradient(45deg, #deecf9 0, #deecf9 6px, #c7e0f4 6px, #c7e0f4 12px) !important; color: #0b3a66 !important; outline: 2px dashed #0f6cbd; outline-offset: -2px; cursor: progress; animation: ofs-sb-pulse 1s ease-in-out infinite alternate; }
+@keyframes ofs-sb-pulse { from { opacity: .65; } to { opacity: 1; } }
+/* Overlap: dark diagonal hatching. Outside working hours: dots and a dark bottom bar. Patterns, not only colour. */
+.ofs-sb-mark-overlap { position: absolute; top: 0; bottom: 0; pointer-events: none; background: repeating-linear-gradient(-45deg, rgba(0,0,0,.42) 0, rgba(0,0,0,.42) 3px, transparent 3px, transparent 7px); }
+.ofs-sb-mark-outside { position: absolute; top: 0; bottom: 0; pointer-events: none; border-bottom: 4px solid #3b3a39;
+  background-image: radial-gradient(rgba(255,255,255,.8) 1px, transparent 1.6px); background-size: 5px 5px; }
+.ofs-sb-chip { position: relative; display: block; height: 16px; margin: 1px 4px; padding: 0 4px; line-height: 16px; border-left-width: 4px; border-radius: 2px; white-space: nowrap; text-overflow: ellipsis; box-shadow: none; }
+.ofs-sb-chiptime { font-variant-numeric: tabular-nums; opacity: .9; }
+.ofs-sb-has-overlap::after, .ofs-sb-has-outside::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.ofs-sb-has-overlap::after { background: repeating-linear-gradient(-45deg, rgba(0,0,0,.35) 0, rgba(0,0,0,.35) 3px, transparent 3px, transparent 7px); }
+.ofs-sb-has-outside::after { border-bottom: 3px solid #3b3a39; background-image: radial-gradient(rgba(255,255,255,.8) 1px, transparent 1.6px); background-size: 5px 5px; }
+.ofs-sb-daycell { position: absolute; top: 0; bottom: 0; padding-top: 16px; border-left: 1px solid #edebe9; overflow: hidden; }
+.ofs-sb-daycell.ofs-sb-major { border-left: 2px solid #8a8886; }
+.ofs-sb-dayhours { position: absolute; top: 1px; right: 4px; font-size: 10px; color: #424242; font-variant-numeric: tabular-nums; }
+.ofs-sb-more { margin: 0 4px; font-size: 10px; color: #424242; }
+.ofs-sb-ghost { z-index: 10; pointer-events: none; border: 2px dashed #0f6cbd; border-radius: 3px; background: rgba(15,108,189,.18);
+  padding: 2px 5px; font-size: 11px; font-weight: 600; color: #0b3a66; white-space: nowrap; overflow: hidden; }
+.ofs-sb-ghost.ofs-sb-floating { z-index: 1000; border: 0; background: #0f6cbd; color: #fff; padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.25); font-family: "Segoe UI", system-ui, sans-serif; }
+body.ofs-sb-dragging, body.ofs-sb-dragging * { cursor: grabbing !important; user-select: none !important; }
+
+/* ---------- Legend (in its popover) ---------- */
+.ofs-sb-legend { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: #424242; white-space: nowrap; }
+.ofs-sb-legend > li { display: flex; align-items: center; }
+.ofs-sb-legend .ofs-sb-key { position: relative; inset: auto; display: inline-block; flex: 0 0 22px; width: 22px; height: 13px; margin-right: 8px; border: 1px solid #c8c6c4; outline-offset: -2px; }
+.ofs-sb-key-work { background: #fff; }
+.ofs-sb-key-card { background: #2b88d8; border-left: 4px solid #e3008c !important; }
+.ofs-sb-legend .ofs-sb-mark-overlap { background-color: #2b88d8; }
+.ofs-sb-legend .ofs-sb-mark-outside { background-color: #2b88d8; border-bottom-width: 3px; }
+.ofs-sb-legend .ofs-sb-key-now { border: 0; background: linear-gradient(90deg, transparent 10px, #c50f1f 10px, #c50f1f 12px, transparent 12px); }
+.ofs-sb-legend .ofs-sb-key-gap { border: 0; background: linear-gradient(90deg, transparent 8px, #8a8886 8px, #8a8886 9px, #f3f2f1 9px, #f3f2f1 12px, #8a8886 12px, #8a8886 13px, transparent 13px); }
+
+/* ---------- Requirement pane ---------- */
+/* ---------- Splitter ---------- */
+.ofs-sb-splitter { flex: 0 0 9px; position: relative; cursor: row-resize; touch-action: none; }
+.ofs-sb-splitter::after { content: ""; position: absolute; left: 50%; top: 3px; width: 36px; height: 3px; margin-left: -18px; border-radius: 2px; background: #c8c6c4; }
+.ofs-sb-splitter:hover::after, body.ofs-sb-resizing .ofs-sb-splitter::after { background: #0f6cbd; }
+body.ofs-sb-resizing, body.ofs-sb-resizing * { cursor: row-resize !important; user-select: none !important; }
+.ofs-sb-reqpane { flex: 0 0 30%; min-height: 120px; display: flex; flex-direction: column; }
+.ofs-sb-reqpane.ofs-sb-collapsed { min-height: 0; border-top: 1px solid #e0e0e0; padding-top: 6px; margin-top: 6px; }
+.ofs-sb-collapsed .ofs-sb-reqlist { display: none; }
+.ofs-sb-collapsed .ofs-sb-reqbar { margin-bottom: 0; }
+.ofs-sb-reqbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.ofs-sb-paneTitle { font-weight: 600; margin-right: 4px; }
+.ofs-sb-reqlist { flex: 1 1 auto; min-height: 0; overflow: auto; border: 1px solid #d1d1d1; border-radius: 4px; user-select: none; }
+.ofs-sb-reqrow { display: grid; grid-template-columns: 26px minmax(90px,1.1fr) minmax(90px,1.3fr) minmax(70px,.9fr) minmax(90px,1.2fr) minmax(60px,.7fr) minmax(100px,1fr) minmax(110px,1.2fr);
+  align-items: center; gap: 6px; padding: 5px 8px; border-bottom: 1px solid #edebe9; font-size: 12px; cursor: grab; }
+.ofs-sb-reqrow > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-reqrow:hover:not(.ofs-sb-reqhead) { background: #f5f5f5; }
+.ofs-sb-reqrow.ofs-sb-selected { background: #ebf3fc; }
+.ofs-sb-reqhead { position: sticky; top: 0; z-index: 1; background: #fafafa; font-weight: 600; cursor: default; }
+.ofs-sb-prio { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; vertical-align: middle; }
+.ofs-sb-overdue { color: #a4262c; font-weight: 600; }
+
+/* ---------- Menu, dialogs and messages ---------- */
+.ofs-sb-menu { position: absolute; z-index: 40; min-width: 210px; max-height: 70%; overflow: auto; background: #fff; border: 1px solid #d1d1d1; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.18); padding: 4px 0; }
+.ofs-sb-menuitem { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 6px 14px; font: inherit; color: inherit; cursor: pointer; }
+.ofs-sb-menuitem:hover:not(:disabled), .ofs-sb-menuitem:focus-visible { background: #f0f6fc; outline: none; }
+.ofs-sb-menuitem:disabled { color: #616161; cursor: default; }
+.ofs-sb-menuitem.ofs-sb-danger { color: #a4262c; }
+.ofs-sb-dangerbtn { background: #c50f1f; border-color: #c50f1f; color: #fff; }
+.ofs-sb-dangerbtn:hover:not(:disabled) { background: #a4262c; }
+.ofs-sb-confirm { max-width: 420px; }
+.ofs-sb-confirm p { margin: 0 0 8px; }
+.ofs-sb-menuhead { padding: 7px 14px 2px; font-size: 11px; font-weight: 600; color: #616161; border-top: 1px solid #edebe9; margin-top: 3px; }
+.ofs-sb-backdrop { position: absolute; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.25); }
+.ofs-sb-dialog { box-sizing: border-box; min-width: 340px; max-width: 90%; background: #fff; border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.25); padding: 16px 18px; }
+.ofs-sb-dialog-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.ofs-sb-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+/* A field fills its grid cell and never spills out of it: date and time inputs have a wide built-in minimum. */
+.ofs-sb-field { display: grid; gap: 4px; min-width: 0; font-size: 12px; font-weight: 600; }
+/* Its content may shrink too: a long requirement row otherwise widens the field past the dialog. */
+.ofs-sb-field > * { min-width: 0; }
+.ofs-sb-field .ofs-sb-input, .ofs-sb-field .ofs-sb-select { box-sizing: border-box; width: 100%; min-width: 0; max-width: none; font-weight: 400; }
+.ofs-sb-dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+/* The Book dialog (BL15.16). */
+.ofs-sb-bookdlg { display: grid; gap: 12px; width: 620px; max-width: 100%; }
+.ofs-sb-bookdlg > * { min-width: 0; }
+.ofs-sb-bookreq { gap: 6px; }
+.ofs-sb-booktools { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.ofs-sb-bookreq .ofs-sb-booksearch { flex: 1 1 auto; width: auto; max-width: none; font-weight: 400; }
+.ofs-sb-booktools .ofs-sb-select { width: 190px; font-weight: 400; }
+.ofs-sb-booklist { max-height: 260px; overflow: auto; border: 1px solid #d1d1d1; border-radius: 4px; font-weight: 400; }
+.ofs-sb-bookitem { display: grid; grid-template-columns: 16px minmax(90px, auto) 1fr auto; align-items: center; gap: 8px; padding: 6px 10px 6px 8px; border-bottom: 1px solid #edebe9; border-left: 4px solid transparent; cursor: pointer; }
+.ofs-sb-bookitem:hover { background: #f5f5f5; }
+.ofs-sb-bookitem.ofs-sb-selected { background: #ebf3fc; }
+/* The selection mark: a radio circle, separate from the priority stripe. */
+.ofs-sb-radio { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #8a8886; background: #fff; }
+.ofs-sb-radio-on { border: 5px solid #0f6cbd; }
+/* A requirement that is already chosen (Book another resource, Find availability, or selected in the list). */
+.ofs-sb-bookchosen { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #b4d6fa; border-left: 4px solid transparent; border-radius: 4px; background: #ebf3fc; font-weight: 400; }
+.ofs-sb-bookchosen .ofs-sb-bookmeta { flex: 1 1 auto; min-width: 0; }
+.ofs-sb-bookchosen .ofs-sb-strong, .ofs-sb-bookchosen .ofs-sb-linkbtn { flex: none; white-space: nowrap; }
+.ofs-sb-bookitem:focus-visible { outline: 2px solid #0f6cbd; outline-offset: -2px; }
+.ofs-sb-bookmeta { color: #424242; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-bookdur { color: #616161; font-size: 12px; white-space: nowrap; }
+.ofs-sb-error { color: #a4262c; font-size: 12px; min-height: 1em; margin-top: 6px; }
+.ofs-sb-status .ofs-sb-error { background: #fde7e9; border: 1px solid #f1bbbc; border-radius: 4px; padding: 8px 10px; margin: 0 0 6px; font-size: 13px; }
+.ofs-sb-toast { position: absolute; top: 6px; right: 10px; z-index: 60; display: none; align-items: flex-start; gap: 8px; max-width: min(560px, 80%);
+  background: #fff; border: 1px solid #d1d1d1; border-left: 4px solid #107c10; border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 8px 6px 8px 12px; }
+.ofs-sb-toast.ofs-sb-show { display: flex; }
+.ofs-sb-toast-error { border-left-color: #a4262c; }
+
+/* ---------- Board parts hidden while the crew planner shows (BL20.8) ---------- */
+.ofs-sb > [hidden] { display: none !important; }
+
+/* ---------- Crews on the timeline (BL20.4) ---------- */
+.ofs-sb-crewrow .ofs-sb-name { background: #f5f9fd; }
+.ofs-sb-memberrow .ofs-sb-name { padding-left: 26px; background: #fcfcfc; }
+.ofs-sb-memberrow .ofs-sb-track { background-color: #fcfcfc; }
+.ofs-sb-expand { flex: 0 0 auto; width: 18px; height: 18px; padding: 0; border: 0; background: none; color: #424242; font-size: 12px; line-height: 18px; cursor: pointer; border-radius: 3px; }
+.ofs-sb-expand:hover { background: #e0e0e0; }
+.ofs-sb-expand:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+.ofs-sb-leader { color: #c19c00; font-size: 12px; }
+/* A crew's job: one bar with a double edge, standing for each member's booking. */
+.ofs-sb-card.ofs-sb-crewbar { box-shadow: inset 0 0 0 2px rgba(255,255,255,.55), 0 0 0 1px rgba(0,0,0,.25); }
+/* A member's own booking made for a crew: a dotted bottom edge. */
+.ofs-sb-card.ofs-sb-ofcrew { border-bottom: 2px dotted rgba(0,0,0,.45); }
+.ofs-sb-key-crew { background: #2b88d8; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); }
+
+/* ---------- Preferred resources in Find availability (BL19.3) ---------- */
+.ofs-sb-heart { flex: 0 0 auto; color: #c50f1f; font-size: 13px; cursor: default; }
+.ofs-sb-legend .ofs-sb-key.ofs-sb-key-heart { border: 0; color: #c50f1f; font-style: normal; text-align: center; line-height: 13px; }
+
+/* ---------- Crew planner (BL20.8) ---------- */
+.ofs-cp { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ofs-cp-busy { cursor: progress; }
+.ofs-cp-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.ofs-cp-title { font-size: 16px; font-weight: 600; margin-right: 8px; }
+.ofs-cp-note { max-width: 420px; }
+.ofs-cp-grid { display: grid; flex: 1 1 auto; min-height: 0; overflow: auto; align-content: start; border: 1px solid #e0e0e0; border-radius: 6px; }
+.ofs-cp-grid > div { border-right: 1px solid #edebe9; border-bottom: 1px solid #edebe9; }
+.ofs-cp-corner, .ofs-cp-day { position: sticky; top: 0; z-index: 2; background: #faf9f8; padding: 6px 8px; font-size: 12px; font-weight: 600; color: #424242; }
+.ofs-cp-day.ofs-sb-today { background: #ebf3fc; }
+.ofs-cp-crew { position: sticky; left: 0; z-index: 1; background: #f5f9fd; padding: 8px; display: flex; align-items: flex-start; }
+.ofs-cp-freehead { background: #faf9f8; color: #616161; font-weight: 600; font-size: 12px; }
+.ofs-cp-cell { min-height: 64px; padding: 4px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.ofs-cp-free { background: #faf9f8; }
+.ofs-cp-over { background: #deecf9 !important; outline: 2px dashed #0f6cbd; outline-offset: -3px; }
+.ofs-cp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.ofs-cp-chip { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; padding: 1px 2px 1px 8px; border: 1px solid #b4d6fa; border-radius: 12px; background: #ebf3fc; font-size: 12px; cursor: grab; user-select: none; }
+.ofs-cp-free .ofs-cp-chip { padding-right: 8px; background: #fff; border-color: #d1d1d1; }
+.ofs-cp-chip:active { cursor: grabbing; }
+.ofs-cp-chip:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+.ofs-cp-chipname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-cp-leader { font-weight: 600; }
+.ofs-cp-off { opacity: .6; }
+.ofs-cp-away { background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.09) 0 4px, transparent 4px 8px); }
+.ofs-cp-double { border-color: #c50f1f; box-shadow: 0 0 0 1px #c50f1f; }
+.ofs-cp-count { font-size: 11px; color: #616161; }
+.ofs-cp-hasjobs .ofs-cp-count { color: #0f6cbd; font-weight: 600; }
+.ofs-cp-chip { touch-action: none; }
+.ofs-cp-ghost { position: fixed; z-index: 1000; pointer-events: none; box-shadow: 0 4px 12px rgba(0,0,0,.2); font: 12px "Segoe UI", system-ui, sans-serif; }
+/* A bigger target for taking someone off a crew. */
+.ofs-cp-chip .ofs-sb-chipx { min-width: 22px; min-height: 20px; padding: 0 6px; font-size: 14px; line-height: 20px; }
+
+/* ---------- Days a member isn't on the expanded crew (BL20.4) ---------- */
+.ofs-sb-offcrew { position: absolute; top: 0; bottom: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  background: repeating-linear-gradient(-45deg, rgba(15,108,189,.13) 0 6px, rgba(255,255,255,.55) 6px 12px); border-left: 1px solid rgba(15,108,189,.35); border-right: 1px solid rgba(15,108,189,.35); }
+.ofs-sb-offcrew > span { position: absolute; left: 6px; bottom: 2px; font-size: 11px; color: #0b3a66; background: rgba(255,255,255,.85); padding: 0 4px; border-radius: 3px; white-space: nowrap; }
+/* A drop that isn't possible here (BL20.5, BL20.6). */
+.ofs-sb-ghost.ofs-sb-blocked { background: #fde7e9; border-color: #c50f1f; color: #a4262c; font-weight: 600; min-width: max-content; overflow: visible; padding: 0 8px; line-height: 1.2; display: flex; align-items: center; }
+
+/* ---------- Lower rows for a crew's members (BL20.4) ---------- */
+.ofs-sb-memberrow .ofs-sb-name { padding: 2px 8px 2px 26px; box-shadow: inset 3px 0 0 #b4d6fa; }
+.ofs-sb-memberrow .ofs-sb-nameline { align-items: center; }
+.ofs-sb-memberrow .ofs-sb-resname { font-size: 12px; }
+.ofs-sb-memberrow .ofs-sb-load, .ofs-sb-memberrow .ofs-sb-meta { font-size: 10.5px; }
+.ofs-sb-memberrow .ofs-sb-card .ofs-sb-cardline { display: none; }
+.ofs-sb-crewrow { border-bottom-color: #b4d6fa; }
+/* While a requirement is dragged, a crew's member rows show that they take no new booking. */
+.ofs-sb-req-dragging .ofs-sb-memberrow .ofs-sb-track::after { content: ""; position: absolute; inset: 0; z-index: 3;
+  background: repeating-linear-gradient(135deg, rgba(197,15,31,.10) 0 6px, rgba(255,255,255,.35) 6px 12px); }
+.ofs-sb-req-dragging .ofs-sb-memberrow .ofs-sb-name { color: #a4262c; }

@@ -1,0 +1,340 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{36a83764-c0ec-f111-84e7-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_visit" id="{a93e4f52-8e5c-4ed6-8802-b1a4c04930a4}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Visit" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_visit" showlabel="true" showbar="false" locklevel="0" id="{e3d5c20e-4404-4dd9-8b69-7e0206c7ea31}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Visit" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{469d716d-5334-430f-b934-16a33a849c9f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorder" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{39b29c3e-b9b3-45c9-961e-cc76b6bf20f0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_bookingstatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_bookingstatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d23a75e2-e210-40ef-af25-e4ed533e5866}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_starttime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_starttime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fd9425af-53bb-49f5-a655-73932930c548}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_endtime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_endtime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cfeda047-b31c-4da4-ac87-699cda2e3d4f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_actualarrivaltime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_actualarrivaltime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{08837d48-60ab-4f3a-aa0b-bedf4531bbe0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_actualendtime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_actualendtime" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d51ea8f4-6aac-4593-beee-399e8f4ea38b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_outcomenote" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_outcomenote" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_work_order" showlabel="false" showbar="false" locklevel="0" id="{e7a6e2f6-70f3-4410-b1c6-82300f1409b8}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Work Order" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e74d242d-38ee-4f1e-9f1c-f90c3a35aefd}" showlabel="false" rowspan="14" auto="false" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorder1" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorder" disabled="false" uniqueid="{9ede34b0-91e3-4616-b0f0-e087dcb86656}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_tasks_products_and_services" id="{a254ab2f-0f7a-40dc-95f5-07b225d1b356}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Tasks, Products and Services" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_tasks_products_and_services" showlabel="false" showbar="false" locklevel="0" id="{bbfdfd2a-c51c-4e44-9229-a04cf25a3bf5}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Tasks, Products and Services" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{707a8967-d24c-42cb-8cd0-ea430647c5df}" showlabel="false" rowspan="24" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Tasks, Products and Services" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorder2" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorder" disabled="false" uniqueid="{da18f8cf-cd85-460b-b0db-7f5f71d6a6bb}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_timeline" id="{7f49de27-f8cc-4e97-9166-f662965e9dc1}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true" availableforphone="false">
+          <labels>
+            <label description="Timeline" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_timeline" showlabel="false" showbar="false" locklevel="0" id="{e87adb68-7763-4de8-834a-a89a2ebd0a10}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Timeline" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9d21e94f-a65b-4975-a326-7c1d3a33abd3}" showlabel="false" rowspan="16" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Timeline" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorder3" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorder" disabled="false" uniqueid="{9e44d808-2863-45ae-84ea-651c6801cbfd}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_time_entries" id="{2aa33cd3-3a68-41d2-8dda-1ef60e31e9b8}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Time Entries" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_time_entries" showlabel="false" showbar="false" locklevel="0" id="{30273e97-dc64-436f-93ed-589c0480f6ee}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Time Entries" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{890ee918-6d0e-471f-b634-eb6f7f102417}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="grid_timeentry_bookableresourcebooking" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{85428271-9482-4974-bb71-bce64f22df28}">
+                          <parameters>
+                            <ViewId>{bdd9ee1d-873b-4695-b016-f9564d3cf97d}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_timeentry_bookableresourcebooking</RelationshipName>
+                            <TargetEntityType>ofs_timeentry</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{26a0d556-b845-4dbb-be8a-78cd662030c1}" celllabelposition="Top" columns="1" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{8eca8e14-7a82-463e-a9b5-3c926eec0547}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="ofs_bookingstatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_bookingstatus" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <DisplayConditions Order="1" FallbackForm="false">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{9ede34b0-91e3-4616-b0f0-e087dcb86656}">
+          <customControl formFactor="0" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>ofs_workorder</value>
+              <QuickForms static="true" type="SingleLine.Text">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_workorder"&gt;33f91570-72ed-f111-84e7-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>ofs_workorder</value>
+              <QuickForms static="true" type="SingleLine.Text">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_workorder"&gt;33f91570-72ed-f111-84e7-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>ofs_workorder</value>
+              <QuickForms static="true" type="SingleLine.Text">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_workorder"&gt;33f91570-72ed-f111-84e7-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{da18f8cf-cd85-460b-b0db-7f5f71d6a6bb}">
+          <customControl formFactor="0" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>ofs_workorder</value>
+              <QuickForms static="true" type="SingleLine.Text">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_workorder"&gt;b45fa276-72ed-f111-84e7-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>ofs_workorder</value>
+              <QuickForms static="true" type="SingleLine.Text">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_workorder"&gt;b45fa276-72ed-f111-84e7-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>ofs_workorder</value>
+              <QuickForms static="true" type="SingleLine.Text">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_workorder"&gt;b45fa276-72ed-f111-84e7-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{9e44d808-2863-45ae-84ea-651c6801cbfd}">
+          <customControl formFactor="0" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>ofs_workorder</value>
+              <QuickForms static="true" type="SingleLine.Text">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_workorder"&gt;ae5fa276-72ed-f111-84e7-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>ofs_workorder</value>
+              <QuickForms static="true" type="SingleLine.Text">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_workorder"&gt;ae5fa276-72ed-f111-84e7-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>ofs_workorder</value>
+              <QuickForms static="true" type="SingleLine.Text">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_workorder"&gt;ae5fa276-72ed-f111-84e7-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Technician" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Technician main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

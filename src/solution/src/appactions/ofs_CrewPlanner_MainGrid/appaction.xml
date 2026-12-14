@@ -1,0 +1,41 @@
+<appaction uniquename="ofs_CrewPlanner_MainGrid">
+  <appmoduleid>
+    <uniquename>ofs_OpenFieldService</uniquename>
+  </appmoduleid>
+  <buttonaccessibilitytext default="Crew planner">
+    <label description="Crew planner" languagecode="1033" />
+  </buttonaccessibilitytext>
+  <buttonlabeltext default="Crew planner">
+    <label description="Crew planner" languagecode="1033" />
+  </buttonlabeltext>
+  <buttontooltipdescription default="Open the crew planner: which resources are in each crew, day by day (BL20.8).">
+    <label description="Open the crew planner: which resources are in each crew, day by day (BL20.8)." languagecode="1033" />
+  </buttontooltipdescription>
+  <buttontooltiptitle default="Crew planner">
+    <label description="Crew planner" languagecode="1033" />
+  </buttontooltiptitle>
+  <context>1</context>
+  <contextentity>
+    <logicalname>ofs_bookableresource</logicalname>
+  </contextentity>
+  <contextvalue>ofs_bookableresource</contextvalue>
+  <fonticon>$clientsvg:People</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>1</location>
+  <name>ofs_CrewPlanner_MainGrid</name>
+  <onclickeventjavascriptfunctionname>OFS.Resource.openCrewPlanner</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>a1f1257e-14f3-f111-84e9-000d3a496ae5</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>10.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

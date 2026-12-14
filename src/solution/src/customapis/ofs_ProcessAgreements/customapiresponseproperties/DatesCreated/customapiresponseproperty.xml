@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="DatesCreated">
+  <description default="Booking Dates Created">
+    <label description="Booking Dates Created" languagecode="1033" />
+  </description>
+  <displayname default="Booking Dates Created">
+    <label description="Booking Dates Created" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Booking Dates Created</name>
+  <type>7</type>
+</customapiresponseproperty>

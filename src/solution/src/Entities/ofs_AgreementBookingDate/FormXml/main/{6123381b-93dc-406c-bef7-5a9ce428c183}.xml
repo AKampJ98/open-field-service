@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{6123381b-93dc-406c-bef7-5a9ce428c183}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{da9feb3d-f896-4030-bd29-800d171af5a2}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{b13b62f0-63b6-4422-82c4-a5cbae115ce0}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a0686a11-fb98-4bca-b519-0552896e1601}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{a85128f7-b9a1-4a9c-b768-02d92cacc679}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Agreement" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_agreement" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_agreement" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3f74d82c-e669-400d-ac05-a3457692def0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Booking Setup" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_bookingsetup" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_bookingsetup" disabled="false" />
+                      </cell>
+                      <cell id="{100e6f37-5ab2-43e2-9109-8d1b9f5f8acf}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_status" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_status" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{16950a04-4d0f-4312-a2db-58f45b643220}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Booking Date" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_bookingdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_bookingdate" disabled="false" />
+                      </cell>
+                      <cell id="{8cd4fbc3-f54e-4452-b9cd-bdff06d3f4f1}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Work Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorder" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6516afb8-2655-4a3f-aa75-e6ceb30a946b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Earliest Date" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_earliestdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_earliestdate" disabled="false" />
+                      </cell>
+                      <cell id="{682e580d-7b75-4fd6-8b45-a11bc20ec88a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Resource" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_resource" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_resource" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c197062a-be26-4c47-90c2-d08a44f879a5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Latest Date" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_latestdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_latestdate" disabled="false" />
+                      </cell>
+                      <cell id="{65f21e3b-ad40-4b74-9fdf-9f4655ef8dae}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Postpone Generation Until" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_postponegenerationuntil" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_postponegenerationuntil" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{033b4553-8d01-4d8f-aaa8-222542af72ba}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Process Started On" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_processstartedon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_processstartedon" disabled="true" />
+                      </cell>
+                      <cell id="{8d0d6917-83ec-4007-9743-19be6c1216cd}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{5104f5db-ce1d-463d-a9e5-4606b0f66beb}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{57d5545e-bfc5-47a7-8798-2916e2f2b8ce}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Status" languagecode="1033" />
+              </labels>
+              <control id="ofs_status" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_status" disabled="false" />
+            </cell>
+            <cell id="{edaef742-e229-445d-8239-a95fe71c1e88}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Booking Date" languagecode="1033" />
+              </labels>
+              <control id="ofs_bookingdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_bookingdate" disabled="false" />
+            </cell>
+            <cell id="{4e45d074-af0c-4286-9636-9ed15fc3e0c0}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="Work Order" languagecode="1033" />
+              </labels>
+              <control id="ofs_workorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorder" disabled="true" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Agreement Booking Date" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Agreement Booking Date main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

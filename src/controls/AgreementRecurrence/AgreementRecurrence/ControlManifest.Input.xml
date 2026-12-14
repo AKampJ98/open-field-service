@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="AgreementRecurrence" version="1.0.1" display-name-key="Agreement Recurrence Editor" description-key="Edits the Recurrence Settings of an agreement booking setup in the Field Service recurrence format: pattern, range and extra dates (D41, BL16.17)." control-type="standard">
+    <external-service-usage enabled="false" />
+    <property name="recurrence" display-name-key="Recurrence Settings" description-key="The Recurrence Settings column of the booking setup (multiline text)." of-type="Multiple" usage="bound" required="true" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/AgreementRecurrence.css" order="1" />
+    </resources>
+  </control>
+</manifest>

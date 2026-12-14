@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{35d95b35-8cec-f111-84e7-000d3a496ae5}</WebResourceId>
+  <Name>ofs_/scripts/servicetask.js</Name>
+  <DisplayName>ofs_/scripts/servicetask.js</DisplayName>
+  <WebResourceType>3</WebResourceType>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/ofs_scriptsservicetaskjs35D95B35-8CEC-F111-84E7-000D3A496AE5</FileName>
+</WebResource>

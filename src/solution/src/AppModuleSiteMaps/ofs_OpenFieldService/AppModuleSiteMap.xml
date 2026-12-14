@@ -1,0 +1,273 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModuleSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SiteMapUniqueName>ofs_OpenFieldService</SiteMapUniqueName>
+  <EnableCollapsibleGroups>False</EnableCollapsibleGroups>
+  <ShowHome>True</ShowHome>
+  <ShowPinned>True</ShowPinned>
+  <ShowRecents>True</ShowRecents>
+  <SiteMap IntroducedVersion="7.0.0.0">
+    <Area Id="area_service" ShowGroups="true">
+      <Titles>
+        <Title LCID="1033" Title="Service" />
+      </Titles>
+      <Group Id="grp_service_work_orders" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Work Orders" />
+        </Titles>
+        <SubArea Id="sub_work_orders_ofs_scheduleboard_c9d37" Page="ofs_scheduleboard_c9d37" AvailableOffline="false" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Schedule Board" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_orders_ofs_workorder" Entity="ofs_workorder" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Work Orders" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_orders_ofs_resourcerequirement" Entity="ofs_resourcerequirement" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Requirements" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_orders_ofs_bookableresourcebooking" Entity="ofs_bookableresourcebooking" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Bookings" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_orders_ofs_timeentry" Entity="ofs_timeentry" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Time Entries" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_service_customers" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Customers" />
+        </Titles>
+        <SubArea Id="sub_customers_account" Entity="account" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Accounts" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_customers_contact" Entity="contact" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Contacts" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_customers_ofs_functionallocation" Entity="ofs_functionallocation" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Functional Locations" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_customers_ofs_customerasset" Entity="ofs_customerasset" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Customer Assets" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_service_agreements" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Agreements" />
+        </Titles>
+        <SubArea Id="sub_agreements_ofs_agreement" Entity="ofs_agreement" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Agreements" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_agreements_ofs_agreementbookingdate" Entity="ofs_agreementbookingdate" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Booking Dates" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_service_billing" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Billing" />
+        </Titles>
+        <SubArea Id="sub_billing_ofs_invoice" Entity="ofs_invoice" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Invoices" />
+          </Titles>
+        </SubArea>
+      </Group>
+    </Area>
+    <Area Id="area_resources" ShowGroups="true">
+      <Titles>
+        <Title LCID="1033" Title="Resources" />
+      </Titles>
+      <Group Id="grp_resources_resources" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Resources" />
+        </Titles>
+        <SubArea Id="sub_resources_ofs_bookableresource" Entity="ofs_bookableresource" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Resources" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_resources_crews" Url="/main.aspx?pagetype=entitylist&amp;etn=ofs_bookableresource&amp;viewid=af9d2265-c2ef-f111-84ea-000d3a496ae5&amp;viewType=1039" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Crews" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_resources_ofs_crewplanner_e1bf9" Page="ofs_crewplanner_e1bf9" AvailableOffline="false" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Crew Planner" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_resources_ofs_bookableresourcecategory" Entity="ofs_bookableresourcecategory" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Categories" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_resources_ofs_characteristic" Entity="ofs_characteristic" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Characteristics" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_resources_work_hours" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Work Hours" />
+        </Titles>
+        <SubArea Id="sub_work_hours_ofs_workhourtemplate" Entity="ofs_workhourtemplate" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Work Hour Templates" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_hours_ofs_timeoffrequest" Entity="ofs_timeoffrequest" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Time Off Requests" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_hours_ofs_businessclosurecalendar" Entity="ofs_businessclosurecalendar" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Business Closure Calendars" />
+          </Titles>
+        </SubArea>
+      </Group>
+    </Area>
+    <Area Id="area_settings" ShowGroups="true">
+      <Titles>
+        <Title LCID="1033" Title="Settings" />
+      </Titles>
+      <Group Id="grp_settings_work_orders" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Work Orders" />
+        </Titles>
+        <SubArea Id="sub_work_orders_ofs_workordertype" Entity="ofs_workordertype" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Work Order Types" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_orders_ofs_workordersubstatus" Entity="ofs_workordersubstatus" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Work Order Substatuses" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_orders_ofs_incidenttype" Entity="ofs_incidenttype" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Incident Types" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_orders_ofs_servicetasktype" Entity="ofs_servicetasktype" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Service Task Types" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_work_orders_ofs_priority" Entity="ofs_priority" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Priorities" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_settings_inspections" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Inspections" />
+        </Titles>
+        <SubArea Id="sub_inspections_inspections" Url="/main.aspx?pagetype=entitylist&amp;etn=ofs_workorderservicetask&amp;viewid=01b95ccb-14ef-f111-84e9-000d3a496ae5&amp;viewType=1039" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Inspections" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_inspections_ofs_inspection" Entity="ofs_inspection" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Inspection Templates" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_settings_territories" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Territories" />
+        </Titles>
+        <SubArea Id="sub_territories_territory" Entity="territory" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Territories" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_territories_ofs_postalcode" Entity="ofs_postalcode" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Postal Codes" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_settings_scheduling" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Scheduling" />
+        </Titles>
+        <SubArea Id="sub_scheduling_ofs_bookingstatus" Entity="ofs_bookingstatus" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Booking Statuses" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_scheduling_ofs_requirementstatus" Entity="ofs_requirementstatus" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Requirement Statuses" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_scheduling_ofs_bookingsetupmetadata" Entity="ofs_bookingsetupmetadata" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Booking Setup Metadata" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_settings_products" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Products" />
+        </Titles>
+        <SubArea Id="sub_products_ofs_product" Entity="ofs_product" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Products" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_products_ofs_uomschedule" Entity="ofs_uomschedule" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Unit Groups" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_products_ofs_uom" Entity="ofs_uom" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Units" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_settings_agreements" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Agreements" />
+        </Titles>
+        <SubArea Id="sub_agreements_ofs_fieldservicesetting" Entity="ofs_fieldservicesetting" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Field Service Settings" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_agreements_ofs_agreementsubstatus" Entity="ofs_agreementsubstatus" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Agreement Substatuses" />
+          </Titles>
+        </SubArea>
+      </Group>
+    </Area>
+  </SiteMap>
+  <LocalizedNames>
+    <LocalizedName description="Open Field Service" languagecode="1033" />
+  </LocalizedNames>
+</AppModuleSiteMap>

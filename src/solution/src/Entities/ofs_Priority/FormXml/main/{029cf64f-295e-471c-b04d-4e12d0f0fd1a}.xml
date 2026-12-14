@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{029cf64f-295e-471c-b04d-4e12d0f0fd1a}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{5d3c1dcc-19af-4d78-b35d-7b7e324c3352}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{2b9b1fbc-2f2c-42a3-a438-64b468feed6d}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9f355a64-cdd6-4aaa-899f-4ba6304f591e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{198cd9dd-2e61-467c-8219-760acb0c7c45}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Priority Value" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_priorityvalue" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_priorityvalue" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e22db1be-7d77-4f0a-8852-6b808bac010e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Level of Importance" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_levelofimportance" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_levelofimportance" disabled="false" />
+                      </cell>
+                      <cell id="{41e1b777-e152-42a4-aec5-2dd7f01666f9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Priority Color" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_prioritycolor" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_prioritycolor" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Priority" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Priority main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

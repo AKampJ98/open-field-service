@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{0e43951d-f6f1-4c63-89c2-208b1b0dae3a}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{79e8bf50-b71d-4d5e-a5ac-0c298c8a7746}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{7d0eaa27-8f17-4adc-8f31-d7d89a5474dd}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{d079208e-1c9b-4838-a476-19c467a5f7d1}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{7c80058d-d94e-49f1-8584-ae76638c244d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Incident Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_incidenttype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_incidenttype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5bd41351-4ef9-42cd-909a-87a0a437caf8}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Task Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_tasktype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_tasktype" disabled="false" />
+                      </cell>
+                      <cell id="{13cdd646-fd2f-41c2-8850-8020a0566734}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Estimated Duration" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_estimatedduration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_estimatedduration" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{badb4c62-ed3f-45b3-bcc1-0c93fa328a5c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Line Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_lineorder" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_lineorder" disabled="false" />
+                      </cell>
+                      <cell id="{2541af7d-3cb7-4f93-b1d7-f5acd6d3b747}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Inspection Template" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_inspection" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_inspection" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{d65a64c5-14ef-f111-84e9-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{d65a64c5-14ef-f111-84e9-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{af465278-658c-49a7-87f7-65e05b9baa3a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Has Inspection" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_inspectionenabled" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_inspectionenabled" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b99c2fa2-9322-4a55-a466-7957b595667e}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/servicetask.js" libraryUniqueId="{721da97b-3719-4be1-807d-3be153feeb0f}" />
+      </formLibraries>
+      <events>
+        <event name="onchange" application="false" active="false" attribute="ofs_tasktype">
+          <Handlers>
+            <Handler functionName="OFS.ServiceTask.onTaskTypeChange" libraryName="ofs_/scripts/servicetask.js" handlerUniqueId="{44bbb9dc-1c12-468f-8001-92534e52c9b5}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_inspection">
+          <Handlers>
+            <Handler functionName="OFS.ServiceTask.onInspectionChange" libraryName="ofs_/scripts/servicetask.js" handlerUniqueId="{85798161-9a6a-4b16-9604-c2077fec7aeb}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Incident Type Service Task" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Incident Type Service Task main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

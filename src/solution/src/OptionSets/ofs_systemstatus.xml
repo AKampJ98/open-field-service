@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="ofs_systemstatus" localizedName="System Status" description="Work order system status, shared by Work Order and Work Order Substatus (D20, D35)." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="System Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="Work order system status, shared by Work Order and Work Order Substatus (D20, D35)." languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="583120000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Unscheduled" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Scheduled" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="In Progress" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120003" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Completed" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120004" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Posted" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120005" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Canceled" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModuleSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SiteMapUniqueName>ofs_OpenFieldServiceMobile</SiteMapUniqueName>
+  <EnableCollapsibleGroups>False</EnableCollapsibleGroups>
+  <ShowHome>True</ShowHome>
+  <ShowPinned>True</ShowPinned>
+  <ShowRecents>True</ShowRecents>
+  <SiteMap IntroducedVersion="7.0.0.0">
+    <Area Id="area_my_work" ShowGroups="true">
+      <Titles>
+        <Title LCID="1033" Title="My Work" />
+      </Titles>
+      <Group Id="grp_my_work_my_work" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="My Work" />
+        </Titles>
+        <SubArea Id="sub_my_work_ofs_bookableresourcebooking" Entity="ofs_bookableresourcebooking" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Bookings" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_my_work_ofs_workorder" Entity="ofs_workorder" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Work Orders" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_my_work_ofs_timeentry" Entity="ofs_timeentry" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Time Entries" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_my_work_ofs_timeoffrequest" Entity="ofs_timeoffrequest" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Time Off" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_my_work_customers" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Customers" />
+        </Titles>
+        <SubArea Id="sub_customers_account" Entity="account" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Accounts" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_customers_ofs_customerasset" Entity="ofs_customerasset" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Customer Assets" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_customers_ofs_functionallocation" Entity="ofs_functionallocation" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Functional Locations" />
+          </Titles>
+        </SubArea>
+      </Group>
+    </Area>
+  </SiteMap>
+  <LocalizedNames>
+    <LocalizedName description="Open Field Service Mobile" languagecode="1033" />
+  </LocalizedNames>
+</AppModuleSiteMap>

@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{c23805ea-8fec-f111-84e7-000d3a496ae5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_invoicenumber" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_invoiceid">
+          <cell name="ofs_invoicenumber" width="125" />
+          <cell name="cust.accountnumber" width="200" />
+          <cell name="cust.name" width="200" />
+          <cell name="ofs_datedelivered" width="125" />
+          <cell name="wo.ofs_name" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_invoice">
+          <attribute name="ofs_invoiceid" />
+          <attribute name="ofs_invoicenumber" />
+          <attribute name="ofs_datedelivered" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="account" from="accountid" to="ofs_customerid" link-type="outer" alias="cust">
+            <attribute name="accountnumber" />
+            <attribute name="name" />
+          </link-entity>
+          <link-entity name="ofs_workorder" from="ofs_workorderid" to="ofs_workorder" link-type="outer" alias="wo">
+            <attribute name="ofs_name" />
+          </link-entity>
+          <order attribute="ofs_invoicenumber" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Invoices to transfer" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="New invoices, for export to the ERP (BL14.6)." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

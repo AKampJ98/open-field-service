@@ -1,0 +1,433 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{1554a5c6-694f-4768-812c-1e5115f9c763}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{11ad6584-cdf0-47db-bf17-2308eac4735d}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{715cd605-4a64-452a-a1ac-28a2c552dbec}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{45719733-5b26-47e9-b20f-15e34e9117c7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{dc86287a-0681-4483-823c-c2308d024f6e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Resource Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_resourcetype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_resourcetype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{56b24400-c9c4-447e-9b00-f6e4f0ccd9b9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="User" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_userid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_userid" disabled="false" />
+                      </cell>
+                      <cell id="{a636bbf8-5090-48f9-9ccd-56996a5eb6db}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Contact" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_contactid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_contactid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cb73dcc4-a826-402d-99b7-2f9ee5128d78}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Account" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_accountid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_accountid" disabled="false" />
+                      </cell>
+                      <cell id="{16ae5e22-9e56-4415-8cfc-8a3e489ca403}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Time Zone" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_timezone" classid="{7C624A0B-F59E-493D-9583-638D34759266}" datafieldname="ofs_timezone" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{26004b35-183c-46a4-8cd1-f1c8ff03715c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_work_hours" id="{72e8ec45-1a40-4459-8614-a734eb299a6a}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Work Hours" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_work_hours_calendar" showlabel="true" showbar="false" locklevel="0" id="{170390f7-bb8d-4428-89c7-4cbb7cf747ed}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Work Hours Calendar" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{95a4b81d-a2c3-4d2e-baaa-808387fa7c6f}" showlabel="false" rowspan="10" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Work Hours Calendar" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_timezone1" classid="{7C624A0B-F59E-493D-9583-638D34759266}" datafieldname="ofs_timezone" disabled="false" uniqueid="{28e9064c-4f9e-47b9-a662-9c01c2164e60}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_work_hour_assignments" showlabel="false" showbar="false" locklevel="0" id="{cf60a90b-5c40-49ba-862b-5d6f6e081771}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Work Hour Assignments" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2dae6a17-f9f9-44cb-9285-5c205b8e8aa1}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Work Hour Assignments" languagecode="1033" />
+                        </labels>
+                        <control id="grid_workhourassignment_resource" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{5148053b-a08f-4da1-9253-fe75b25ca506}">
+                          <parameters>
+                            <ViewId>{9dd603ec-9c48-49e2-8daa-f970205053a0}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_workhourassignment_resource</RelationshipName>
+                            <TargetEntityType>ofs_workhourassignment</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_time_off" showlabel="false" showbar="false" locklevel="0" id="{22ececf6-1656-41b3-94f8-eca8f412f66f}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Time Off" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2339e46d-1602-431e-b697-12cab1ecc40f}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Time Off Requests" languagecode="1033" />
+                        </labels>
+                        <control id="grid_timeoffrequest_resource" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{a9a9fac1-fb7f-4929-8cd1-5bd260170edc}">
+                          <parameters>
+                            <ViewId>{ad087e1b-8f84-49c2-a005-098885d5c589}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_timeoffrequest_resource</RelationshipName>
+                            <TargetEntityType>ofs_timeoffrequest</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_categories_and_characteristics" id="{844f146a-d689-4eb4-959e-10742e548e24}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Categories and Characteristics" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_categories" showlabel="false" showbar="false" locklevel="0" id="{aa7e096d-0b9a-45bb-8b3a-0b784a66b81a}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Categories" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0ce9c8df-66b8-41d7-980e-b6db97c337e7}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Resource Categories" languagecode="1033" />
+                        </labels>
+                        <control id="grid_bookableresourcecategoryassn_resource" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{365a43d7-7f5f-4338-8a55-65e9aa4c9c7d}">
+                          <parameters>
+                            <ViewId>{02f4b287-2747-4e07-9802-b487da3a37bd}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_bookableresourcecategoryassn_resource</RelationshipName>
+                            <TargetEntityType>ofs_bookableresourcecategoryassn</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_characteristics" showlabel="false" showbar="false" locklevel="0" id="{dd88d39a-944a-4c10-8038-89bdffb6a775}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Characteristics" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0b527423-a940-4a3a-96d6-7223c819eade}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Characteristics" languagecode="1033" />
+                        </labels>
+                        <control id="grid_bookableresourcecharacteristic_resource" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{8dbb4fd0-ba09-4ca0-a048-82014a6e8058}">
+                          <parameters>
+                            <ViewId>{c1cf2c7f-0d24-46bd-a3d3-f42fad90c7d8}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_bookableresourcecharacteristic_resource</RelationshipName>
+                            <TargetEntityType>ofs_bookableresourcecharacteristic</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_territories_and_crews" id="{5f5fdc2d-f7f3-4ff7-b92f-a2e0fc993a70}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Territories and Crews" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_territories" showlabel="false" showbar="false" locklevel="0" id="{4b4c42df-6db5-4add-b46d-158bfd976578}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Territories" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0f09f2c2-6433-4e1c-b38a-bcd6bd20b5d1}" showlabel="true" rowspan="5" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Territories" languagecode="1033" />
+                        </labels>
+                        <control id="grid_resourceterritory_resource" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{6258b097-a3fd-4e51-be03-31d9ee3b0c58}">
+                          <parameters>
+                            <ViewId>{79c350cc-2c9a-4ba4-b1bd-94bf664ea74e}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_resourceterritory_resource</RelationshipName>
+                            <TargetEntityType>ofs_resourceterritory</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_crew_members" showlabel="false" showbar="false" locklevel="0" id="{25028199-56e2-4816-be30-43a562e0c395}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Crew Members" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7d9bb3cc-d7b3-4ed9-a243-f63d46b6aa7d}" showlabel="true" rowspan="6" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Crew Members" languagecode="1033" />
+                        </labels>
+                        <control id="grid_bookableresourcegroup_parentresource" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{c77800da-ef5f-4efa-8b3d-75a6e75fa0c0}">
+                          <parameters>
+                            <ViewId>{216b04a4-c00c-4aa5-be84-ede0b55ad1dc}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_bookableresourcegroup_parentresource</RelationshipName>
+                            <TargetEntityType>ofs_bookableresourcegroup</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_crews" showlabel="false" showbar="false" locklevel="0" id="{c4758dd7-cfc5-4c04-af7a-dac098d975b1}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Crews" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{82582dd3-05e4-4870-81fb-247c758682ed}" showlabel="true" rowspan="5" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Crews" languagecode="1033" />
+                        </labels>
+                        <control id="grid_bookableresourcegroup_childresource" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{b9c60bab-5505-4538-8581-099206dbeef2}">
+                          <parameters>
+                            <ViewId>{216b04a4-c00c-4aa5-be84-ede0b55ad1dc}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_bookableresourcegroup_childresource</RelationshipName>
+                            <TargetEntityType>ofs_bookableresourcegroup</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{28e9064c-4f9e-47b9-a662-9c01c2164e60}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.WorkHoursCalendar">
+            <parameters>
+              <timeZone>ofs_timezone</timeZone>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.WorkHoursCalendar">
+            <parameters>
+              <timeZone>ofs_timezone</timeZone>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.WorkHoursCalendar">
+            <parameters>
+              <timeZone>ofs_timezone</timeZone>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Bookable Resource" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Bookable Resource main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{c18d4850-5eb0-43cc-8998-9d94b8910460}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{3b350443-8faf-449a-b560-756db2994f70}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{be811823-924f-4880-84eb-ea8bb87cab01}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ec219308-2503-4dba-b68c-055edfcb4dba}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{53d94240-bcf1-4b9b-82a9-ed44815ec9fc}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_status" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_status" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bdd84e4d-c2c5-456f-b688-c270b49db70d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Field Service Status" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_fieldservicestatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_fieldservicestatus" disabled="false" />
+                      </cell>
+                      <cell id="{fa704f15-b5aa-4084-b3ad-41c3d47239b8}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Status Completes Work Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_statuscompletesworkorder" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_statuscompletesworkorder" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{acc8deea-4baa-4654-86ce-447b8d20f641}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Status Color" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_statuscolor" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_statuscolor" disabled="false" />
+                      </cell>
+                      <cell id="{64222b77-ae38-4ee8-9281-da84bf664482}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Booking Status" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Booking Status main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

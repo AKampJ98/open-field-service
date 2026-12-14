@@ -1,0 +1,11 @@
+<dvtablesearch dvtablesearchid="f8d5acac-90ec-f111-84e8-7ced8d13b245">
+  <appmoduleuniquename>ofs_OpenFieldService</appmoduleuniquename>
+  <iscustomizable>1</iscustomizable>
+  <m365appmoduleid>
+    <uniquename>ofs_OpenFieldService</uniquename>
+  </m365appmoduleid>
+  <name>M365_Primary_model_ofs_OpenFieldService</name>
+  <searchtype>0</searchtype>
+  <statecode>1</statecode>
+  <statuscode>2</statuscode>
+</dvtablesearch>

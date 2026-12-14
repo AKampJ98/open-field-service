@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{30a04cc0-aced-f111-84e7-000d3a496ae5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_agreementbookingdateid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_bookingdate" width="125" />
+          <cell name="ofs_agreement" width="125" />
+          <cell name="ofs_processstartedon" width="125" />
+          <cell name="ofs_postponegenerationuntil" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_agreementbookingdate">
+          <attribute name="ofs_agreementbookingdateid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_bookingdate" />
+          <attribute name="ofs_agreement" />
+          <attribute name="ofs_processstartedon" />
+          <attribute name="ofs_postponegenerationuntil" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="ofs_status" operator="eq" value="583120000" />
+            <condition attribute="ofs_workorder" operator="null" />
+            <condition attribute="ofs_bookingdate" operator="olderthan-x-days" value="1" />
+          </filter>
+          <order attribute="ofs_bookingdate" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Missed booking dates" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Active booking dates whose Booking Date has passed without a work order: the clock is off, or generation failed (BL16.18)." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

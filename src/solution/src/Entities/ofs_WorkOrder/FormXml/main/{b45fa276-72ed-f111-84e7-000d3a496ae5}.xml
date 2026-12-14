@@ -1,0 +1,292 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b45fa276-72ed-f111-84e7-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_tasks_products_and_services" id="{b7df06fd-b9ad-4770-b0e9-8c5311a27a47}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Tasks, Products and Services" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_service_tasks" showlabel="false" showbar="false" locklevel="0" id="{e366aee0-3376-4c03-bc08-9d96ac98672d}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Service Tasks" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0878731d-1474-4671-8d00-23dba2d057b7}" showlabel="false" rowspan="12" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Service Tasks" languagecode="1033" />
+                        </labels>
+                        <control id="grid_workorderservicetask_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{65bbedd1-b042-4fd7-a146-764bca47354b}">
+                          <parameters>
+                            <ViewId>{ade0cbe3-4ca1-4dc3-9b3e-6db1dff0d7ed}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_workorderservicetask_workorder</RelationshipName>
+                            <TargetEntityType>ofs_workorderservicetask</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_products" showlabel="false" showbar="false" locklevel="0" id="{9b848902-503e-4754-a12c-4e4e20d6d28c}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Products" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{850505f1-a16d-4137-8353-ebb77a483a22}" showlabel="false" rowspan="12" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Products" languagecode="1033" />
+                        </labels>
+                        <control id="grid_workorderproduct_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{da8cc20f-7563-4ce0-a7df-5920bb835215}">
+                          <parameters>
+                            <ViewId>{40b9b8ea-4b45-4a55-a598-927e41eb6cf2}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_workorderproduct_workorder</RelationshipName>
+                            <TargetEntityType>ofs_workorderproduct</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_services" showlabel="false" showbar="false" locklevel="0" id="{7caaccdf-e6ae-4037-ae3b-173fc030609d}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Services" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4fd36c57-87ca-4d50-acc6-97bd567b91d7}" showlabel="false" rowspan="12" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Services" languagecode="1033" />
+                        </labels>
+                        <control id="grid_workorderservice_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{955d8100-90b9-43e2-951c-69479b322dce}">
+                          <parameters>
+                            <ViewId>{50232708-5f69-4c30-8872-cf4f30a87b4c}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_workorderservice_workorder</RelationshipName>
+                            <TargetEntityType>ofs_workorderservice</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="4" FallbackForm="false">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{65bbedd1-b042-4fd7-a146-764bca47354b}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.WorkOrderLines">
+            <parameters>
+              <data-set name="lines">
+                <ViewId>{ade0cbe3-4ca1-4dc3-9b3e-6db1dff0d7ed}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderservicetask_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderservicetask</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">tasks</kind>
+              <editColumn static="true" type="SingleLine.Text">ofs_description</editColumn>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.WorkOrderLines">
+            <parameters>
+              <data-set name="lines">
+                <ViewId>{ade0cbe3-4ca1-4dc3-9b3e-6db1dff0d7ed}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderservicetask_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderservicetask</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">tasks</kind>
+              <editColumn static="true" type="SingleLine.Text">ofs_description</editColumn>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.WorkOrderLines">
+            <parameters>
+              <data-set name="lines">
+                <ViewId>{ade0cbe3-4ca1-4dc3-9b3e-6db1dff0d7ed}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderservicetask_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderservicetask</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">tasks</kind>
+              <editColumn static="true" type="SingleLine.Text">ofs_description</editColumn>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{da8cc20f-7563-4ce0-a7df-5920bb835215}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.WorkOrderLines">
+            <parameters>
+              <data-set name="lines">
+                <ViewId>{40b9b8ea-4b45-4a55-a598-927e41eb6cf2}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderproduct_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderproduct</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">products</kind>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.WorkOrderLines">
+            <parameters>
+              <data-set name="lines">
+                <ViewId>{40b9b8ea-4b45-4a55-a598-927e41eb6cf2}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderproduct_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderproduct</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">products</kind>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.WorkOrderLines">
+            <parameters>
+              <data-set name="lines">
+                <ViewId>{40b9b8ea-4b45-4a55-a598-927e41eb6cf2}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderproduct_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderproduct</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">products</kind>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{955d8100-90b9-43e2-951c-69479b322dce}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.WorkOrderLines">
+            <parameters>
+              <data-set name="lines">
+                <ViewId>{50232708-5f69-4c30-8872-cf4f30a87b4c}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderservice_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderservice</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">services</kind>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.WorkOrderLines">
+            <parameters>
+              <data-set name="lines">
+                <ViewId>{50232708-5f69-4c30-8872-cf4f30a87b4c}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderservice_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderservice</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">services</kind>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.WorkOrderLines">
+            <parameters>
+              <data-set name="lines">
+                <ViewId>{50232708-5f69-4c30-8872-cf4f30a87b4c}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderservice_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderservice</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">services</kind>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Booking - Tasks, Products and Services" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="The work order's service tasks, products and services on the booking form (form component, SR08)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

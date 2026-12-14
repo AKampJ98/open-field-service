@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="InspectionDesigner" version="1.0.3" display-name-key="Inspection Template Designer" description-key="Builds an inspection template: pages, questions, choices, repeating tables and rules, with a preview, the JSON, import and export, Publish and Revise (D42, BL17.1-BL17.3, BL17.11). The preview uses the SurveyJS Form Library (MIT)." control-type="standard">
+    <external-service-usage enabled="false" />
+    <property name="definition" display-name-key="Survey Definition" description-key="The template as SurveyJS JSON." of-type="Multiple" usage="bound" required="true" />
+    <property name="state" display-name-key="Status" description-key="Draft or Published." of-type="OptionSet" usage="bound" required="true" />
+    <property name="name" display-name-key="Name" description-key="The template name, for the exported file." of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="version" display-name-key="Version" description-key="The latest published version." of-type="SingleLine.Text" usage="bound" required="false" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/survey-core.min.css" order="1" />
+      <css path="css/InspectionDesigner.css" order="2" />
+    </resources>
+  </control>
+</manifest>

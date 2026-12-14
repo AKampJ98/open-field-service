@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="OFS BL03.1, BL03.2, BL03.12, BL04, BL07, BL14, BL18.3: WorkOrderPostUpdate on Update of ofs_workorder (postoperation)" SdkMessageProcessingStepId="{0f9dd671-c1ef-f111-84ea-000d3a496ae5}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>20bebb1b-ea3e-db11-86a7-000a3a5473e8</SdkMessageId>
+  <PluginTypeExportKey>FAFC358D7F27BDCBB91D3EF2AB039948D01FDD63C9D31BAF84BC4DB81F537BB6</PluginTypeExportKey>
+  <PrimaryEntity>ofs_workorder</PrimaryEntity>
+  <AsyncAutoDelete>0</AsyncAutoDelete>
+  <Description>BL03.1, BL03.2, BL03.12, BL04, BL07, BL14, BL18.3</Description>
+  <FilteringAttributes>ofs_systemstatus,ofs_priority,ofs_serviceterritory,ofs_primaryincidenttype,ofs_primaryincidentdescription,ofs_primaryincidentestimatedduration,ofs_customerasset</FilteringAttributes>
+  <ImpersonatingUserIdName></ImpersonatingUserIdName>
+  <InvocationSource>1</InvocationSource>
+  <Mode>0</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>40</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages>
+    <SdkMessageProcessingStepImage Name="post">
+      <SdkMessageProcessingStepImageId>{139dd671-c1ef-f111-84ea-000d3a496ae5}</SdkMessageProcessingStepImageId>
+      <Attributes>ofs_systemstatus,ofs_priority,ofs_serviceterritory,ofs_primaryincidenttype,ofs_primaryincidentdescription,ofs_primaryincidentestimatedduration,ofs_customerasset,ownerid,ofs_name</Attributes>
+      <EntityAlias>post</EntityAlias>
+      <ImageType>1</ImageType>
+      <MessagePropertyName>Target</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+    <SdkMessageProcessingStepImage Name="pre">
+      <SdkMessageProcessingStepImageId>{129dd671-c1ef-f111-84ea-000d3a496ae5}</SdkMessageProcessingStepImageId>
+      <Attributes>ofs_systemstatus,ofs_priority,ofs_serviceterritory,ofs_primaryincidenttype,ofs_primaryincidentdescription,ofs_primaryincidentestimatedduration,ofs_customerasset</Attributes>
+      <EntityAlias>pre</EntityAlias>
+      <ImageType>0</ImageType>
+      <MessagePropertyName>Target</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+  </SdkMessageProcessingStepImages>
+</SdkMessageProcessingStep>

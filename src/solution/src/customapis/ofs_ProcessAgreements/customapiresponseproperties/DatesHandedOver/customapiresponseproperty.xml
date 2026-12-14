@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="DatesHandedOver">
+  <description default="Booking Dates Handed Over">
+    <label description="Booking Dates Handed Over" languagecode="1033" />
+  </description>
+  <displayname default="Booking Dates Handed Over">
+    <label description="Booking Dates Handed Over" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Booking Dates Handed Over</name>
+  <type>7</type>
+</customapiresponseproperty>

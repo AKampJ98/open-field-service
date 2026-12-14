@@ -1,0 +1,1 @@
+ofs_extendedamount: =If(Decimal(ofs_priceperunit) = 0, Blank(), Decimal(ofs_priceperunit) * ofs_quantity - If(IsBlank(Decimal(ofs_manualdiscountamount)), 0, Decimal(ofs_manualdiscountamount)))

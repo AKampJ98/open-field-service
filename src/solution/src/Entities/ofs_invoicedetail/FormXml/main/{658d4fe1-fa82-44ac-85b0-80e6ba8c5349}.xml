@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{658d4fe1-fa82-44ac-85b0-80e6ba8c5349}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{19539350-cbf7-40e8-a08f-d2867e6adc41}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{f7330791-8186-40c2-b91b-29fb64b82229}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8547beb6-2187-441f-9e35-58387546dfb1}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_invoicedetailname" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_invoicedetailname" disabled="false" />
+                      </cell>
+                      <cell id="{107290bc-7367-4e11-aa1f-c1587cc827ad}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Invoice ID" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_invoiceid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_invoiceid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8441ea2b-19f6-4bb1-8501-ec3599c3cedb}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Line Item Number" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_lineitemnumber" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_lineitemnumber" disabled="false" />
+                      </cell>
+                      <cell id="{f38a00df-4791-4110-9927-2e949790ce83}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Existing Product" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_productid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_productid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{75b02209-b952-4e23-ac5e-fbfb113c3273}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Quantity" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_quantity" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="ofs_quantity" disabled="false" />
+                      </cell>
+                      <cell id="{6d404460-8ccc-49e2-acc6-70a6838259a2}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Unit" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_uomid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_uomid" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dae7a722-63a4-4f07-8d8b-be1b81533046}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Price Per Unit" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_priceperunit" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="ofs_priceperunit" disabled="false" />
+                      </cell>
+                      <cell id="{6d06d78c-7239-47e3-86f4-2afec26291ac}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Manual Discount" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_manualdiscountamount" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="ofs_manualdiscountamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e6eea17d-c0c7-4df9-b2b1-9e6fec4dbe43}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Extended Amount" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_extendedamount" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="ofs_extendedamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{350e9415-ce79-48dc-8283-5fdd45e00f0c}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Invoice Product" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Invoice Product main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

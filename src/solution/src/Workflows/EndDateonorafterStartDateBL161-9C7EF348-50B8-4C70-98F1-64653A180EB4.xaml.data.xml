@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{9c7ef348-50b8-4c70-98f1-64653a180eb4}" Name="End Date on or after Start Date (BL16.1)" Description="BL16.1: an agreement's End Date must be on or after its Start Date. Copied from the BL05.1 rule's definition." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/EndDateonorafterStartDateBL161-9C7EF348-50B8-4C70-98F1-64653A180EB4.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>2</Category>
+  <Mode>1</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>2</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>ofs_Agreement</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="End Date on or after Start Date (BL16.1)" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="BL16.1: an agreement's End Date must be on or after its Start Date. Copied from the BL05.1 rule's definition." />
+  </Descriptions>
+  <labels>
+    <steplabels id="{244e34f6-2061-4961-aeb8-ce915b6eeb65}">
+      <label languagecode="1033" description="End Date must be on or after Start Date." />
+    </steplabels>
+  </labels>
+</Workflow>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{b3f5be80-2172-4fb0-be38-6908fecfea31}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_bookableresourcegroupid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_parentresource" width="125" />
+          <cell name="ofs_childresource" width="125" />
+          <cell name="ofs_crewmembertype" width="125" />
+          <cell name="ofs_fromdate" width="125" />
+          <cell name="ofs_todate" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>1</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_bookableresourcegroup">
+          <attribute name="ofs_bookableresourcegroupid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_parentresource" />
+          <attribute name="ofs_childresource" />
+          <attribute name="ofs_crewmembertype" />
+          <attribute name="ofs_fromdate" />
+          <attribute name="ofs_todate" />
+          <order attribute="ofs_name" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Bookable Resource Group Advanced Find View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{4e2fbf99-c2ef-f111-84ea-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{fa1db584-d44b-4140-b31c-dc94e0de8401}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{cafb3927-8776-4af6-a54c-1c1d7f8c9811}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{34bc1b45-a1b8-44ea-9b21-c9bae8c4334f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Parent Resource" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_parentresource" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_parentresource" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{af9d2265-c2ef-f111-84ea-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{af9d2265-c2ef-f111-84ea-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4d7558ec-5e6d-494a-ab96-9ad738afbc45}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Child Resource" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_childresource" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_childresource" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{ca9d2265-c2ef-f111-84ea-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{ca9d2265-c2ef-f111-84ea-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e1331015-2081-4ce9-b458-72e6e208d4b9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Crew Member Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_crewmembertype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_crewmembertype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4ae09073-10c9-4a08-bce8-4681e86ca1ba}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="From Date" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_fromdate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_fromdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{84607380-319f-420b-b1ff-ac083e0ff80b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="To Date" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_todate" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_todate" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Quick create form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

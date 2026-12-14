@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="WorkHoursCalendar" version="1.0.8" display-name-key="Resource Work Hours Calendar" description-key="Shows one month of a resource in its local time: template, working blocks, closures, time off and hours per week (D03, BL13). Read-only." control-type="standard">
+    <external-service-usage enabled="false" />
+    <property name="timeZone" display-name-key="Time Zone" description-key="The Time Zone column of the resource. Times show in this time zone." of-type="Whole.None" usage="bound" required="true" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/WorkHoursCalendar.css" order="1" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

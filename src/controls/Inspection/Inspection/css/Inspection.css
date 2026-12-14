@@ -1,0 +1,21 @@
+/* Open Field Service · inspection checklist (BL17.6). SurveyJS draws the questions with its own
+   stylesheet (survey-core.min.css, copied from the survey-core package when the control is built);
+   this file styles the frame around it to match the model-driven form. */
+.ofs-insp { font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif; color: #242424; width: 100%; box-sizing: border-box; }
+.ofs-insp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 4px 0 8px; border-bottom: 1px solid #e0e0e0; }
+.ofs-insp-title { font-size: 16px; font-weight: 600; }
+.ofs-insp-status { font-size: 12px; color: #616161; }
+.ofs-insp-msg { margin: 8px 0; padding: 8px 12px; border-radius: 4px; font-size: 13px; background: #f0f6ff; border: 1px solid #b4d6fa; }
+.ofs-insp-msg.ofs-insp-error { background: #fdf3f4; border-color: #eeacb2; color: #751d1f; }
+.ofs-insp-msg.ofs-insp-success { background: #f1faf1; border-color: #9fd89f; color: #0e4b0e; }
+.ofs-insp-msg.ofs-insp-warning { background: #fff9f5; border-color: #fdcfb4; color: #8a3707; }
+.ofs-insp-survey { min-height: 48px; }
+.ofs-insp-survey .sd-root-modern { background: transparent; }
+.ofs-insp-empty { color: #616161; font-size: 14px; margin: 12px 0; }
+.ofs-insp-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 0 4px; border-top: 1px solid #e0e0e0; }
+.ofs-insp-btn { font: inherit; font-size: 14px; min-height: 32px; padding: 4px 16px; border-radius: 4px; border: 1px solid #d1d1d1; background: #fff; color: #242424; cursor: pointer; }
+.ofs-insp-btn:hover { background: #f5f5f5; border-color: #c7c7c7; }
+.ofs-insp-btn:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+.ofs-insp-primary { background: #0f6cbd; border-color: #0f6cbd; color: #fff; font-weight: 600; }
+.ofs-insp-primary:hover { background: #115ea3; border-color: #115ea3; }
+.ofs-insp-end { margin-left: auto; }

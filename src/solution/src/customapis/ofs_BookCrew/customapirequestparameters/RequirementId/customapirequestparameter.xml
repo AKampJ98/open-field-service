@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="RequirementId">
+  <description default="Requirement Id">
+    <label description="Requirement Id" languagecode="1033" />
+  </description>
+  <displayname default="Requirement Id">
+    <label description="Requirement Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>Requirement Id</name>
+  <type>12</type>
+</customapirequestparameter>

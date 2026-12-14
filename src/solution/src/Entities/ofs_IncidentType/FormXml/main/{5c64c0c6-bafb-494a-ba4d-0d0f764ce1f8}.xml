@@ -1,0 +1,245 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{5c64c0c6-bafb-494a-ba4d-0d0f764ce1f8}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{7e97c283-45d5-4135-bc6d-ca4f68e729ee}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{e9228a70-79cc-45b3-a4cf-fe5ca1f6bd0a}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6cab317a-00c4-4486-9a29-c25327f39fec}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{8d13ba67-d1cc-4a3b-ad4c-f9eeabab31b3}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Default Work Order Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_defaultworkordertype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_defaultworkordertype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{60306845-9c4e-4d97-9b7b-1f86ee3d0b45}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Estimated Duration" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_estimatedduration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_estimatedduration" disabled="false" />
+                      </cell>
+                      <cell id="{74e35acc-9184-43bf-8f2c-ee93ca327e8e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Copy Incident Items to Agreement" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_copyincidentitemstoagreement" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_copyincidentitemstoagreement" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7a3d99f1-a48c-4375-a59f-da403aad80a7}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_template" id="{047b1968-91f2-48b8-b241-3c13cac8443e}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Template" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_products" showlabel="false" showbar="false" locklevel="0" id="{301c9b34-5975-4c5f-b9de-fbc736552579}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Products" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{bf3c144c-3269-40c0-a538-ee7c08756a3f}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Products" languagecode="1033" />
+                        </labels>
+                        <control id="grid_incidenttypeproduct_incidenttype" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{9a03cb2e-f945-4b5d-93f4-e29bd1788e8b}">
+                          <parameters>
+                            <ViewId>{694437db-ec22-4e29-9d5f-c30a50dd18d0}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_incidenttypeproduct_incidenttype</RelationshipName>
+                            <TargetEntityType>ofs_incidenttypeproduct</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_services" showlabel="false" showbar="false" locklevel="0" id="{29888409-8dbc-473c-b3dc-96c1257c6745}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Services" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5618677a-22d6-4cea-9d0e-551c225f08c2}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Services" languagecode="1033" />
+                        </labels>
+                        <control id="grid_incidenttypeservice_incidenttype" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{0dd4b8a2-232f-4108-8459-8035ee2b43e3}">
+                          <parameters>
+                            <ViewId>{be8aced6-2780-48d5-8979-f443ad9cd245}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_incidenttypeservice_incidenttype</RelationshipName>
+                            <TargetEntityType>ofs_incidenttypeservice</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_service_tasks" showlabel="false" showbar="false" locklevel="0" id="{d894db04-3953-4cbc-a3ff-b1e6896e6041}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Service Tasks" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{fd5a43e6-b7c3-48d5-9baf-4186e49f6d93}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Service Tasks" languagecode="1033" />
+                        </labels>
+                        <control id="grid_incidenttypeservicetask_incidenttype" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{d86c96b0-8fb0-47cc-9560-470fccf22d20}">
+                          <parameters>
+                            <ViewId>{9cf29239-cf11-4b94-b17f-94add118d1dd}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_incidenttypeservicetask_incidenttype</RelationshipName>
+                            <TargetEntityType>ofs_incidenttypeservicetask</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_characteristics" showlabel="false" showbar="false" locklevel="0" id="{3e90c29e-45f5-4b82-998f-23f13deefed8}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Characteristics" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{c30e16d7-3391-4b01-85eb-369859a35eb7}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Characteristics" languagecode="1033" />
+                        </labels>
+                        <control id="grid_incidenttypecharacteristic_incidenttype" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{80e9ed90-37f2-4195-bea6-be4030f3e609}">
+                          <parameters>
+                            <ViewId>{a2591594-cb7d-4d2d-a79d-b81036d02939}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_incidenttypecharacteristic_incidenttype</RelationshipName>
+                            <TargetEntityType>ofs_incidenttypecharacteristic</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Incident Type" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Incident Type main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

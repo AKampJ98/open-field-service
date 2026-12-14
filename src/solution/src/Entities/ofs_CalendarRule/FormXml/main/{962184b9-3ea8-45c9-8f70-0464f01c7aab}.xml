@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{962184b9-3ea8-45c9-8f70-0464f01c7aab}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{025c76ff-7349-4f1d-835b-6cfa6bb19650}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{046d5a31-071f-4da5-b249-a91989e5b69b}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2011af29-f013-4e9b-ae4f-482d610c213e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{4ae8b392-ee68-4d3d-a3ce-f640df6e585b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Work Hour Template" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workhourtemplate" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workhourtemplate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2e095527-c592-4495-bf6f-c0f4f7199c82}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Start Day" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_startday" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_startday" disabled="false" />
+                      </cell>
+                      <cell id="{adf41304-d517-4491-8a27-147fb4e103a4}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="End Day" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_endday" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_endday" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dddba495-f5f0-4fab-87d7-390c32bd9237}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Start Time" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_starttime" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_starttime" disabled="false" />
+                      </cell>
+                      <cell id="{c8f97b48-7ab9-4a53-8118-b04c9da43afc}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="End Time" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_endtime" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_endtime" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Calendar Rule" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Calendar Rule main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

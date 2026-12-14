@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="ScheduleBoard" version="1.0.28" display-name-key="Schedule Board" description-key="Resource timeline with bookings, work hours and requirements to schedule, with drag and drop booking and Find availability (D37, BL15); or the crew planner (BL20.8)." control-type="standard">
+    <external-service-usage enabled="false" />
+    <property name="anchor" display-name-key="Anchor" description-key="Not used by the board. It lets the board sit on a form or a custom page; leave it empty." of-type="SingleLine.Text" usage="bound" required="false" />
+    <property name="view" display-name-key="View" description-key="Empty for the schedule board; crews for the crew planner on its own page (BL20.8)." of-type="SingleLine.Text" usage="input" required="false" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/ScheduleBoard.css" order="1" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

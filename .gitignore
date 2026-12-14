@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# .NET (plugins)
+bin/
+obj/
+*.user
+
+# Node and PCF controls
+node_modules/
+out/
+generated/
+
+# Solution and package build output
+*.zip
+
+# Local secrets and settings
+.env
+*.local.json
+
+# Maintainers' private notes (never published)
+internal/

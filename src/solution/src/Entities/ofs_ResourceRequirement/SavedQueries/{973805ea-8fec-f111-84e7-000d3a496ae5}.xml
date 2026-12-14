@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{973805ea-8fec-f111-84e7-000d3a496ae5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_resourcerequirementid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_workorder" width="125" />
+          <cell name="ofs_priority" width="125" />
+          <cell name="ofs_duration" width="125" />
+          <cell name="ofs_fromdate" width="125" />
+          <cell name="ofs_todate" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_resourcerequirement">
+          <attribute name="ofs_resourcerequirementid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_workorder" />
+          <attribute name="ofs_priority" />
+          <attribute name="ofs_duration" />
+          <attribute name="ofs_fromdate" />
+          <attribute name="ofs_todate" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="ofs_workorder" from="ofs_workorderid" to="ofs_workorder" alias="wo">
+            <filter>
+              <condition attribute="ofs_systemstatus" operator="eq" value="583120000" />
+            </filter>
+          </link-entity>
+          <link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs">
+            <filter>
+              <condition attribute="ofs_status" operator="eq" value="583120000" />
+            </filter>
+          </link-entity>
+          <order attribute="ofs_fromdate" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Unscheduled Work Orders" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Active requirements of work orders that are Unscheduled (BL15.4)." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{ae28fb11-0e9e-45aa-b41b-b8fe4cbf4411}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{0b083bdc-fb85-4678-a7f3-2cef6165f62f}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{8039b0b5-4656-4cd5-89f8-05d4730d74aa}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{dd45d0b7-f4b4-464b-be13-3faa342ccc65}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                      <cell id="{7614cac7-04d9-4545-ac09-7982a1443f5e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_type" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_type" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b6ec820c-42d5-4bbe-bcf8-7ebd82139269}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_bookableresource" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_bookableresource" disabled="false" />
+                      </cell>
+                      <cell id="{9bd191f5-de47-4728-ba2e-21221bb3fb9c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_entrystatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_entrystatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fd13e08c-ac04-47b2-a4e0-56e55b217c8d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_start" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_start" disabled="false" />
+                      </cell>
+                      <cell id="{d84a7d5d-b4c0-47c6-b4a2-f6d9014e1f7d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_end" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_end" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e2d4536b-05d8-4140-9bd1-421743ff69fd}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_duration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_duration" disabled="false" />
+                      </cell>
+                      <cell id="{9ebd660e-70e3-43a1-a473-42a3354b598e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_bookableresourcebooking" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_bookableresourcebooking" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f536f420-e5fa-4157-a410-bb19cbde4a47}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workorder" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workorder" disabled="false" />
+                      </cell>
+                      <cell id="{eb87b481-ad82-4a37-9313-eee6b3860054}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_externaldescription" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_externaldescription" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/timeentry.js" libraryUniqueId="{8028f85d-25df-482e-a736-623927040275}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="OFS.TimeEntry.onLoad" libraryName="ofs_/scripts/timeentry.js" handlerUniqueId="{fa3f402a-08ac-4677-ae68-32e84fd3d930}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_start">
+          <Handlers>
+            <Handler functionName="OFS.TimeEntry.onTimeChange" libraryName="ofs_/scripts/timeentry.js" handlerUniqueId="{5fa406d5-90c6-40a9-aa62-9d68e99ea630}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_end">
+          <Handlers>
+            <Handler functionName="OFS.TimeEntry.onTimeChange" libraryName="ofs_/scripts/timeentry.js" handlerUniqueId="{5df119d8-89e3-4ac2-aacc-b2cb92a4a16c}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_duration">
+          <Handlers>
+            <Handler functionName="OFS.TimeEntry.onTimeChange" libraryName="ofs_/scripts/timeentry.js" handlerUniqueId="{789ce030-5390-4413-aab2-c8c134a1320d}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Time Entry" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Time Entry main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

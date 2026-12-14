@@ -1,0 +1,19 @@
+<customapi uniquename="ofs_ProcessAgreements">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Expires agreements past their End Date, tops up booking dates and hands due booking dates to their background jobs. Called every hour by the clock flow (BL16.7–BL16.8).">
+    <label description="Expires agreements past their End Date, tops up booking dates and hands due booking dates to their background jobs. Called every hour by the clock flow (BL16.7–BL16.8)." languagecode="1033" />
+  </description>
+  <displayname default="Process Agreements">
+    <label description="Process Agreements" languagecode="1033" />
+  </displayname>
+  <executeprivilegename>prvWriteofs_Agreement</executeprivilegename>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Process Agreements</name>
+  <plugintypeid>
+    <plugintypeexportkey>5C025A1CF229C84647C07356EA0646C95A2188BDA30C32012C64D2A9A27054B9</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

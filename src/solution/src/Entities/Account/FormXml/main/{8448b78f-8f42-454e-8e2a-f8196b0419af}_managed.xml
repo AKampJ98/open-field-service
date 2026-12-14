@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8448b78f-8f42-454e-8e2a-f8196b0419af}</formid>
+    <IntroducedVersion>5.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form showImage="true">
+      <tabs>
+        <tab name="ofs_tab_field_service" id="{10347690-f38e-4569-8249-747bd014de4a}" IsUserDefined="1" locklevel="0" showlabel="true" expanded="true" verticallayout="true" ordinalvalue="2" solutionaction="Added">
+          <labels>
+            <label description="Field Service" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%" id="0">
+              <sections>
+                <section name="section_field_service" showlabel="true" showbar="false" locklevel="0" id="{ce4fec39-d235-4b7c-9d34-e75e53f38c08}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="0">
+                  <labels>
+                    <label description="Field Service" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{87f36715-4b5c-4606-ab23-d4c33b157144}" showlabel="true" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_serviceterritory" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_serviceterritory" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_preferred_resources" showlabel="false" showbar="false" locklevel="0" id="{d4b6ccaf-2ac4-4d62-bfa8-6feeb08e8395}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left" ordinalvalue="1">
+                  <labels>
+                    <label description="Preferred Resources" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{35b2acd6-b52e-4c3b-b722-1384c92e60e1}" showlabel="true" rowspan="5" auto="false" locklevel="0" ordinalvalue="10000">
+                        <labels>
+                          <label description="Preferred Resources" languagecode="1033" />
+                        </labels>
+                        <control id="grid_requirementresourcepreference_account" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{3b65e2fe-971d-474e-a4d5-da24378d4e53}">
+                          <parameters>
+                            <ViewId>{37d0b6f5-94af-4d03-b9f0-0ef5ac07284b}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_requirementresourcepreference_account</RelationshipName>
+                            <TargetEntityType>ofs_requirementresourcepreference</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <LocalizedNames>
+      <LocalizedName description="Account" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Updated default Account form." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

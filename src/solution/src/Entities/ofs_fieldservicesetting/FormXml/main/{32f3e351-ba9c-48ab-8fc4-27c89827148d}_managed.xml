@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{32f3e351-ba9c-48ab-8fc4-27c89827148d}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_agreement" id="{033b95ae-1446-40a3-8256-6d247d63126d}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Agreement" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_agreement" showlabel="true" showbar="false" locklevel="0" id="{47369ee2-16b0-4a45-8f2e-1b9517661306}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Agreement" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{aaeb9a33-80b3-468c-be7a-2df0396751ac}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{27342330-1adb-47c1-a967-86ca27278776}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_autogeneratewoforagreementbooking" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_autogeneratewoforagreementbooking" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{74b2b747-ff73-4463-b4ba-2a303530815e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_generatebookingdatesxmonthsinadvance" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_generatebookingdatesxmonthsinadvance" disabled="false" />
+                      </cell>
+                      <cell id="{d433ca89-a926-4522-b372-26dd02190ffe}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_generateagreementwoxdaysinadvance" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_generateagreementwoxdaysinadvance" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d295cc06-63f5-4dc6-bbe5-e9c9310403bc}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_agreementrecordgeneration" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_agreementrecordgeneration" disabled="false" uniqueid="{b5cda662-0dde-4dfb-bdcb-7a77aaf63f0e}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{b5cda662-0dde-4dfb-bdcb-7a77aaf63f0e}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_agreementrecordgeneration</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_agreementrecordgeneration</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.TimeOnly">
+            <parameters>
+              <value>ofs_agreementrecordgeneration</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Field Service Settings" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Field Service Settings main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

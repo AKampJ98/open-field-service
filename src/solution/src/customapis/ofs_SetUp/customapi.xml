@@ -1,0 +1,19 @@
+<customapi uniquename="ofs_SetUp">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Adds the starting data when Open Field Service was imported without its package, for example in Power Apps. Does nothing when Booking Setup Metadata exists. Called once by the setup flow (D48).">
+    <label description="Adds the starting data when Open Field Service was imported without its package, for example in Power Apps. Does nothing when Booking Setup Metadata exists. Called once by the setup flow (D48)." languagecode="1033" />
+  </description>
+  <displayname default="Set Up Open Field Service">
+    <label description="Set Up Open Field Service" languagecode="1033" />
+  </displayname>
+  <executeprivilegename>prvCreateofs_BookingSetupMetadata</executeprivilegename>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Set Up Open Field Service</name>
+  <plugintypeid>
+    <plugintypeexportkey>3CA677B2DEBBB989ABB0B5BA441B9D7892FA311CCCFCB9B696921B53BDE9A44D</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

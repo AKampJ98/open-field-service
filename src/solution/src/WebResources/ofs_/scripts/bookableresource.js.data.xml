@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{a1f1257e-14f3-f111-84e9-000d3a496ae5}</WebResourceId>
+  <Name>ofs_/scripts/bookableresource.js</Name>
+  <DisplayName>ofs_/scripts/bookableresource.js</DisplayName>
+  <WebResourceType>3</WebResourceType>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/ofs_scriptsbookableresourcejsA1F1257E-14F3-F111-84E9-000D3A496AE5</FileName>
+</WebResource>

@@ -1,0 +1,47 @@
+/* Open Field Service · Resource work hours calendar. Matches the work hours editor's look.
+   One month from the 1st; each kind of day has its own colour, explained in the legend. */
+.ofs-whc { font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; color: #242424; width: 100%; }
+.ofs-whc-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 8px; }
+.ofs-whc-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-right: auto; }
+.ofs-whc-month { font-size: 15px; font-weight: 600; }
+.ofs-whc-zone { color: #616161; font-size: 12px; }
+.ofs-whc-btn { border: 1px solid #d1d1d1; background: #fff; border-radius: 4px; padding: 4px 10px; font: inherit; cursor: pointer; color: inherit; }
+.ofs-whc-btn:hover { background: #f5f5f5; }
+.ofs-whc-scroll { overflow-x: auto; }
+.ofs-whc-table { border-collapse: collapse; width: 100%; min-width: 760px; table-layout: fixed; }
+.ofs-whc-table th, .ofs-whc-table td { border: 1px solid #e0e0e0; padding: 4px 6px; text-align: left; vertical-align: top; font-size: 12px; overflow: hidden; }
+.ofs-whc-table th { background: #fafafa; font-weight: 600; white-space: nowrap; }
+.ofs-whc-table col.ofs-week { width: 48px; }
+.ofs-whc-table col.ofs-hours { width: 92px; }
+.ofs-whc-table col.ofs-template { width: 16%; }
+.ofs-whc-table .ofs-hours { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ofs-whc-table td.ofs-reduced { color: #8a5300; font-weight: 600; }
+.ofs-whc-table td.ofs-weeknum { color: #616161; font-variant-numeric: tabular-nums; }
+.ofs-whc-table td.ofs-tpl { white-space: nowrap; text-overflow: ellipsis; }
+.ofs-whc-table tr.ofs-total td { background: #fafafa; font-weight: 600; text-align: right; }
+
+/* A day: its date, then one line of text; longer text ends in "…" and shows in full on hover. */
+.ofs-whc-date { font-size: 11px; color: #616161; line-height: 18px; height: 18px; }
+.ofs-whc-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 18px; min-height: 18px; }
+.ofs-whc-todaynum { display: inline-block; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px;
+  background: #0f6cbd; color: #fff; font-weight: 600; text-align: center; }
+
+/* Kinds of day (C3). The same classes colour the legend's swatches. */
+.ofs-whc .ofs-work { background: #dfecfa; }
+.ofs-whc .ofs-off { background: #fff; color: #8a8886; }
+.ofs-whc .ofs-none { background: #f5f5f5; color: #a19f9d; }
+.ofs-whc .ofs-closed { background: repeating-linear-gradient(45deg, #ededed 0, #ededed 4px, #dcdcdc 4px, #dcdcdc 8px); color: #424242; }
+.ofs-whc .ofs-away { background: repeating-linear-gradient(45deg, #fff4ce 0, #fff4ce 4px, #fde6a8 4px, #fde6a8 8px); color: #5c4400; }
+/* Part of a working day closed or off: a coloured edge on the left. */
+.ofs-whc .ofs-mark-closed { box-shadow: inset 4px 0 0 #a19f9d; }
+.ofs-whc .ofs-mark-away { box-shadow: inset 4px 0 0 #e3a21a; }
+.ofs-whc .ofs-mark-closed.ofs-mark-away { box-shadow: inset 2px 0 0 #a19f9d, inset 5px 0 0 #e3a21a; }
+.ofs-whc-table td.ofs-outside { background: #fafafa; }
+
+.ofs-whc-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; color: #424242; font-size: 12px; }
+.ofs-whc-key { display: inline-flex; align-items: center; gap: 6px; }
+.ofs-whc-swatch { display: inline-block; width: 18px; height: 12px; border: 1px solid #d1d1d1; border-radius: 2px; }
+.ofs-whc-message { color: #616161; padding: 8px 0; }
+/* Keep the week number in view when the table scrolls sideways on a phone. */
+.ofs-whc-table tr > :first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
+.ofs-whc-table tr > th:first-child, .ofs-whc-table tr.ofs-total > td:first-child { background: #fafafa; }

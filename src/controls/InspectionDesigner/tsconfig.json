@@ -1,0 +1,21 @@
+{
+    "extends": "./node_modules/pcf-scripts/tsconfig_base.json",
+    "compilerOptions": {
+        "typeRoots": [
+            "node_modules/@types"
+        ],
+        "strict": true,
+        "lib": [
+            "ES2020",
+            "DOM"
+        ]
+    },
+    "include": [
+        "InspectionDesigner/**/*.ts",
+        "../shared/**/*.ts"
+    ],
+    "exclude": [
+        "../shared/**/*.test.ts",
+        "node_modules"
+    ]
+}

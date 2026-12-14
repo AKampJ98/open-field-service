@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="BookingIds">
+  <description default="Booking Ids">
+    <label description="Booking Ids" languagecode="1033" />
+  </description>
+  <displayname default="Booking Ids">
+    <label description="Booking Ids" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Booking Ids</name>
+  <type>10</type>
+</customapiresponseproperty>

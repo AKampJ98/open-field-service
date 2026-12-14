@@ -1,0 +1,19 @@
+<customapi uniquename="ofs_BookCrew">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Books each member on the crew that day for a requirement, start and end, linked by the booking's Crew (BL20.3). With Update Members, books the members missing from that crew booking and cancels the bookings of people no longer on the crew (BL20.5).">
+    <label description="Books each member on the crew that day for a requirement, start and end, linked by the booking's Crew (BL20.3). With Update Members, books the members missing from that crew booking and cancels the bookings of people no longer on the crew (BL20.5)." languagecode="1033" />
+  </description>
+  <displayname default="Book Crew">
+    <label description="Book Crew" languagecode="1033" />
+  </displayname>
+  <executeprivilegename>prvCreateofs_BookableResourceBooking</executeprivilegename>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Book Crew</name>
+  <plugintypeid>
+    <plugintypeexportkey>F242EDCF4068D533E8C7572C979B4F9EE22D77F80F70C0E375EC49F69361CEA7</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

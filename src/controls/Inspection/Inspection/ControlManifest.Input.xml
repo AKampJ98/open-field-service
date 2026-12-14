@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="Inspection" version="1.0.2" display-name-key="Inspection Checklist" description-key="Shows the inspection of a work order service task: the technician answers it, also offline, completes it and gets a PDF on the work order (D42, BL17.6-BL17.9). Built on the SurveyJS Form Library (MIT)." control-type="standard">
+    <external-service-usage enabled="false" />
+    <property name="response" display-name-key="Inspection Response" description-key="The Inspection Response column of the work order service task." of-type="Lookup.Simple" usage="bound" required="true" />
+    <property name="percentComplete" display-name-key="Percent Complete" description-key="The percent complete of the task, set to 100 when the inspection is completed." of-type="Decimal" usage="bound" required="false" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/survey-core.min.css" order="1" />
+      <css path="css/Inspection.css" order="2" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

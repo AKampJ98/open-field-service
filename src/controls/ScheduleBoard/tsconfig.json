@@ -1,0 +1,22 @@
+{
+    "extends": "./node_modules/pcf-scripts/tsconfig_base.json",
+    "compilerOptions": {
+        "typeRoots": [
+            "node_modules/@types"
+        ],
+        "strict": true,
+        "lib": [
+            "ES2020",
+            "DOM",
+            "DOM.Iterable"
+        ]
+    },
+    "include": [
+        "ScheduleBoard/**/*.ts",
+        "../shared/**/*.ts"
+    ],
+    "exclude": [
+        "../shared/**/*.test.ts",
+        "node_modules"
+    ]
+}

@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{aae39da2-564c-4bc8-9b84-b2af20ce24d3}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_name" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_inspectiondefinitionid">
+          <cell name="ofs_name" width="200" />
+          <cell name="ofs_version" width="125" />
+          <cell name="ofs_isdefault" width="125" />
+          <cell name="ofs_parentinspectionid" width="125" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_inspectiondefinition">
+          <attribute name="ofs_inspectiondefinitionid" />
+          <attribute name="ofs_name" />
+          <attribute name="ofs_version" />
+          <attribute name="ofs_isdefault" />
+          <attribute name="ofs_parentinspectionid" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <order attribute="ofs_name" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Inspection Template Versions" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

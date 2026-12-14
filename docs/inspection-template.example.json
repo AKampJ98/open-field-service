@@ -1,0 +1,44 @@
+{
+  "title": "Lift safety check",
+  "description": "Yearly check of a passenger lift.",
+  "pages": [
+    {
+      "name": "doors",
+      "title": "Doors",
+      "elements": [
+        { "type": "radiogroup", "name": "doors_close", "title": "Do the doors close properly?", "isRequired": true, "choices": ["Yes", "No"] },
+        { "type": "comment", "name": "doors_fault", "title": "Describe the fault", "isRequired": true, "visibleIf": "{doors_close} = 'No'" },
+        { "type": "text", "inputType": "number", "name": "door_force", "title": "Closing force (N)", "min": 0, "max": 500 },
+        {
+          "type": "dropdown", "name": "condition", "title": "Overall condition",
+          "choices": [
+            { "value": "1", "text": "1 – New" },
+            { "value": "2", "text": "2 – Good" },
+            { "value": "3", "text": "3 – Worn" },
+            { "value": "4", "text": "4 – Replace soon" }
+          ]
+        },
+        { "type": "checkbox", "name": "parts", "title": "Parts replaced", "choices": ["Door seal", "Roller", "Sensor"] },
+        { "type": "file", "name": "door_photo", "title": "Photo of the doors", "acceptedTypes": "image/*", "allowMultiple": true }
+      ]
+    },
+    {
+      "name": "machine_room",
+      "title": "Machine room",
+      "elements": [
+        { "type": "text", "inputType": "date", "name": "next_service", "title": "Next service" },
+        {
+          "type": "matrixdynamic", "name": "brakes", "title": "Brakes", "displayMode": "list",
+          "rowCount": 1, "maxRowCount": 4, "addRowText": "Add a brake", "removeRowText": "Remove brake",
+          "columns": [
+            { "name": "position", "title": "Position", "cellType": "dropdown", "choices": ["Left", "Right"], "isRequired": true },
+            { "name": "ok", "title": "Brake OK", "cellType": "checkbox", "choices": ["OK"] },
+            { "name": "gap", "title": "Gap (mm)", "cellType": "text", "inputType": "number" },
+            { "name": "note", "title": "Note", "cellType": "comment", "visibleIf": "{row.ok} empty" }
+          ]
+        },
+        { "type": "radiogroup", "name": "customer_informed", "title": "Is the customer informed of the findings?", "choices": ["Yes", "No", "Not relevant"] }
+      ]
+    }
+  ]
+}

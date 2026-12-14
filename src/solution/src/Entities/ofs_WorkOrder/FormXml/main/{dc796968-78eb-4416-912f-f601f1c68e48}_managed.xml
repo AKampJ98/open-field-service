@@ -1,0 +1,694 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{dc796968-78eb-4416-912f-f601f1c68e48}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_summary" id="{57cf969c-eec1-430d-a544-e30b789c2884}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Summary" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_work_order_details" showlabel="true" showbar="false" locklevel="0" id="{5902e9ad-acc9-4df6-9e22-81bbf651273e}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Work Order Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{b3ade60d-ee03-4dfa-9f92-9aced6fa5211}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                      <cell id="{9d6e8fc7-923b-435c-ab64-1ad52cce0d92}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_serviceaccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_serviceaccount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2b868e5e-ca86-4332-9a60-1dbda51c3ba0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workordertype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_workordertype" disabled="false" />
+                      </cell>
+                      <cell id="{7539d7b8-00d7-4a2f-8882-0e723b3fa83f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_billingaccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_billingaccount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{aed3743a-81d2-4c07-8ff5-fb07d957e733}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_priority" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_priority" disabled="false" />
+                      </cell>
+                      <cell id="{0eba7916-bf77-441f-ab7e-02e6a0b6f8e7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_reportedbycontact" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_reportedbycontact" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9d00ed4f-0049-4656-be83-9f42e22ab2f5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_systemstatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_systemstatus" disabled="false" />
+                      </cell>
+                      <cell id="{63ebfac9-bf29-46e7-b401-7a74489479c5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_substatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_substatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7b221325-fe1d-469c-9f82-7a67e235f3ec}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_serviceterritory" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_serviceterritory" disabled="false" />
+                      </cell>
+                      <cell id="{94a6aaf6-b031-433d-9112-8e9f1c071f5c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_agreement" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_agreement" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{761b2009-4a92-4ce1-91ac-7f5c209bd558}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_workordersummary" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_workordersummary" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_primary_incident" showlabel="true" showbar="false" locklevel="0" id="{ec370636-ef0b-4b52-be9b-dcf173a0aa0a}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Primary Incident" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{c98afe93-bc4b-4cce-b929-42cbf5cdf499}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_primaryincidenttype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_primaryincidenttype" disabled="false" />
+                      </cell>
+                      <cell id="{5f8170f7-2886-4429-abe9-323a19f78442}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_customerasset" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_customerasset" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{af4cca16-8f07-435e-a2d0-fb98841350dc}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_primaryincidentestimatedduration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_primaryincidentestimatedduration" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a8acb299-84d7-424f-9672-2b865d1851d9}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_primaryincidentdescription" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_primaryincidentdescription" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_timeline" showlabel="false" showbar="false" locklevel="0" id="{56c57b8d-b881-4bef-b0e7-af98c63551ac}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Timeline" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{c9e407f3-2ee8-481d-aa3a-ab5aca6550be}" showlabel="false" rowspan="12" locklevel="0">
+                        <labels>
+                          <label description="Timeline" languagecode="1033" />
+                        </labels>
+                        <control id="notescontrol" classid="{06375649-C143-495E-A496-C962E5B4488E}">
+                          <parameters>
+                            <DefaultTabId>NotesTab</DefaultTabId>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_address" id="{3666cb4d-a672-4868-b91b-f5771d936916}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Address" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_location" showlabel="true" showbar="false" locklevel="0" id="{14f5ea78-ef3a-44e1-ae9b-6c99c7af9656}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Location" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{50b64705-d1e9-43ab-b41a-07411bf5ad9a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_functionallocation" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_functionallocation" disabled="false" />
+                      </cell>
+                      <cell id="{50397e04-ddde-4976-a614-f315206c05c2}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_address1" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_address1" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{09aa3474-c996-411b-a4e7-4698ffe9f705}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_address2" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_address2" disabled="false" />
+                      </cell>
+                      <cell id="{31223569-3a46-4d85-b6ab-44eba057393e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_address3" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_address3" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2e32eed0-e3e2-460e-9f49-f4ea8b5cb827}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_city" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_city" disabled="false" />
+                      </cell>
+                      <cell id="{13c8ab15-0089-4dc2-978b-7e183965fa21}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_stateorprovince" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_stateorprovince" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f3264309-2eff-4cdd-b67d-54824bde4838}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_postalcode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_postalcode" disabled="false" />
+                      </cell>
+                      <cell id="{5a81229b-03a2-43ff-aadb-e155093b6737}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_country" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_country" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4ac460a5-1478-4a2f-b8fd-2ee993815206}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_latitude" classid="{0D2C745A-E5A8-4c8f-BA63-C6D3BB604660}" datafieldname="ofs_latitude" disabled="false" />
+                      </cell>
+                      <cell id="{8779c515-43bd-4505-af89-dff247395941}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_longitude" classid="{0D2C745A-E5A8-4c8f-BA63-C6D3BB604660}" datafieldname="ofs_longitude" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_incidents" id="{2c0af8cf-bf8b-4620-9bf5-a95d10a7cf51}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Incidents" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_incidents" showlabel="false" showbar="false" locklevel="0" id="{a9411975-5ced-44de-bf84-d90810b7f5c4}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Incidents" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{676fb023-afca-4732-93e6-4400b5af63d9}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="grid_workorderincident_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{bff2b5f8-ba74-4e88-a168-f3cc61089d51}">
+                          <parameters>
+                            <ViewId>{9d8fc4e5-24ad-4118-bae2-502cdac0747b}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_workorderincident_workorder</RelationshipName>
+                            <TargetEntityType>ofs_workorderincident</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_products_and_services" id="{9c99ba3d-3c93-4e8f-9c11-978e213dc067}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Products and Services" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_products" showlabel="false" showbar="false" locklevel="0" id="{0f4f8d44-7f82-4990-9093-d771a9a1ce52}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Products" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{33a08020-d98a-4d8c-86dc-407eb703dfde}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Products" languagecode="1033" />
+                        </labels>
+                        <control id="grid_workorderproduct_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{d690d533-1aee-476f-b442-0d18c408865f}">
+                          <parameters>
+                            <ViewId>{40b9b8ea-4b45-4a55-a598-927e41eb6cf2}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_workorderproduct_workorder</RelationshipName>
+                            <TargetEntityType>ofs_workorderproduct</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_services" showlabel="false" showbar="false" locklevel="0" id="{f353be28-e565-46bc-adf9-5eb780c4c30e}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Services" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e09eab04-373e-4074-8914-2000f4a0f9ba}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Services" languagecode="1033" />
+                        </labels>
+                        <control id="grid_workorderservice_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{12202d6c-c05f-47ab-bd89-ed27f4983717}">
+                          <parameters>
+                            <ViewId>{50232708-5f69-4c30-8872-cf4f30a87b4c}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_workorderservice_workorder</RelationshipName>
+                            <TargetEntityType>ofs_workorderservice</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_service_tasks" id="{bcb2b22a-d33b-4a97-8b43-31701fb51257}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Service Tasks" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_service_tasks" showlabel="false" showbar="false" locklevel="0" id="{8110048c-e900-4454-bae0-627c11dd713f}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Service Tasks" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6a39456d-e9b8-4811-b9c2-612634469947}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Service Tasks" languagecode="1033" />
+                        </labels>
+                        <control id="grid_workorderservicetask_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{686e6b4a-b0af-4364-b98e-07f7c4ec8e82}">
+                          <parameters>
+                            <ViewId>{ade0cbe3-4ca1-4dc3-9b3e-6db1dff0d7ed}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_workorderservicetask_workorder</RelationshipName>
+                            <TargetEntityType>ofs_workorderservicetask</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_bookings" id="{ace17626-c004-4824-9126-ca16062dfdf5}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Bookings" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_bookings" showlabel="false" showbar="false" locklevel="0" id="{a992ba76-0711-4913-8eae-1305050f9d2c}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Bookings" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e3bbad49-977f-474b-b845-8853bb0d7dc3}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Bookings" languagecode="1033" />
+                        </labels>
+                        <control id="grid_bookableresourcebooking_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{6e32f4fa-4a23-429f-818b-65544a467db7}">
+                          <parameters>
+                            <ViewId>{cef53491-dcd9-4a08-bc28-0f3303c9ffd4}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_bookableresourcebooking_workorder</RelationshipName>
+                            <TargetEntityType>ofs_bookableresourcebooking</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_preferred_resources" showlabel="false" showbar="false" locklevel="0" id="{b4b8d110-5486-474b-97da-2cec5ca002ef}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Preferred Resources" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{26cf3a53-1072-41f8-809b-823bef5f17f7}" showlabel="true" rowspan="5" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Preferred Resources" languagecode="1033" />
+                        </labels>
+                        <control id="grid_requirementresourcepreference_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{1b932515-fba9-4853-9c1c-2eb6ed05ad41}">
+                          <parameters>
+                            <ViewId>{37d0b6f5-94af-4d03-b9f0-0ef5ac07284b}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_requirementresourcepreference_workorder</RelationshipName>
+                            <TargetEntityType>ofs_requirementresourcepreference</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="section_invoice" showlabel="false" showbar="false" locklevel="0" id="{f5a3e40e-a354-49b1-b898-edd8a10c424f}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Invoice" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8f1a619d-ea53-4a54-873c-77526378924c}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Invoice" languagecode="1033" />
+                        </labels>
+                        <control id="grid_invoice_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{ca5cc2b0-a42c-49da-8f13-bbcee1aa6f1b}">
+                          <parameters>
+                            <ViewId>{941ae3d5-96af-47bb-8752-6bbc3029f5f2}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_invoice_workorder</RelationshipName>
+                            <TargetEntityType>ofs_invoice</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_settings" id="{587df059-0560-43ad-bb0f-f8cf9e6a200b}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Settings" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_completion" showlabel="true" showbar="false" locklevel="0" id="{a3557599-5b48-4c16-b737-3d4d66c36c43}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Completion" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3a181522-c3b0-45fa-95df-fc2541800b35}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_completedon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_completedon" disabled="false" />
+                      </cell>
+                      <cell id="{434a6b21-5e78-47ae-9952-dc8a1be83942}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_timeclosed" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_timeclosed" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{716ca592-094d-4af8-95ec-97034720cae7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_closedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_closedby" disabled="false" />
+                      </cell>
+                      <cell id="{f5499493-20b8-4daf-bb87-a9761c7548bc}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{cfe58b35-aa91-47b9-8069-88cbbb800bbc}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{3bcda131-1ffe-4efd-bf47-f3216e2711da}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="ofs_systemstatus" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_systemstatus" disabled="false" />
+            </cell>
+            <cell id="{5bfb715c-364e-4b34-912f-d05df008a169}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="ofs_priority" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_priority" disabled="false" />
+            </cell>
+            <cell id="{1cd3f3a2-a993-474e-b2cd-a012bcfb85cf}" showlabel="true" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+              <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <formLibraries>
+        <Library name="ofs_/scripts/workorder.js" libraryUniqueId="{69956751-bd04-4279-a75d-445f4d58d0a0}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onLoad" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{98c65e2e-cd06-41f8-99ac-a83f3b4eaf4d}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_workordertype">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onWorkOrderTypeChange" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{05ea1267-32ab-4e69-a1e3-ecba2a974d9e}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_primaryincidenttype">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onPrimaryIncidentTypeChange" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{c239b70a-84df-4a00-ae47-e5d808a66e78}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_functionallocation">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onAddressSourceChange" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{47a78254-b50e-4376-a9e7-d07911fc1778}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_serviceaccount">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onAddressSourceChange" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{7b0f790a-00e1-45a8-94db-8c1057cf108e}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_reportedbycontact">
+          <Handlers>
+            <Handler functionName="OFS.WorkOrder.onAddressSourceChange" libraryName="ofs_/scripts/workorder.js" handlerUniqueId="{1dfb93dd-f1f4-4ee5-8457-56f5a6384b3d}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Work Order" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Work Order main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

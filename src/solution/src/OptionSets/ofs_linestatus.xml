@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="ofs_linestatus" localizedName="Line Status" description="Estimated or Used, on work order products and services (BL08)." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Line Status" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="Estimated or Used, on work order products and services (BL08)." languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="583120000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Estimated" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="583120001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Used" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

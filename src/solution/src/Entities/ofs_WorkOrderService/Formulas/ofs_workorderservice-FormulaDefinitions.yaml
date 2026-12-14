@@ -1,0 +1,1 @@
+ofs_totalamount: =If(Decimal(ofs_unitamount) = 0, Blank(), Decimal(ofs_unitamount) * If(IsBlank(ofs_durationtobill), If(IsBlank(ofs_duration), 0, ofs_duration), ofs_durationtobill) / 60 * (1 - If(IsBlank(ofs_discountpercent), 0, ofs_discountpercent) / 100))
