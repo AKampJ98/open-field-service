@@ -1,5 +1,7 @@
 # Open Field Service
 
+**[openfieldservice.org](https://openfieldservice.org/)** · [Download the latest release](https://github.com/AKampJ98/open-field-service/releases/latest) · [Administrator guide](docs/administrator-guide.md)
+
 Open-source field service management for Power Apps and Dataverse. Dispatchers plan and book work orders on a schedule board, technicians do the work from a phone app that works offline, and coordinators keep the service history.
 
 Open Field Service follows Dynamics 365 Field Service: the same tables, names, statuses and behaviour wherever it can. It runs on Power Apps Premium alone, with no Dynamics 365 licence, and your data can move to Dynamics 365 Field Service later.
@@ -56,6 +58,7 @@ Open Field Service is one managed solution. Make your own changes in a solution 
 
 | Topic | Start here |
 | --- | --- |
+| An overview, with features, screenshots and videos | [openfieldservice.org](https://openfieldservice.org/) |
 | Installing and running it | [Administrator guide](docs/administrator-guide.md) |
 | Writing inspection templates | [Inspection templates](docs/inspection-templates.md) |
 | Principles and decisions | [Project scope](architecture/00-project-scope/README.md) and the [decision log](architecture/00-project-scope/decision-log.md) |
