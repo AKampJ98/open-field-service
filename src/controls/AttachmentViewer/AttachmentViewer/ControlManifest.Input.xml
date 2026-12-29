@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="AttachmentViewer" version="1.0.3" display-name-key="Attachment Viewer" description-key="Shows the files on the emails, other activities and notes of a record, each file once however often a thread repeats it, with a preview (D53, BL22.16)." control-type="standard">
+    <external-service-usage enabled="false" />
+    <property name="anchor" display-name-key="Column" description-key="Any text column of the table, such as Case Number. The control only needs a place on the form and does not change the column." of-type="SingleLine.Text" usage="bound" required="true" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/filepreview.css" order="1" />
+      <css path="css/AttachmentViewer.css" order="2" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

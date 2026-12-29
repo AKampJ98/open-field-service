@@ -1,0 +1,19 @@
+<customapi uniquename="ofs_ProcessCaseEmail">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Links a received email to its case, or makes a new case from it, when it was sent to a queue with Create Cases (BL22.10). Writes the queue's acknowledgement for a new case as a draft, which the flow sends (BL22.11). Does nothing to other email.">
+    <label description="Links a received email to its case, or makes a new case from it, when it was sent to a queue with Create Cases (BL22.10). Writes the queue's acknowledgement for a new case as a draft, which the flow sends (BL22.11). Does nothing to other email." languagecode="1033" />
+  </description>
+  <displayname default="Process Case Email">
+    <label description="Process Case Email" languagecode="1033" />
+  </displayname>
+  <executeprivilegename>prvCreateofs_Case</executeprivilegename>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Process Case Email</name>
+  <plugintypeid>
+    <plugintypeexportkey>A9C1386D5464B323A03CD2A0F0B93EEDA69FB5EF659B48B3A70B1FECD4E7B67B</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

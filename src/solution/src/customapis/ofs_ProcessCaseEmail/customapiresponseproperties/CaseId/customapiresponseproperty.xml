@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="CaseId">
+  <description default="Case Id">
+    <label description="Case Id" languagecode="1033" />
+  </description>
+  <displayname default="Case Id">
+    <label description="Case Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Case Id</name>
+  <type>12</type>
+</customapiresponseproperty>

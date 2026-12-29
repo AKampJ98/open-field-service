@@ -91,6 +91,51 @@
         </SubArea>
       </Group>
     </Area>
+    <Area Id="area_customer_service" ShowGroups="true">
+      <Titles>
+        <Title LCID="1033" Title="Customer Service" />
+      </Titles>
+      <Group Id="grp_customer_service_cases" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Cases" />
+        </Titles>
+        <SubArea Id="sub_cases_case_inbox" Url="/main.aspx?pagetype=entitylist&amp;etn=ofs_case&amp;viewid=2c95435c-c302-f211-b017-000d3a496ae5&amp;viewType=1039" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Case Inbox" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_cases_ofs_case" Entity="ofs_case" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Cases" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_cases_ofs_knowledgearticle" Entity="ofs_knowledgearticle" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Knowledge Articles" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_cases_emails_not_linked_to_a_case" Url="/main.aspx?pagetype=entitylist&amp;etn=email&amp;viewid=c6f76ace-5ffd-f111-a2d0-000d3a496ae5&amp;viewType=1039" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Emails Not Linked to a Case" />
+          </Titles>
+        </SubArea>
+      </Group>
+      <Group Id="grp_customer_service_settings" IsProfile="false">
+        <Titles>
+          <Title LCID="1033" Title="Settings" />
+        </Titles>
+        <SubArea Id="sub_settings_case_queues" Url="/main.aspx?pagetype=entitylist&amp;etn=queue&amp;viewid=cbf76ace-5ffd-f111-a2d0-000d3a496ae5&amp;viewType=1039" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Case Queues" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_settings_ofs_casecategory" Entity="ofs_casecategory" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Case Categories" />
+          </Titles>
+        </SubArea>
+      </Group>
+    </Area>
     <Area Id="area_resources" ShowGroups="true">
       <Titles>
         <Title LCID="1033" Title="Resources" />
@@ -122,6 +167,11 @@
         <SubArea Id="sub_resources_ofs_characteristic" Entity="ofs_characteristic" AvailableOffline="true" PassParams="false">
           <Titles>
             <Title LCID="1033" Title="Characteristics" />
+          </Titles>
+        </SubArea>
+        <SubArea Id="sub_resources_ofs_organizationalunit" Entity="ofs_organizationalunit" AvailableOffline="true" PassParams="false">
+          <Titles>
+            <Title LCID="1033" Title="Organizational Units" />
           </Titles>
         </SubArea>
       </Group>

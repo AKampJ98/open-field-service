@@ -1,0 +1,29 @@
+/* Open Field Service · the Case Inbox (BL22.18). */
+.ofs-ci { height: 100%; min-height: 420px; padding: 8px 12px 12px; background: #fff; }
+.ofs-ci-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; padding-bottom: 8px; }
+.ofs-ci-filter { height: 32px; padding: 0 14px; border: 1px solid #d1d1d1; border-radius: 16px; background: #fff; color: #242424; font: inherit; cursor: pointer; }
+.ofs-ci-filter:hover { background: #f5f5f5; }
+.ofs-ci-filter[aria-pressed="true"] { border-color: #0f6cbd; background: #ebf3fc; color: #0f548c; font-weight: 600; }
+.ofs-ci-filter:focus-visible, .ofs-ci-queue:focus-visible, .ofs-ci-more:focus-visible, .ofs-ci-title:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+.ofs-ci-queue { max-width: 220px; height: 32px; margin-left: 6px; padding: 0 8px; border: 1px solid #d1d1d1; border-radius: 4px; background: #fff; color: #242424; font: inherit; }
+.ofs-ci-gap { flex: 1; }
+/* A case in the list. Unread: a blue bar and bold, as in Outlook. */
+.ofs-ci-unread::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #0f6cbd; }
+.ofs-ci-unread .ofs-em-name, .ofs-ci-unread .ofs-ci-case { font-weight: 700; }
+.ofs-ci-unread .ofs-em-time, .ofs-ci-unread .ofs-ci-case { color: #0f6cbd; }
+.ofs-ci-unread .ofs-em-time { font-weight: 600; }
+.ofs-ci-case { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofs-ci-facts { display: flex; gap: 6px; overflow: hidden; font-size: 12px; color: #616161; white-space: nowrap; }
+.ofs-ci-owner { overflow: hidden; text-overflow: ellipsis; }
+.ofs-ci-chip { flex: none; padding: 0 7px; border-radius: 9px; background: #fff4ce; color: #6b4d00; line-height: 18px; }
+.ofs-ci-closed { background: #f0f0f0; color: #424242; }
+.ofs-ci-more { display: block; width: calc(100% - 24px); height: 32px; margin: 12px; border: 1px solid #d1d1d1; border-radius: 4px; background: #fff; color: #242424; font: inherit; cursor: pointer; }
+/* The chosen case, above its email */
+.ofs-ci-head { padding: 14px 20px 12px; border-bottom: 1px solid #e0e0e0; background: #fafafa; }
+.ofs-ci-headrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ofs-ci-title { flex: 1 1 220px; min-width: 0; padding: 0; border: 0; background: transparent; color: #115ea3; font: inherit; font-size: 18px; font-weight: 600; line-height: 24px; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.ofs-ci-title:hover { text-decoration: underline; }
+.ofs-ci-about { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font-size: 12px; line-height: 18px; }
+.ofs-ci-about b { margin-right: 4px; font-weight: 400; color: #616161; }
+.ofs-em-narrow .ofs-ci-head { padding: 10px 12px; }
+.ofs-em-narrow.ofs-em-reading .ofs-ci-bar { display: none; }

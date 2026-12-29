@@ -18,6 +18,9 @@ A person, organization, equipment item, facility, generic resource or crew that 
 | Account | ofs_accountid | Lookup | Account type | Selected account | account | accountid | Resolve account | Provider organization, independent of the customer receiving service. |
 | Time Zone | ofs_timezone | Whole number, time zone code | Yes | Owner's time zone | — | timezone | Map | The local time of the resource's work hours, time off and closures (D03). |
 | Warehouse | ofs_warehouse | Lookup | Optional | None | ofs_warehouse | msdyn_warehouse | Map warehouse first | The resource's default warehouse, where they get their parts (D50). A product line added on this resource's booking gets it ([BL08.14](../../03-business-logic/bl08-products-and-services.md)). Deleting the warehouse clears it. |
+| Start Location | ofs_startlocation | Choice | Yes | Location Agnostic | — | msdyn_startlocation | Map by label | Where travel to the first job of the day starts: the resource's own address (the user's, contact's or account's), its organizational unit's, or nowhere (D52, BL21.11). |
+| End Location | ofs_endlocation | Choice | Yes | Location Agnostic | — | msdyn_endlocation | Map by label | Where travel from the last job of the day ends (D52). |
+| Organizational Unit | ofs_organizationalunit | Lookup | Optional | None | ofs_organizationalunit | msdyn_organizationalunit | Map unit first | The depot used by Organizational Unit Address (D52). |
 | Owner | ownerid | Owner | Yes | Calling user or assigned team | systemuser / team | ownerid | Resolve | Administers the row. |
 | Status / Status Reason | statecode / statuscode | Standard choices | Yes | Active | — | statecode / statuscode | Map | Deactivated resources remain visible on historical visits. |
 

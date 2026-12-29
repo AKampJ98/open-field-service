@@ -1,5 +1,7 @@
 // Modern command buttons: Generate Work Order on the agreement booking date form in the back-office
-// app (BL16.11) and Crew planner on the back-office resources lists (BL20.8). Creates or updates the
+// app (BL16.11), Crew planner on the back-office resources lists (BL20.8), Geocode Missing on the
+// Field Service Settings form (BL21.10) and Convert to Work Order, Resolve Case and Cancel Case on the
+// case form (BL22.3, BL22.4). Creates or updates the
 // commands (appaction rows), removes ones no longer listed, and publishes both apps. Safe to run again.
 // Scan product (BL08.12) was a command on the work order's products until 10 December 2026; it is now
 // a button in the Work Order Lines control (D49), so its command is removed.
@@ -29,6 +31,20 @@ const COMMANDS = [
   { uniqueName: "ofs_CrewPlanner_MainGrid", app: "ofs_OpenFieldService", library: "ofs_/scripts/bookableresource.js", table: "ofs_bookableresource",
     location: LOCATION.mainGrid, fn: "OFS.Resource.openCrewPlanner", params: [], label: "Crew planner", rule: "BL20.8", icon: "$clientsvg:People",
     tooltip: "Open the crew planner: which resources are in each crew, day by day (BL20.8)." },
+  // BL21.10 (D52): on the Field Service Settings form, for addresses saved before geocoding was on.
+  { uniqueName: "ofs_GeocodeMissing_Form", app: "ofs_OpenFieldService", library: "ofs_/scripts/fieldservicesetting.js", table: "ofs_fieldservicesetting",
+    location: LOCATION.form, fn: "OFS.Settings.geocodeMissing", params: [{ type: 5, value: null }], label: "Geocode Missing", rule: "BL21.10", icon: "$clientsvg:Pin",
+    tooltip: "Look up the coordinates of saved addresses that have none, through Azure Maps (BL21.10)." },
+  // Cases (D53): on the case form in the back-office app.
+  { uniqueName: "ofs_ConvertToWorkOrder_Form", app: "ofs_OpenFieldService", library: "ofs_/scripts/case.js", table: "ofs_case",
+    location: LOCATION.form, fn: "OFS.Case.convertToWorkOrder", params: [{ type: 5, value: null }], label: "Convert to Work Order", rule: "BL22.4", icon: "$clientsvg:Add",
+    tooltip: "Open a new work order filled from this case. Saving it adds the case's ticked assets as incidents (BL22.4, BL22.6)." },
+  { uniqueName: "ofs_ResolveCase_Form", app: "ofs_OpenFieldService", library: "ofs_/scripts/case.js", table: "ofs_case",
+    location: LOCATION.form, fn: "OFS.Case.resolve", params: [{ type: 5, value: null }], label: "Resolve Case", rule: "BL22.3", icon: "$clientsvg:Accept",
+    tooltip: "Close the case as Problem Solved, once Resolution says how (BL22.3)." },
+  { uniqueName: "ofs_CancelCase_Form", app: "ofs_OpenFieldService", library: "ofs_/scripts/case.js", table: "ofs_case",
+    location: LOCATION.form, fn: "OFS.Case.cancel", params: [{ type: 5, value: null }], label: "Cancel Case", rule: "BL22.3", icon: "$clientsvg:Cancel",
+    tooltip: "Close the case as Canceled (BL22.3)." },
 ];
 
 const apps = new Map();

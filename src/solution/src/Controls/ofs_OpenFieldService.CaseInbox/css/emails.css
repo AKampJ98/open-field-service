@@ -1,0 +1,64 @@
+/* Open Field Service · emails, shared by the case's Emails tab and the Case Inbox (BL22.17, BL22.18). Each control copies
+   this file into its css folder when it builds (prebuild). */
+.ofs-em { position: relative; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; color: #242424; text-align: left; }
+.ofs-em * { box-sizing: border-box; }
+.ofs-em-split { flex: 1; display: grid; grid-template-columns: minmax(260px, 34%) minmax(0, 1fr); min-height: 0; border: 1px solid #e0e0e0; border-radius: 6px; background: #fff; overflow: hidden; }
+.ofs-em-list { min-width: 0; overflow-y: auto; border-right: 1px solid #e0e0e0; }
+.ofs-em-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ofs-em-view { flex: 1; min-height: 0; padding: 16px 20px; overflow-y: auto; }
+.ofs-em .ofs-em-back { display: none; }
+/* The list */
+.ofs-em-item { position: relative; display: block; width: 100%; padding: 9px 12px 10px 16px; border: 0; border-bottom: 1px solid #f0f0f0; background: transparent; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; }
+.ofs-em-item:hover { background: #f5f5f5; }
+.ofs-em-item[aria-current="true"] { background: #ebf3fc; }
+.ofs-em-item:focus-visible { outline: 2px solid #0f6cbd; outline-offset: -2px; }
+.ofs-em-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ofs-em-row .ofs-icon { width: 16px; height: 16px; color: #616161; }
+.ofs-em-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofs-em-time { flex: none; font-size: 12px; color: #616161; }
+.ofs-em-first { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #616161; }
+.ofs-em-draft { color: #b10e1c; }
+.ofs-em-listnote { padding: 24px 16px; text-align: center; color: #616161; }
+/* One email */
+.ofs-em-empty { padding: 40px 12px; text-align: center; color: #616161; }
+.ofs-em-problem { color: #b10e1c; }
+.ofs-em-subject { font-size: 16px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }
+.ofs-em-status { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 10px; background: #f0f0f0; font-size: 12px; font-weight: 400; line-height: 20px; vertical-align: 1px; }
+.ofs-em-who { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; }
+.ofs-em-face { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #0f6cbd; color: #fff; font-weight: 600; font-size: 13px; line-height: 36px; text-align: center; }
+.ofs-em-ours { background: #616161; }
+.ofs-em-lines { flex: 1; min-width: 0; line-height: 19px; }
+.ofs-em-from { font-weight: 600; overflow-wrap: anywhere; }
+.ofs-em-address { margin-left: 6px; font-weight: 400; font-size: 12px; color: #616161; }
+.ofs-em-people { font-size: 12px; color: #616161; overflow-wrap: anywhere; }
+.ofs-em-date { flex: none; font-size: 12px; line-height: 19px; color: #616161; white-space: nowrap; }
+.ofs-em-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding-bottom: 14px; border-bottom: 1px solid #f0f0f0; }
+.ofs-em-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 32px; height: 32px; padding: 0 12px 0 8px; border: 1px solid #d1d1d1; border-radius: 4px; background: #fff; color: #242424; font: inherit; white-space: nowrap; cursor: pointer; }
+.ofs-em-button:hover { background: #f5f5f5; }
+.ofs-em-main { border-color: #0f6cbd; background: #0f6cbd; color: #fff; }
+.ofs-em-main:hover { background: #115ea3; }
+.ofs-em-quiet { padding: 0 6px; border-color: transparent; background: transparent; color: #424242; }
+.ofs-em-button:focus-visible, .ofs-em-more:focus-visible, .ofs-em-file:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+.ofs-em-busy .ofs-em-button { opacity: 0.55; pointer-events: none; }
+.ofs-em-body { padding-top: 14px; }
+.ofs-em-frame { display: block; width: 100%; height: 40px; border: 0; }
+.ofs-em-more { display: inline-flex; align-items: center; gap: 4px; height: 28px; margin-top: 12px; padding: 0 10px 0 6px; border: 0; border-radius: 4px; background: #f0f0f0; color: #424242; font: inherit; font-size: 12px; cursor: pointer; }
+.ofs-em-more:hover { background: #e6e6e6; }
+.ofs-em-more .ofs-icon { stroke-width: 2.4; }
+.ofs-em-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #f0f0f0; }
+.ofs-em-file { display: flex; align-items: center; gap: 8px; max-width: 260px; padding: 6px 12px 6px 6px; border: 1px solid #e0e0e0; border-radius: 6px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ofs-em-file:hover { border-color: #0f6cbd; }
+.ofs-em-filewords { min-width: 0; }
+.ofs-em-filename { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofs-em-filesize { display: block; font-size: 12px; line-height: 16px; color: #616161; }
+/* Narrow: the list, or one email with a way back */
+.ofs-em-narrow .ofs-em-split { grid-template-columns: minmax(0, 1fr); }
+.ofs-em-narrow .ofs-em-list { border-right: 0; }
+.ofs-em-narrow .ofs-em-pane { display: none; }
+.ofs-em-narrow.ofs-em-reading .ofs-em-list { display: none; }
+/* Reading on a phone: the whole email scrolls as one page. */
+.ofs-em-narrow.ofs-em-reading .ofs-em-pane { display: block; overflow-y: auto; }
+.ofs-em-narrow.ofs-em-reading .ofs-em-back { display: inline-flex; margin: 8px 0 8px 8px; }
+.ofs-em-narrow .ofs-em-view { padding: 12px; overflow: visible; }
+.ofs-em-narrow .ofs-em-who { flex-wrap: wrap; }
+.ofs-em-narrow .ofs-em-date { width: 100%; padding-left: 46px; }

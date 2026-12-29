@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="Skip">
+  <description default="Skip">
+    <label description="Skip" languagecode="1033" />
+  </description>
+  <displayname default="Skip">
+    <label description="Skip" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>1</isoptional>
+  <name>Skip</name>
+  <type>7</type>
+</customapirequestparameter>

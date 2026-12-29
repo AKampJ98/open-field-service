@@ -16,10 +16,10 @@
         </Titles>
         <SubArea Id="sub_my_work_ofs_bookableresourcebooking" Entity="ofs_bookableresourcebooking" AvailableOffline="true" PassParams="false">
           <Titles>
-            <Title LCID="1033" Title="Bookings" />
+            <Title LCID="1033" Title="My Work" />
           </Titles>
         </SubArea>
-        <SubArea Id="sub_my_work_ofs_workorder" Entity="ofs_workorder" AvailableOffline="true" PassParams="false">
+        <SubArea Id="sub_my_work_work_orders" Url="/main.aspx?pagetype=entitylist&amp;etn=ofs_workorder&amp;viewid=a83805ea-8fec-f111-84e7-000d3a496ae5&amp;viewType=1039" AvailableOffline="true" PassParams="false">
           <Titles>
             <Title LCID="1033" Title="Work Orders" />
           </Titles>

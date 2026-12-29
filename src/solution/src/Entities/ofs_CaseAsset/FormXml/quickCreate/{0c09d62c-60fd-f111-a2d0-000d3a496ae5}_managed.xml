@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{0c09d62c-60fd-f111-a2d0-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.8.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{e8ce0454-ec5c-5299-9941-29cf4ad150fe}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{3e1d2a86-90e1-5771-9a65-673b71f6817f}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a6d8357f-fed1-5338-8549-55a19c96f732}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Customer Asset" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_customerasset" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_customerasset" disabled="false">
+                          <parameters>
+                            <FilterRelationshipName>ofs_customerasset_account</FilterRelationshipName>
+                            <DependentAttributeName>ofs_caseasset.ofs_account</DependentAttributeName>
+                            <DependentAttributeType>account</DependentAttributeType>
+                            <AllowFilterOff>false</AllowFilterOff>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d7b2310e-6ef1-54ae-852e-97bd7a400929}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Incident Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_incidenttype" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_incidenttype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{bc99cd4d-8425-590c-ac94-08e9cd17dbc7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Add to Work Order" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_addtoworkorder" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_addtoworkorder" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f3529f10-e1f6-5192-b51a-8fd59c8d197f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_description" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c61f4b49-3dea-5449-ab3d-f8fc5beb1ec7}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Account" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_account" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_account" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Quick Create" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Quick create form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

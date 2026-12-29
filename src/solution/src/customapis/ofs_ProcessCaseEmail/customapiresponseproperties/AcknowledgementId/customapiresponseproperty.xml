@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="AcknowledgementId">
+  <description default="Acknowledgement Id">
+    <label description="Acknowledgement Id" languagecode="1033" />
+  </description>
+  <displayname default="Acknowledgement Id">
+    <label description="Acknowledgement Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Acknowledgement Id</name>
+  <type>12</type>
+</customapiresponseproperty>

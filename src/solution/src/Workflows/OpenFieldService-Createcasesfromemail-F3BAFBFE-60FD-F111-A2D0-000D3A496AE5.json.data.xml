@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{f3bafbfe-60fd-f111-a2d0-000d3a496ae5}" Name="Open Field Service - Create cases from email" Description="For each received email, calls Process Case Email (ofs_ProcessCaseEmail), which links it to its case or makes a new case when it was sent to a queue with Create Cases, then sends the acknowledgement it wrote. Holds no logic. Turn it on to use email to cases (D53, BL22.10)." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/OpenFieldService-Createcasesfromemail-F3BAFBFE-60FD-F111-A2D0-000D3A496AE5.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.8.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Open Field Service - Create cases from email" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1033" description="For each received email, calls Process Case Email (ofs_ProcessCaseEmail), which links it to its case or makes a new case when it was sent to a queue with Create Cases, then sends the acknowledgement it wrote. Holds no logic. Turn it on to use email to cases (D53, BL22.10)." />
+  </Descriptions>
+</Workflow>

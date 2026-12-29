@@ -69,6 +69,7 @@
     <RolePrivilege name="prvAppendToofs_InspectionResponse" level="Global" />
     <RolePrivilege name="prvAppendToofs_Invoice" level="Global" />
     <RolePrivilege name="prvAppendToofs_invoicedetail" level="Global" />
+    <RolePrivilege name="prvAppendToofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvAppendToofs_PostalCode" level="Global" />
     <RolePrivilege name="prvAppendToofs_Priority" level="Global" />
     <RolePrivilege name="prvAppendToofs_Product" level="Global" />
@@ -192,6 +193,7 @@
     <RolePrivilege name="prvReadofs_InspectionResponse" level="Global" />
     <RolePrivilege name="prvReadofs_Invoice" level="Global" />
     <RolePrivilege name="prvReadofs_invoicedetail" level="Global" />
+    <RolePrivilege name="prvReadofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvReadofs_PostalCode" level="Global" />
     <RolePrivilege name="prvReadofs_Priority" level="Global" />
     <RolePrivilege name="prvReadofs_Product" level="Global" />

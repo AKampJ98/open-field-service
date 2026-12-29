@@ -91,6 +91,41 @@
                     </row>
                   </rows>
                 </section>
+                <section name="section_flexible_planning" showlabel="true" showbar="false" locklevel="0" id="{52af8bfe-0e11-52c3-949d-7f440e108add}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Flexible Planning" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{45c5ceb6-c19b-52b4-990d-627ed9e249fc}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Assigned To" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_assignedto" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_assignedto" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{ca9d2265-c2ef-f111-84ea-000d3a496ae5}</DefaultViewId>
+                            <AvailableViewIds>{ca9d2265-c2ef-f111-84ea-000d3a496ae5}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                          </parameters>
+                        </control>
+                      </cell>
+                      <cell id="{99799803-3f66-5493-8d89-e0fb51661bb2}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Open for Pickup" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_openforpickup" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_openforpickup" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{50af83ab-14a9-58fb-823c-5ce663e30b3e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Assigned On" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_assignedon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_assignedon" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>
@@ -185,6 +220,16 @@
           </columns>
         </tab>
       </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/planning.js" libraryUniqueId="{6300d54a-8094-5b47-a504-975666f88eb8}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="OFS.Planning.onRequirementLoad" libraryName="ofs_/scripts/planning.js" handlerUniqueId="{af1f0b60-acf2-5c7c-be71-4e1b492d29ad}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>

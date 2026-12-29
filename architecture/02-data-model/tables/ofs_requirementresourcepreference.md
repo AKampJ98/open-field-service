@@ -15,6 +15,7 @@ A preferred technician: for a customer, on the account ("Anna always does City L
 | Bookable Resource | ofs_bookableresource | Lookup | Yes | None | ofs_bookableresource | msdyn_bookableresource | Map resource first | The preferred technician. A resource that is someone's preference can't be deleted (restrict); deactivate it instead. |
 | Account | ofs_account | Lookup | Optional | Parent account | account | msdyn_account | Resolve account | A customer's preference. Deleted with the account (cascade delete). |
 | Work Order | ofs_workorder | Lookup | Optional | Parent work order | ofs_workorder | msdyn_workorder | Map job first | One job's preference. Deleting the work order removes the link. |
+| Preference Type | ofs_preferencetype | Choice | Yes | Preferred | — | msdyn_preferencetype | Map by label | Preferred, or Restricted: the technician is never offered the job, assigned it or shown it for pickup (D52, BL21.5). Field Service's third kind, Must choose from, isn't included. |
 | Owner | ownerid | Owner | Yes | Creating user | systemuser / team | ownerid | Resolve | |
 | Status / Status Reason | statecode / statuscode | Standard choices | Yes | Active | — | statecode / statuscode | Map | Only active rows count. |
 

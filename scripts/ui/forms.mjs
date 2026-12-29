@@ -9,18 +9,27 @@ export const tab = (label, sections, opts = {}) => ({ label, sections, ...opts }
 export const section = (label, columns, items) => ({ label, columns, items });
 export const grid = (label, table, lookup, extra = {}) => ({ kind: "grid", label, table, lookup, ...extra });
 /**
- * D49: a work order's service tasks, products or services through the Work Order Lines control, in place of the subgrid.
+ * D49: a work order's service tasks, products, services or all of them ("all") through the Work Order Lines control, in place of the subgrid.
  * editColumn is the column the technician edits on every row; whoever configures the form can change it.
  */
 export const lines = (label, table, kind, editColumn) => grid(label, table, "ofs_workorder", {
   customControl: "ofs_OpenFieldService.WorkOrderLines", dataSet: "lines", rows: 12,
   params: { kind: { type: "Enum", value: kind }, ...(editColumn ? { editColumn: { type: "SingleLine.Text", value: editColumn } } : {}) },
 });
-export const timeline = () => ({ kind: "timeline" });
+/** D55: the three lists in one, which shows them under their asset when the work order has several incidents. */
+const allLines = () => lines("Tasks, Products and Services", "ofs_workorderservicetask", "all", "ofs_description");
+/** D54: a case's assets or a work order's incidents by asset, through the Asset List control, in place of the subgrid. */
+export const assetList = (label, table, lookup, kind) => grid(label, table, lookup, {
+  customControl: "ofs_OpenFieldService.AssetList", dataSet: "items", rows: 14, params: { kind: { type: "Enum", value: kind } },
+});
+/** "startWith": the filter the timeline opens with, as the form designer's Edit filter pane writes it. Users can change it. */
+export const timeline = (startWith) => ({ kind: "timeline", startWith });
 /** A PCF field control shown full width with its label hidden, bound to a column (which can also appear elsewhere on the form); `more` binds further properties to columns: { property: column }. */
 export const fieldControl = (label, column, customControl, property, rows = 10, more = {}) => ({ kind: "fieldControl", label, column, customControl, property, rows, more });
 /** A form component (D24): a lookup's related row shown through one of its own main forms, editable, so notes added there are stored on that row. */
 export const formComponent = (label, column, table, formName, rows = 12) => ({ kind: "formComponent", label, column, table, formName, rows });
+/** D53: a lookup's related row shown read-only through one of its quick view forms (QUICK_VIEWS), such as an incident type's knowledge articles. */
+export const quickView = (label, column, table, formName, rows = 6) => ({ kind: "quickView", label, column, table, formName, rows });
 const on = (column, fn, lib) => ({ column, fn, lib });
 
 const WO_JS = "ofs_/scripts/workorder.js";
@@ -28,6 +37,13 @@ const LINE_JS = "ofs_/scripts/workorderline.js";
 const TIME_JS = "ofs_/scripts/timeentry.js";
 const TASK_JS = "ofs_/scripts/servicetask.js";
 const AGREEMENT_JS = "ofs_/scripts/agreement.js";
+const PLANNING_JS = "ofs_/scripts/planning.js";
+const CASE_JS = "ofs_/scripts/case.js";
+/** Every activity type of the timeline but email. */
+const WITHOUT_EMAILS = { activityType: { enabled: true, value: ["appointment", "phonecall", "recurringappointmentmaster", "socialactivity", "task"] } };
+const SETTINGS_JS = "ofs_/scripts/fieldservicesetting.js";
+/** D53, BL22.14: the incident type's knowledge articles, on every form that has an incident type. */
+const articles = (column) => quickView("Knowledge Articles", column, "ofs_incidenttype", "Knowledge Articles");
 
 const ADDRESS = ["ofs_address1", "ofs_address2", "ofs_address3", "ofs_city", "ofs_stateorprovince", "ofs_postalcode", "ofs_country", "ofs_latitude", "ofs_longitude"];
 
@@ -36,15 +52,20 @@ export const MAIN_FORMS = [
     table: "ofs_workorder", name: "Work Order", header: ["ofs_systemstatus", "ofs_priority", "ownerid"], readOnly: ["ofs_agreement"],
     tabs: [
       tab("Summary", [
-        section("Work Order Details", 2, ["ofs_name", "ofs_serviceaccount", "ofs_workordertype", "ofs_billingaccount", "ofs_priority", "ofs_reportedbycontact", "ofs_systemstatus", "ofs_substatus", "ofs_serviceterritory", "ofs_agreement", "ofs_workordersummary"]),
+        // D53: Case is hidden while empty by business rule BL22.7.
+        section("Work Order Details", 2, ["ofs_name", "ofs_serviceaccount", "ofs_workordertype", "ofs_billingaccount", "ofs_priority", "ofs_reportedbycontact", "ofs_systemstatus", "ofs_substatus", "ofs_serviceterritory", "ofs_agreement", "ofs_servicerequest", "ofs_workordersummary"]),
         section("Primary Incident", 2, ["ofs_primaryincidenttype", "ofs_customerasset", "ofs_primaryincidentestimatedduration", "ofs_primaryincidentdescription"]),
+        section("Knowledge Articles", 1, [articles("ofs_primaryincidenttype")]),
         section("Timeline", 1, [timeline()]),
       ]),
       tab("Address", [section("Location", 2, ["ofs_functionallocation", ...ADDRESS])]),
-      tab("Incidents", [section("Incidents", 1, [grid("Work Order Incidents", "ofs_workorderincident", "ofs_workorder")])]),
+      // D54, BL03.16, BL03.17: the incidents by asset, with Add assets.
+      tab("Incidents", [section("Incidents", 1, [assetList("Work Order Incidents", "ofs_workorderincident", "ofs_workorder", "incidents")])]),
       tab("Products and Services", [section("Products", 1, [grid("Products", "ofs_workorderproduct", "ofs_workorder")]), section("Services", 1, [grid("Services", "ofs_workorderservice", "ofs_workorder")])]),
       tab("Service Tasks", [section("Service Tasks", 1, [grid("Service Tasks", "ofs_workorderservicetask", "ofs_workorder")])]),
-      tab("Bookings", [section("Bookings", 1, [grid("Bookings", "ofs_bookableresourcebooking", "ofs_workorder")]),
+      // D52: the requirements grid, where the office assigns a job or opens it for pickup (BL21.2, BL21.4).
+      tab("Bookings", [section("Requirements", 1, [grid("Requirements", "ofs_resourcerequirement", "ofs_workorder", { rows: 4 })]),
+        section("Bookings", 1, [grid("Bookings", "ofs_bookableresourcebooking", "ofs_workorder")]),
         section("Preferred Resources", 1, [grid("Preferred Resources", "ofs_requirementresourcepreference", "ofs_workorder", { rows: 5 })]), // D45, BL19.1
         section("Invoice", 1, [grid("Invoice", "ofs_invoice", "ofs_workorder")])]),
       tab("Settings", [section("Completion", 2, ["ofs_completedon", "ofs_timeclosed", "ofs_closedby", "ownerid"])]),
@@ -56,17 +77,20 @@ export const MAIN_FORMS = [
   },
   // SR08: the technician app's phone-friendly work order form. System Status is read-only: bookings drive it (BL06) and technicians don't post (BL14.1).
   {
-    table: "ofs_workorder", name: "Technician", header: ["ofs_systemstatus", "ofs_priority"], readOnly: ["ofs_systemstatus"],
+    table: "ofs_workorder", name: "Technician", header: ["ofs_systemstatus", "ofs_priority"], readOnly: ["ofs_systemstatus", "ofs_servicerequest"],
     tabs: [
       tab("Summary", [
-        section("Work Order", 1, ["ofs_name", "ofs_serviceaccount", "ofs_workordertype", "ofs_priority", "ofs_systemstatus", "ofs_substatus", "ofs_workordersummary", "ofs_primaryincidenttype", "ofs_customerasset", "ofs_primaryincidentdescription"]),
+        // D53: the technician opens the case read-only from here (hidden while empty, BL22.7), and reads the incident type's articles.
+        section("Work Order", 1, ["ofs_name", "ofs_serviceaccount", "ofs_workordertype", "ofs_priority", "ofs_systemstatus", "ofs_substatus", "ofs_servicerequest", "ofs_workordersummary", "ofs_primaryincidenttype", "ofs_customerasset", "ofs_primaryincidentdescription"]),
+        section("Knowledge Articles", 1, [articles("ofs_primaryincidenttype")]),
         section("Location", 1, ["ofs_functionallocation", ...ADDRESS]),
         // On the first tab, because the booking form embeds this tab (D24).
         section("Timeline", 1, [timeline()]),
       ]),
-      tab("Service Tasks", [section("Service Tasks", 1, [lines("Service Tasks", "ofs_workorderservicetask", "tasks", "ofs_description")])]),
-      tab("Products and Services", [section("Products", 1, [lines("Products", "ofs_workorderproduct", "products")]), section("Services", 1, [lines("Services", "ofs_workorderservice", "services")])]),
-      tab("Incidents", [section("Incidents", 1, [grid("Work Order Incidents", "ofs_workorderincident", "ofs_workorder")])]),
+      // D55: one tab, as on the booking.
+      tab("Tasks, Products and Services", [section("Tasks, Products and Services", 1, [allLines()])]),
+      // D54, BL03.16, BL03.17: the incidents by asset, with Add assets.
+      tab("Incidents", [section("Incidents", 1, [assetList("Work Order Incidents", "ofs_workorderincident", "ofs_workorder", "incidents")])]),
     ],
     libraries: [WO_JS],
     onLoad: [{ fn: "OFS.WorkOrder.onLoad", lib: WO_JS }],
@@ -93,15 +117,12 @@ export const MAIN_FORMS = [
   },
   {
     table: "ofs_workorder", name: "Booking - Tasks, Products and Services", description: "The work order's service tasks, products and services on the booking form (form component, SR08).",
-    tabs: [tab("Tasks, Products and Services", [
-      section("Service Tasks", 1, [lines("Service Tasks", "ofs_workorderservicetask", "tasks", "ofs_description")]),
-      section("Products", 1, [lines("Products", "ofs_workorderproduct", "products")]),
-      section("Services", 1, [lines("Services", "ofs_workorderservice", "services")]),
-    ])],
+    tabs: [tab("Tasks, Products and Services", [section("Tasks, Products and Services", 1, [allLines()])])],
   },
   {
     table: "ofs_workorderincident", name: "Work Order Incident",
-    tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_workorder", "ofs_incidenttype", "ofs_isprimary", "ofs_customerasset", "ofs_functionallocation", "ofs_estimatedduration", "ofs_resourcerequirement", "ofs_incidentresolved", "ofs_description"])]),
+    tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_workorder", "ofs_incidenttype", "ofs_isprimary", "ofs_customerasset", "ofs_functionallocation", "ofs_estimatedduration", "ofs_resourcerequirement", "ofs_incidentresolved", "ofs_description"]),
+      section("Knowledge Articles", 1, [articles("ofs_incidenttype")])]),
       tab("Lines", [section("Products", 1, [grid("Products", "ofs_workorderproduct", "ofs_workorderincident")]), section("Services", 1, [grid("Services", "ofs_workorderservice", "ofs_workorderincident")]), section("Service Tasks", 1, [grid("Service Tasks", "ofs_workorderservicetask", "ofs_workorderincident")])])],
   },
   {
@@ -136,17 +157,23 @@ export const MAIN_FORMS = [
     onChange: [on("ofs_tasktype", "OFS.ServiceTask.onTaskTypeChange", TASK_JS), on("ofs_inspection", "OFS.ServiceTask.onInspectionChange", TASK_JS)],
   },
   {
-    table: "ofs_resourcerequirement", name: "Resource Requirement",
-    tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_workorder", "ofs_status", "ofs_isprimary", "ofs_priority", "ofs_worklocation", "ofs_duration", "ofs_fromdate", "ofs_todate", "ofs_territory"])]),
+    table: "ofs_resourcerequirement", name: "Resource Requirement", readOnly: ["ofs_assignedon"],
+    tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_workorder", "ofs_status", "ofs_isprimary", "ofs_priority", "ofs_worklocation", "ofs_duration", "ofs_fromdate", "ofs_todate", "ofs_territory"]),
+      // D52, BL21.2–BL21.4: the technician who does the job by its To Date, or open for pickup.
+      section("Flexible Planning", 2, ["ofs_assignedto", "ofs_openforpickup", "ofs_assignedon"])]),
       tab("Characteristics and Bookings", [section("Characteristics", 1, [grid("Characteristics", "ofs_requirementcharacteristic", "ofs_resourcerequirement")]), section("Bookings", 1, [grid("Bookings", "ofs_bookableresourcebooking", "ofs_resourcerequirement")])])],
+    // BL21.14: Flexible Planning shows only while Assigned Jobs and Pickup is on.
+    libraries: [PLANNING_JS], onLoad: [{ fn: "OFS.Planning.onRequirementLoad", lib: PLANNING_JS }],
   },
   {
     table: "ofs_bookableresourcebooking", name: "Bookable Resource Booking", header: ["ofs_bookingstatus", "ofs_resource"],
+    readOnly: ["ofs_estimatedtravelduration", "ofs_estimatedtraveldistance"], // BL21.19: the system fills them
     // SR08: like Field Service's mobile booking form, the work order's details, timeline and tasks, products
     // and services each come through their own form component on their own tab. Notes are stored on the work order (D24).
     tabs: [tab("General", [
-      section("Booking", 2, ["ofs_name", "ofs_resourcerequirement", "ofs_resource", "ofs_workorder", "ofs_bookingstatus", "ofs_duration", "ofs_starttime", "ofs_endtime", "ofs_crew"]),
-      section("Visit", 2, ["ofs_actualarrivaltime", "ofs_actualendtime", "ofs_outcomenote"]),
+      section("Booking", 2, ["ofs_name", "ofs_resourcerequirement", "ofs_resource", "ofs_workorder", "ofs_bookingstatus", "ofs_duration", "ofs_starttime", "ofs_endtime", "ofs_crew", "ofs_plannedby", "ofs_estimatedtravelduration", "ofs_estimatedtraveldistance"]),
+      // D52 changes D16: Start Time and End Time hold the real times, so the actual times aren't shown.
+      section("Visit", 1, ["ofs_outcomenote"]),
       section("Work Order", 1, [formComponent("Work Order", "ofs_workorder", "ofs_workorder", "Booking - Work Order", 14)]),
     ]),
     tab("Tasks, Products and Services", [section("Tasks, Products and Services", 1, [formComponent("Tasks, Products and Services", "ofs_workorder", "ofs_workorder", "Booking - Tasks, Products and Services", 24)])]),
@@ -157,7 +184,8 @@ export const MAIN_FORMS = [
   {
     table: "ofs_bookableresourcebooking", name: "Technician", header: ["ofs_bookingstatus"],
     tabs: [tab("Visit", [
-      section("Visit", 1, ["ofs_workorder", "ofs_bookingstatus", "ofs_starttime", "ofs_endtime", "ofs_actualarrivaltime", "ofs_actualendtime", "ofs_outcomenote"]),
+      // BL21.20: the address with the maps buttons. Name only gives the control its place.
+      section("Visit", 1, ["ofs_workorder", fieldControl("Directions", "ofs_name", "ofs_OpenFieldService.Directions", "anchor", 2), "ofs_bookingstatus", "ofs_starttime", "ofs_endtime", "ofs_outcomenote"]),
       section("Work Order", 1, [formComponent("Work Order", "ofs_workorder", "ofs_workorder", "Booking - Work Order", 14)]),
     ]),
     tab("Tasks, Products and Services", [section("Tasks, Products and Services", 1, [formComponent("Tasks, Products and Services", "ofs_workorder", "ofs_workorder", "Booking - Tasks, Products and Services", 24)])]),
@@ -174,7 +202,11 @@ export const MAIN_FORMS = [
   },
   {
     table: "ofs_bookableresource", name: "Bookable Resource",
-    tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_resourcetype", "ofs_userid", "ofs_contactid", "ofs_accountid", "ofs_timezone", "ofs_warehouse", "ownerid"])]),
+    tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_resourcetype", "ofs_userid", "ofs_contactid", "ofs_accountid", "ofs_timezone", "ofs_warehouse", "ownerid"]),
+      // D52, BL21.11: where travel starts and ends, as Field Service's Scheduling section.
+      section("Scheduling", 2, ["ofs_startlocation", "ofs_endlocation", "ofs_organizationalunit"]),
+      // D52, BL21.3: the jobs assigned to the resource, which they pick the time for.
+      section("Assigned Jobs", 1, [grid("Assigned Jobs", "ofs_resourcerequirement", "ofs_assignedto", { rows: 6 })])]),
       tab("Work Hours", [section("Work Hours Calendar", 1, [fieldControl("Work Hours Calendar", "ofs_timezone", "ofs_OpenFieldService.WorkHoursCalendar", "timeZone", 10)]),
         section("Work Hour Assignments", 1, [grid("Work Hour Assignments", "ofs_workhourassignment", "ofs_resource")]), section("Time Off", 1, [grid("Time Off Requests", "ofs_timeoffrequest", "ofs_resource")])]),
       tab("Categories and Characteristics", [section("Categories", 1, [grid("Resource Categories", "ofs_bookableresourcecategoryassn", "ofs_resource")]), section("Characteristics", 1, [grid("Characteristics", "ofs_bookableresourcecharacteristic", "ofs_resource")])]),
@@ -182,6 +214,8 @@ export const MAIN_FORMS = [
       tab("Territories and Crews", [section("Territories", 1, [grid("Territories", "ofs_resourceterritory", "ofs_resource", { rows: 5 })]),
         section("Crew Members", 1, [grid("Crew Members", "ofs_bookableresourcegroup", "ofs_parentresource", { rows: 6 })]),
         section("Crews", 1, [grid("Crews", "ofs_bookableresourcegroup", "ofs_childresource", { rows: 5 })])])],
+    // BL21.14: Assigned Jobs shows only while Assigned Jobs and Pickup is on.
+    libraries: [PLANNING_JS], onLoad: [{ fn: "OFS.Planning.onResourceLoad", lib: PLANNING_JS }],
   },
   {
     table: "ofs_incidenttype", name: "Incident Type",
@@ -215,6 +249,10 @@ export const MAIN_FORMS = [
   { table: "ofs_uomschedule", name: "Unit Group", tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_baseuomname", "ofs_description"]), section("Units", 1, [grid("Units", "ofs_uom", "ofs_uomscheduleid")])])] },
   // Warehouses (D50)
   { table: "ofs_warehouse", name: "Warehouse", tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_description", "ownerid"])])] },
+  // D52: a depot where resources start and end the day.
+  { table: "ofs_organizationalunit", name: "Organizational Unit",
+    tabs: [tab("General", [section("General", 2, ["ofs_name"]), section("Address", 2, ADDRESS),
+      section("Resources", 1, [grid("Resources", "ofs_bookableresource", "ofs_organizationalunit", { rows: 6 })])])] },
   { table: "ofs_uom", name: "Unit", tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_uomscheduleid", "ofs_quantity", "ofs_baseuom", "ofs_isschedulebaseuom"])])] },
   { table: "ofs_workhourtemplate", name: "Work Hour Template",
     tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_repeateverydays", "ofs_cyclestart", "ofs_businessclosurecalendar", "ofs_description"]),
@@ -302,7 +340,13 @@ export const MAIN_FORMS = [
     ])] },
   { table: "ofs_agreementsubstatus", name: "Agreement Substatus", tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_systemstatus", "ofs_defaultsubstatus"])])] },
   { table: "ofs_fieldservicesetting", name: "Field Service Settings",
-    tabs: [tab("Agreement", [section("Agreement", 2, ["ofs_name", "ofs_autogeneratewoforagreementbooking", "ofs_generatebookingdatesxmonthsinadvance", "ofs_generateagreementwoxdaysinadvance", "ofs_agreementrecordgeneration"])])] },
+    tabs: [tab("Agreement", [section("Agreement", 2, ["ofs_name", "ofs_autogeneratewoforagreementbooking", "ofs_generatebookingdatesxmonthsinadvance", "ofs_generateagreementwoxdaysinadvance", "ofs_agreementrecordgeneration"])]),
+      // D52, BL21.10–BL21.11
+      tab("Geocoding and Travel", [section("Geocoding", 2, ["ofs_autogeocodeaddresses", "ofs_azuremapskey"]),
+        section("Travel", 2, ["ofs_calculatetravel", "ofs_azuremapsdrivetimes", "ofs_traveldetourfactor", "ofs_travelstartupminutes", "ofs_travelspeednear", "ofs_travelspeedfar", "ofs_travelallowance"])]),
+      // D52, BL21.14–BL21.15
+      tab("Planning", [section("Planning", 2, ["ofs_assignedjobsandpickup", "ofs_startnowstatus"])])],
+    libraries: [SETTINGS_JS], onChange: [on("ofs_assignedjobsandpickup", "OFS.Settings.onAssignedJobsChange", SETTINGS_JS), on("ofs_azuremapsdrivetimes", "OFS.Settings.onDriveTimesChange", SETTINGS_JS)] },
   { table: "ofs_invoicedetail", name: "Invoice Product",
     tabs: [tab("General", [section("General", 2, ["ofs_invoicedetailname", "ofs_invoiceid", "ofs_lineitemnumber", "ofs_productid", "ofs_quantity", "ofs_uomid", "ofs_priceperunit", "ofs_manualdiscountamount", "ofs_extendedamount", "ofs_description"])])] },
 ];
@@ -326,9 +370,53 @@ MAIN_FORMS.push(
   // Territories (D44), preferred resources (D45) and crews (D46)
   simple("ofs_resourceterritory", "Resource Territory", ["ofs_name", "ofs_resource", "ofs_territory"]),
   simple("ofs_postalcode", "Postal Code", ["ofs_name", "ofs_country", "ofs_serviceterritory"]),
-  simple("ofs_requirementresourcepreference", "Requirement Resource Preference", ["ofs_name", "ofs_bookableresource", "ofs_account", "ofs_workorder"]),
+  simple("ofs_requirementresourcepreference", "Requirement Resource Preference", ["ofs_name", "ofs_bookableresource", "ofs_preferencetype", "ofs_account", "ofs_workorder"]),
   simple("ofs_bookableresourcegroup", "Bookable Resource Group", ["ofs_name", "ofs_parentresource", "ofs_childresource", "ofs_crewmembertype", "ofs_fromdate", "ofs_todate"]),
+  // ---------- Cases (D53, BL22) ----------
+  {
+    // BL22.18: opening the case marks its newest email read.
+    libraries: [CASE_JS], onLoad: [{ fn: "OFS.Case.onLoad", lib: CASE_JS }],
+    table: "ofs_case", name: "Case", header: ["ofs_priority", "statuscode", "ownerid"], readOnly: ["ofs_ticketnumber", "ofs_resolvedon"],
+    tabs: [
+      tab("Summary", [
+        section("Case Details", 2, ["ofs_title", "ofs_ticketnumber", "ofs_account", "ofs_contact", "ofs_caseorigincode", "ofs_casecategory", "ofs_queue", "ofs_agreement", "ofs_incidenttype", "ofs_functionallocation", "ofs_description"]),
+        section("Knowledge Articles", 1, [articles("ofs_incidenttype")]),
+        // BL22.17: emails have their own tab, so the timeline opens without them; its filter brings them back.
+        section("Timeline", 1, [timeline(WITHOUT_EMAILS)]),
+      ]),
+      // BL22.17: the emails as a mailbox shows them. Case Number only gives the control its place.
+      tab("Emails", [section("Emails", 1, [fieldControl("Emails", "ofs_ticketnumber", "ofs_OpenFieldService.CaseEmails", "anchor", 20)])]),
+      // BL22.16: the files on the case's emails and notes, each file once. Case Number only gives the control its place.
+      tab("Attachments", [section("Attachments", 1, [fieldControl("Attachments", "ofs_ticketnumber", "ofs_OpenFieldService.AttachmentViewer", "anchor", 20)])]),
+      // BL22.6, BL22.19: the assets that become work order incidents, changed in the list itself, with Add assets.
+      tab("Assets", [section("Case Assets", 1, [assetList("Case Assets", "ofs_caseasset", "ofs_case", "caseAssets")])]),
+      tab("Work Orders", [section("Work Orders", 1, [grid("Work Orders", "ofs_workorder", "ofs_servicerequest")])]),
+      tab("Resolution", [section("Resolution", 2, ["ofs_resolution", "ofs_resolvedon"])]),
+    ],
+  },
+  { table: "ofs_caseasset", name: "Case Asset", readOnly: ["ofs_workorderincident", "ofs_account"],
+    tabs: [tab("General", [section("General", 2, ["ofs_case", "ofs_customerasset", "ofs_incidenttype", "ofs_addtoworkorder", "ofs_workorderincident", "ofs_account", "ofs_description"])])] },
+  { table: "ofs_casecategory", name: "Case Category", tabs: [tab("General", [section("General", 2, ["ofs_name", "ofs_description"])])] },
+  { table: "ofs_knowledgearticle", name: "Knowledge Article", header: ["statecode", "modifiedon", "ownerid"],
+    tabs: [tab("Article", [section("Article", 2, ["ofs_title", "ofs_casecategory", "ofs_incidenttype"]), section("Content", 1, ["ofs_content"]),
+      section("Notes and Attachments", 1, [timeline()])])] },
+  // D53, BL22.9: our own form on Microsoft's queue table, the only queue form in the back-office app. Microsoft's forms stay as they are.
+  { table: "queue", name: "Case Queue", standard: true, readOnly: ["defaultmailbox", "emailrouteraccessapproval"],
+    description: "A queue and whether its email becomes cases (D53, BL22.9). The Open Field Service app opens queues with this form.",
+    tabs: [tab("General", [
+      section("Queue", 2, ["name", "queueviewtype", "ownerid", "emailaddress", "defaultmailbox", "emailrouteraccessapproval", "description"]),
+      section("Cases", 2, ["ofs_createcases", "incomingemailfilteringmethod"]),
+      // BL22.11, BL22.15: each setting in a section named for what it does; the columns' descriptions show when pointing at a label.
+      section("Automatic Reply", 2, ["ofs_sendautomaticresponse", "ofs_responsetemplateid"]),
+      section("Replies to Closed Cases", 2, ["ofs_replytoclosedcase", "ofs_resolvedsince"]),
+    ])] },
 );
+
+// Quick view forms (D53): a lookup's related row, shown read-only on other tables' forms with quickView().
+export const QUICK_VIEWS = [
+  { table: "ofs_incidenttype", name: "Knowledge Articles", description: "The incident type's active knowledge articles, on case, work order and incident forms (BL22.14).",
+    tabs: [tab("Knowledge Articles", [section("Knowledge Articles", 1, [grid("Knowledge Articles", "ofs_knowledgearticle", "ofs_incidenttype", { rows: 5 })])])] },
+];
 
 // Quick create forms for child records added from subgrids (SR05).
 export const QUICK_CREATE = [
@@ -354,8 +442,10 @@ export const QUICK_CREATE = [
   ["ofs_agreementbookingservicetask", ["ofs_tasktype", "ofs_name", "ofs_estimatedduration", "ofs_agreementbookingincident", "ofs_lineorder"]],
   ["ofs_resourceterritory", ["ofs_resource", "ofs_territory"]],
   ["ofs_postalcode", ["ofs_name", "ofs_country", "ofs_serviceterritory"]],
-  ["ofs_requirementresourcepreference", ["ofs_bookableresource"]],
+  ["ofs_requirementresourcepreference", ["ofs_bookableresource", "ofs_preferencetype"]],
   ["ofs_bookableresourcegroup", ["ofs_parentresource", "ofs_childresource", "ofs_crewmembertype", "ofs_fromdate", "ofs_todate"]],
+  // D53: Account comes from the case (BL22.5) and narrows the Customer Asset lookup to the account's assets.
+  ["ofs_caseasset", ["ofs_customerasset", "ofs_incidenttype", "ofs_addtoworkorder", "ofs_description", "ofs_account"]],
 ];
 
 // Columns shown by a PCF control in their ordinary, labelled field cell: "table.column" → control.
@@ -370,6 +460,8 @@ export const FIELD_CONTROLS = {
   // D43: Microsoft's Barcode Scanner on phones and tablets (form factors 1 and 2); the web keeps the text box.
   "ofs_customerasset.ofs_assettag": { customControl: "MscrmControls.FieldControls.BarCodeScannerControl", property: "value", formFactors: [1, 2] },
   "ofs_product.ofs_productnumber": { customControl: "MscrmControls.FieldControls.BarCodeScannerControl", property: "value", formFactors: [1, 2] },
+  // D53, BL22.11: Dataverse allows no lookup to email templates; the Email Template control picks one and keeps its id in a text column.
+  "queue.ofs_responsetemplateid": { customControl: "ofs_OpenFieldService.EmailTemplate", property: "value" },
 };
 
 // Lookups that show only one view (BL08.1, BL08.2): "table.column" → view name.
@@ -387,7 +479,16 @@ export const LOOKUP_VIEWS = {
   "ofs_bookableresourcegroup.ofs_parentresource": "Crews",
   "ofs_bookableresourcegroup.ofs_childresource": "Bookable Resources Without Crews",
   "ofs_bookableresourcebooking.ofs_resource": "Bookable Resources Without Crews",
+  // D52: crews keep fixed bookings; a job is assigned to a person.
+  "ofs_resourcerequirement.ofs_assignedto": "Bookable Resources Without Crews",
   "ofs_agreementbookingsetup.ofs_preferredresource": "Bookable Resources Without Crews",
+};
+
+// Lookups that show only rows related to another column on the form (related records filtering, D53):
+// "table.column" → the relationship from the lookup's table to the other column's table, and that column.
+export const LOOKUP_FILTERS = {
+  "ofs_case.ofs_agreement": { relationship: "ofs_agreement_serviceaccount", dependsOn: "ofs_account", dependsOnTable: "account" },
+  "ofs_caseasset.ofs_customerasset": { relationship: "ofs_customerasset_account", dependsOn: "ofs_account", dependsOnTable: "account" },
 };
 
 // Tabs added to standard tables' own forms, as Field Service adds its fields there (D44, D45).

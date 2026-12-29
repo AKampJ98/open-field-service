@@ -63,6 +63,7 @@
       <field displayname="Generate Agreement WO X Days In Advance" name="ofs_generateagreementwoxdaysinadvance" type="number" customfield="true" />
       <field displayname="Agreement Record Generation Timing" name="ofs_agreementrecordgeneration" type="datetime" customfield="true" />
       <field displayname="Auto Generate WO for Agreement Booking" name="ofs_autogeneratewoforagreementbooking" type="bool" customfield="true" />
+      <field displayname="Start Now Status" name="ofs_startnowstatus" type="entityreference" lookupType="ofs_bookingstatus" customfield="true" />
     </fields>
     <relationships />
   </entity>

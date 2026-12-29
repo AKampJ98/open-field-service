@@ -2,7 +2,7 @@
 
 ## A. General information
 
-**Not in the first version (D25) · draft kept for a later version · 23 November 2026.** Groups bookable resources, for example by depot or region, and gives them a shared address. Schema name `ofs_OrganizationalUnit`, logical name `ofs_organizationalunit`, organization owned as in Microsoft's table, mirroring `msdyn_organizationalunit` (D22). Microsoft's own table is restricted: creating or updating it needs a Dynamics 365 licence. That is why the project uses its own table (D01). [Entity reference](https://learn.microsoft.com/en-us/dynamics365/field-service/developer/reference/entities/msdyn_organizationalunit) · [Restricted tables](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-restricted-entities)
+**Added for flexible planning (D52, reverses D25) · 17 December 2026.** A depot or office with an address, where a bookable resource can start and end its working day (the resource's Start Location and End Location). It can also group resources. Schema name `ofs_OrganizationalUnit`, logical name `ofs_organizationalunit`, organization owned as in Microsoft's table, mirroring `msdyn_organizationalunit` (D22). Microsoft's own table is restricted: creating or updating it needs a Dynamics 365 licence. That is why the project uses its own table (D01). [Entity reference](https://learn.microsoft.com/en-us/dynamics365/field-service/developer/reference/entities/msdyn_organizationalunit) · [Restricted tables](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-restricted-entities)
 
 ## B. Field definitions
 
@@ -20,7 +20,7 @@
 
 ## C. Relationships
 
-One unit groups zero to many [bookable resources](ofs_bookableresource.md) through `ofs_organizationalunit`.
+One unit groups zero to many [bookable resources](ofs_bookableresource.md) through `ofs_organizationalunit` (Remove Link: deleting a unit clears its resources' lookup).
 
 ## D. Choices and status values
 
@@ -28,11 +28,11 @@ Active and Inactive.
 
 ## E. Business logic dependencies
 
-Deactivating a unit keeps its resources' references. Only active units can be selected.
+Deactivating a unit keeps its resources' references. Only active units can be selected. Its address is geocoded like the others when Auto Geo Code Addresses is on ([BL21.10](../../03-business-logic/bl21-flexible-planning.md)); the travel estimate starts and ends there for resources whose Start or End Location is Organizational Unit Address (BL21.11).
 
 ## F. Design and migration decisions
 
-Match units before resources. The destination needs a Dynamics 365 licence to create them.
+Match units before resources. In Field Service the destination needs a Dynamics 365 licence to create them.
 
 ## G. Open questions
 

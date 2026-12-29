@@ -14,9 +14,16 @@ import {
   type BoardBooking, type BoardRequirement, type BoardResource, type BoardSettings, type BookingPlace, type BookingStatus, type Preference, type QuickFilters,
 } from "../../../shared/board";
 import { barChanges, crewBars, crewTime, daysOf, membersDuring, membersOn, memberTime, CREW_TYPE, type CrewBar, type Membership } from "../../../shared/crews";
+/** Resource Type: Equipment and Facility (D03 choice values). */
+const EQUIPMENT_TYPE = 583120003;
+const FACILITY_TYPE = 583120005;
+import { Flex, type AssignFit, type FlexRow } from "./flex";
+import { atRisk, AT_RISK_DAYS } from "../../../shared/planning";
 
 const SETTINGS_KEY = "ofs.scheduleBoard.settings";
 const REFRESH_MS = 60000;
+/** How long after a change the board reads the drives from Azure Maps (BL21.19). */
+const DRIVES_MS = 8000;
 
 export interface RowState {
   bookings: BoardBooking[];
@@ -27,6 +34,8 @@ export interface RowState {
   stale?: boolean;
   /** A crew's row: its members' bookings made for the crew, shown as bars (BL20.4). */
   crew?: boolean;
+  /** D52: the resource's assigned jobs with the work they have left, and the travel in front of its visits. */
+  flex?: FlexRow;
 }
 /** A row of the timeline: a resource, or a crew member shown under its expanded crew (BL20.4). */
 export interface DisplayRow { resource: BoardResource; memberOf: string | null }
@@ -51,6 +60,11 @@ export interface FindState {
   /** BL19.2: the job's and the customer's preferred resources. */
   preferred: Map<string, Preference>;
   computing: boolean;
+  /**
+   * D52, BL21.2: Assign. The dates are the job's window and the minutes its work. Each candidate is planned with
+   * the job added; the board shows them soonest done first. A changed window becomes the job's dates when assigned.
+   */
+  assign: { fits: Map<string, AssignFit>; restricted: Set<string> } | null;
 }
 export type FindChange = Partial<Pick<FindState, "dates" | "minutes" | "characteristics" | "categories" | "resourceType" | "territory">>;
 /** Hide non-working hours: gaps shorter than this stay. */
@@ -67,6 +81,8 @@ export interface BoardViews {
 
 export class Board {
   readonly data: BoardData;
+  /** Flexible planning (D52, BL21): plans, travel and the Assign dialog's choices. */
+  readonly flex: Flex;
   settings: BoardSettings;
   zoneCode = 105;
   zone = "Europe/Paris";
@@ -92,6 +108,12 @@ export class Board {
   selectedBookings = new Set<string>();
   slot: { resourceId: string; start: number } | null = null;
   find: FindState | null = null;
+  /** BL21.9: the requirement pane shows the jobs at risk instead of its view. */
+  riskOnly = false;
+  /** BL21.9: the jobs at risk: not fully booked, and due within two days or overdue, whoever has them. */
+  dueSoon: BoardRequirement[] = [];
+  /** BL21.7: the resource whose jobs the side pane lists, most urgent first. */
+  jobsOf: string | null = null;
   /** BL20.4: crew memberships for the shown days, crew members outside the resource view, and the expanded crews. */
   crewMembers = new Map<string, Membership[]>();
   memberResources = new Map<string, BoardResource>();
@@ -106,6 +128,7 @@ export class Board {
   private rangeVersion = 0;
   private rowLoads = new Set<string>();
   private refreshTimer: number | undefined;
+  private driveTimer: number | undefined;
   private rowTimer: number | undefined;
   /** Goes up whenever rows or their bookings change, so the hidden time is worked out again only then. */
   private dataVersion = 0;
@@ -117,6 +140,7 @@ export class Board {
   constructor(readonly host: Host) {
     this.mode = host.view === "crews" ? "crews" : "board";
     this.data = new BoardData(host);
+    this.flex = new Flex(this.data, () => this.statuses);
     this.settings = readSettings(host.load(SETTINGS_KEY));
     // Usable dates before the first load, so the board can draw its frame at once.
     this.setZone(this.settings.timeZoneCode ?? this.browserZoneCode());
@@ -133,6 +157,7 @@ export class Board {
       const [statuses, resourceViews, requirementViews, card, categories, characteristics, types, zones, userZone, territories] = await Promise.all([
         this.data.statuses(), this.data.views("ofs_bookableresource"), this.data.views("ofs_resourcerequirement"), this.data.cardView(),
         this.data.categories(), this.data.characteristics(), this.data.resourceTypes(), this.data.timeZones(), this.data.userTimeZone(), this.data.territories(),
+        this.flex.start().catch(() => undefined),
       ]);
       Object.assign(this, { statuses, resourceViews, requirementViews, card, categories, characteristics, resourceTypes: types, timeZones: zones, territories });
       try { this.userZone = ianaZone(userZone ?? this.browserZoneCode()); } catch { this.userZone = Intl.DateTimeFormat().resolvedOptions().timeZone; }
@@ -166,6 +191,7 @@ export class Board {
 
   stop(): void {
     window.clearInterval(this.refreshTimer);
+    window.clearTimeout(this.driveTimer);
     window.clearTimeout(this.rowTimer);
   }
 
@@ -194,7 +220,7 @@ export class Board {
 
   today(): DateKey { return localDate(Date.now(), this.zone); }
 
-  /** Hours: the first day itself. Days: the start of its week, on the user's first day of the week. */
+  /** Hours: the first day itself. Days and Weeks: the start of its week, on the user's first day of the week. */
   startOfRange(date: DateKey): DateKey {
     if (this.settings.scale === "hours") return date;
     const wd = new Date(dayNumber(date) * 86400000).getUTCDay();
@@ -203,6 +229,18 @@ export class Board {
 
   days(): DateKey[] { return daysFrom(this.firstDay, this.settings.scale === "hours" ? this.settings.days : this.settings.weeks * 7); }
   range(): Interval { return rangeOf(this.days(), this.zone); }
+
+  /** BL21.14: jobs can be assigned and opened for pickup (Field Service Settings). */
+  assignedJobs(): boolean { return this.flex.assigned; }
+
+  /** BL21.11: travel is shown when Calculate Travel is on and the board's Travel toggle too. */
+  showTravel(): boolean { return this.flex.travel.on && this.settings.showTravel; }
+
+  setShowTravel(on: boolean): void {
+    this.settings.showTravel = on;
+    this.saveSettings();
+    this.rangeChanged();
+  }
 
   setZone(code: number): void {
     try { this.zone = ianaZone(code); this.zoneCode = code; } catch { this.zone = "Europe/London"; this.zoneCode = 85; }
@@ -225,11 +263,13 @@ export class Board {
 
   goTo(date: DateKey): void { this.firstDay = this.startOfRange(date); this.rangeChanged(); }
 
-  setScale(scale: "hours" | "days"): void {
+  setScale(scale: "hours" | "days" | "weeks"): void {
     if (scale === this.settings.scale) return;
+    // Today stays in view when it is shown now (Weeks to Hours opens today, not the week's first day).
+    const anchor = this.days().includes(this.today()) ? this.today() : this.firstDay;
     this.settings.scale = scale;
     this.saveSettings();
-    this.firstDay = this.startOfRange(this.firstDay);
+    this.firstDay = this.startOfRange(anchor);
     this.rangeChanged();
   }
 
@@ -270,6 +310,7 @@ export class Board {
     this.dataVersion++;
     this.rows.clear();
     this.slot = null;
+    this.riskOnly = false;
     this.views?.render();
     if (this.find?.minutes != null) void this.computeFind().then(() => this.views?.render());
   }
@@ -305,7 +346,9 @@ export class Board {
     if (!view) { this.resources = []; return; }
     const version = this.rangeVersion;
     const resources = await this.data.resources(view, this.quick);
-    const categories = await this.data.resourceCategories(resources.map((r) => r.id));
+    // BL21.11: where each resource starts, for travel.
+    const ids = resources.map((r) => r.id);
+    const [categories] = await Promise.all([this.data.resourceCategories(ids), this.flex.ensurePlaces(ids).catch(() => undefined)]);
     for (const r of resources) {
       const list = categories.get(r.id) ?? [];
       r.categories = list.map((c) => c.name);
@@ -323,10 +366,21 @@ export class Board {
   visibleResources(): BoardResource[] {
     const f = this.find;
     if (!f) return this.resources;
+    if (f.assign) {
+      // BL21.2: the people the chips leave who may have the job, soonest done first.
+      const fits = f.assign.fits;
+      return this.resources.filter((r) => fits.has(r.id) && this.passesChips(r, f)).sort((a, b) => Flex.rank(fits.get(a.id)!, fits.get(b.id)!));
+    }
     return preferredFirst(this.resources.filter((r) => (!f.freeIds || f.freeIds.has(r.id)) && (!f.charIds || f.charIds.has(r.id))
       && (!f.categories.length || r.categoryIds.some((c) => f.categories.includes(c)))
       && (f.resourceType == null || r.type === f.resourceType)
       && (!f.territoryIds || f.territoryIds.has(r.id))), f.preferred);
+  }
+
+  /** Find availability's and Assign's chips: characteristics, categories, resource type and territory. */
+  private passesChips(r: BoardResource, f: FindState): boolean {
+    return (!f.charIds || f.charIds.has(r.id)) && (!f.categories.length || r.categoryIds.some((c) => f.categories.includes(c)))
+      && (f.resourceType == null || r.type === f.resourceType) && (!f.territoryIds || f.territoryIds.has(r.id));
   }
 
   /** BL20.4: the timeline's rows: the visible resources, with an expanded crew's members under it. */
@@ -347,6 +401,12 @@ export class Board {
   isCrew(r: BoardResource | string | undefined): boolean {
     const res = typeof r === "string" ? this.resourceById(r) : r;
     return res?.type === CREW_TYPE;
+  }
+
+  /** BL21.2: a job is assigned to a person, who picks the time: not to a crew, equipment or a facility. */
+  mayHaveJobs(r: BoardResource | string | undefined): boolean {
+    const res = typeof r === "string" ? this.resourceById(r) : r;
+    return !!res && res.type !== CREW_TYPE && res.type !== EQUIPMENT_TYPE && res.type !== FACILITY_TYPE;
   }
 
   /** A resource in the view, or a crew member loaded with its crew. */
@@ -418,8 +478,16 @@ export class Board {
         this.data.availability(resources.map((r) => ({ id: r.id, timeZoneCode: r.timeZoneCode })), range),
       ]);
       if (version !== this.rangeVersion) return; // the range changed meanwhile; the new range asks again
+      const rows = new Map(people.map((id) => [id, { bookings: bookings.filter((b) => b.resourceId === id), data: availability.get(id) ?? null, loaded: true, stale: false } as RowState]));
+      // D52: each person's plan, also with travel and assigned jobs off: it takes the time already past off their free
+      // hours (BL21.7). With travel on it has the travel in front of visits, with assigned jobs on the jobs for the chip.
+      try {
+        await this.flex.planRows(resources.map((r) => ({ resource: r, data: rows.get(r.id)!.data, live: this.liveBookings(rows.get(r.id)!), set: (f: FlexRow) => { rows.get(r.id)!.flex = f; } })),
+          range, this.zone, this.flex.assigned, this.card!, this.today());
+      } catch (e) { this.say(`Couldn't work out the plans: ${(e as Error).message}`, true); }
+      if (version !== this.rangeVersion) return;
       this.dataVersion++;
-      for (const id of people) this.rows.set(id, { bookings: bookings.filter((b) => b.resourceId === id), data: availability.get(id) ?? null, loaded: true, stale: false });
+      for (const [id, row] of rows) this.rows.set(id, row);
       for (const id of crewIds) this.rows.set(id, { bookings: crewBookings.filter((b) => b.crewId === id), data: null, loaded: true, stale: false, crew: true });
     } catch (e) {
       this.say(`Couldn't load bookings: ${(e as Error).message}`, true);
@@ -484,8 +552,13 @@ export class Board {
     // BL18.6: with Also filter requirements, only the territories chosen in the Territory filter.
     const territories = this.settings.filterRequirementsByTerritory ? this.quick.territories : [];
     const reqs = await this.data.requirements(view, this.requirementSearch, territories);
-    const bookings = await this.data.requirementBookings(reqs.map((r) => r.id));
-    this.booked = new Map(reqs.map((r) => [r.id, bookedMinutes(r.id, bookings, this.statuses)]));
+    const [bookings, due] = await Promise.all([this.data.requirementBookings(reqs.map((r) => r.id)),
+      // BL21.9: jobs due within two days or overdue, whoever has them; those not fully booked are at risk.
+      this.flex.assigned ? this.data.jobsDue(addDays(this.today(), AT_RISK_DAYS)).catch(() => [] as BoardRequirement[]) : Promise.resolve([] as BoardRequirement[])]);
+    const dueBookings = due.length ? await this.data.requirementBookings(due.map((r) => r.id)).catch(() => []) : [];
+    this.dueSoon = due.filter((r) => atRisk(r.toDate, this.today()) && !isFullyBooked(r.duration, bookedMinutes(r.id, dueBookings, this.statuses)));
+    // The jobs at risk too: the assigned and pickup ones aren't in the view, and At risk lists them with their booked time.
+    this.booked = new Map([...due.map((r) => [r.id, bookedMinutes(r.id, dueBookings, this.statuses)] as const), ...reqs.map((r) => [r.id, bookedMinutes(r.id, bookings, this.statuses)] as const)]);
     this.requirements = reqs;
     // A requirement found from a booking (Book another resource) can be outside the view, and stays selected.
     if (this.selectedRequirementId && !reqs.some((r) => r.id === this.selectedRequirementId) && this.find?.requirement.id !== this.selectedRequirementId) this.selectedRequirementId = null;
@@ -494,12 +567,17 @@ export class Board {
   /** A requirement in the list, or the one Find availability is working on. */
   requirementById(id: string | null): BoardRequirement | undefined {
     if (!id) return undefined;
-    return this.requirements.find((r) => r.id === id) ?? (this.find?.requirement.id === id ? this.find.requirement : undefined);
+    return this.requirements.find((r) => r.id === id) ?? (this.find?.requirement.id === id ? this.find.requirement : undefined)
+      ?? [...this.rows.values()].flatMap((row) => row.flex?.jobs ?? []).find((r) => r.id === id) ?? this.dueSoon.find((r) => r.id === id);
   }
 
   /** Minutes a new booking of this requirement gets: Find availability's duration while it searches for it, otherwise BL15.5. */
   bookingMinutes(req: BoardRequirement): number {
     if (this.find?.requirement.id === req.id && this.find.minutes != null) return this.find.minutes;
+    if (!this.booked.has(req.id)) {
+      // An assigned job from the jobs pane, or one at risk: the work it has left.
+      for (const row of this.rows.values()) { const m = row.flex?.minutes.get(req.id); if (m != null) return Math.max(15, Math.round(m)); }
+    }
     return dropMinutes(req.duration, this.booked.get(req.id) ?? 0);
   }
 
@@ -511,7 +589,91 @@ export class Board {
   }
 
   shownRequirements(): BoardRequirement[] {
+    if (this.riskOnly) return this.atRisk();
     return this.settings.showFullyBooked ? this.requirements : this.requirements.filter((r) => !isFullyBooked(r.duration, this.booked.get(r.id) ?? 0));
+  }
+
+  // ---------- Flexible planning (D52, BL21) ----------
+
+  /** BL21.9: the jobs at risk, the most overdue first. The same rule in every scale and filter. */
+  atRisk(): BoardRequirement[] {
+    return [...this.dueSoon].sort((a, b) => (a.toDate ?? "9999").localeCompare(b.toDate ?? "9999") || (a.workOrderName || a.name).localeCompare(b.workOrderName || b.name));
+  }
+
+  setRiskOnly(on: boolean): void { this.riskOnly = on; this.views?.render(); }
+
+  /** BL21.7: the side pane with a resource's jobs, most urgent first; null closes it. */
+  openJobs(resourceId: string | null): void { this.jobsOf = resourceId; this.views?.render(); }
+
+  /**
+   * BL21.2: gives a job to a technician, who picks the time (a drop on a name or a week, Assign or the menu);
+   * null takes it off them. The job keeps its From Date and To Date (owner, 18 December 2026). A crew, or a
+   * resource Restricted for the job's customer or work order (BL21.5), can't be given a job.
+   */
+  async assignTo(requirementId: string, resourceId: string | null): Promise<void> {
+    if (resourceId && !this.flex.assigned) { this.say("Assigned jobs are off in Field Service Settings. Book the job at a time instead.", true); return; }
+    const req = this.requirementById(requirementId) ?? (await this.data.requirement(requirementId).catch(() => null)) ?? undefined;
+    if (!req) return;
+    const job = req.workOrderName || req.name;
+    if (resourceId && this.isCrew(resourceId)) { this.say("A job is assigned to one person. To send a crew, book it at a time.", true); return; }
+    if (resourceId && !this.mayHaveJobs(resourceId)) { this.say(`A job is assigned to a person, who picks the time. To use ${this.resourceName(resourceId)}, book it at a time.`, true); return; }
+    if (resourceId && req.assignedToId === resourceId) { this.say(`${job} is already assigned to ${this.resourceName(resourceId)}.`, false); return; }
+    try {
+      if (resourceId) {
+        const restricted = await this.data.restricted(req.workOrderId ? [req.workOrderId] : [], req.accountId ? [req.accountId] : []);
+        if (restricted.some((r) => r.resourceId === resourceId)) { this.say(`${this.resourceName(resourceId)} is Restricted for this customer or job, so ${job} can't be assigned to them.`, true); return; }
+      }
+      await this.data.assign(requirementId, resourceId);
+      this.say(resourceId ? `Assigned ${job} to ${this.resourceName(resourceId)}. They pick the time.` : `${job} is no longer assigned.`, false);
+    } catch (e) { this.say(`Couldn't assign: ${(e as Error).message}`, true); return; }
+    await this.afterChange([resourceId, req.assignedToId].filter((x): x is string => !!x));
+  }
+
+  /** BL21.4: opens a job for pickup, which takes it off its technician, or closes it again. */
+  async setPickup(requirementId: string, open: boolean): Promise<void> {
+    const req = this.requirementById(requirementId);
+    try {
+      await this.data.setOpenForPickup(requirementId, open);
+      this.say(open ? `${req?.workOrderName || req?.name || "The job"} is open for pickup.${req?.assignedToId ? ` It is no longer assigned to ${req.assignedToName || this.resourceName(req.assignedToId)}.` : ""}` : `${req?.workOrderName || req?.name || "The job"} is no longer open for pickup.`, false);
+    } catch (e) { this.say(`Couldn't change pickup: ${(e as Error).message}`, true); return; }
+    await this.afterChange(req?.assignedToId ? [req.assignedToId] : []);
+  }
+
+  /** The job's window: From Date and To Date. */
+  async changeDates(requirementId: string, from: DateKey | null, to: DateKey | null): Promise<void> {
+    const req = this.requirementById(requirementId);
+    try {
+      await this.data.setDates(requirementId, from, to);
+      this.say(`Changed the dates of ${req?.workOrderName || req?.name || "the job"}.`, false);
+    } catch (e) { this.say(`Couldn't change the dates: ${(e as Error).message}`, true); return; }
+    await this.afterChange(req?.assignedToId ? [req.assignedToId] : []);
+  }
+
+  /**
+   * BL21.2: Assign, the Find availability way. The board shows the job's window and the people the chips leave,
+   * each planned with the job added, soonest done first; Assign on a row or a drop on a name gives it to them.
+   */
+  async startAssign(requirementId: string | null = this.selectedRequirementId): Promise<void> {
+    if (!this.flex.assigned) { this.say("Assigned jobs are off in Field Service Settings.", true); return; }
+    const req = this.requirementById(requirementId) ?? (requirementId ? (await this.data.requirement(requirementId).catch(() => null)) ?? undefined : undefined);
+    if (!req) { this.say("Select a requirement first.", true); return; }
+    const today = this.today();
+    // The job's own window from today on; overdue, a week from today; no To Date, two weeks.
+    const from = req.fromDate && dayNumber(req.fromDate) > dayNumber(today) ? req.fromDate : today;
+    const to = req.toDate && dayNumber(req.toDate) >= dayNumber(from) ? req.toDate : addDays(from, req.toDate ? 6 : 13);
+    this.selectedRequirementId = req.id;
+    this.jobsOf = null;
+    const minutes = this.booked.has(req.id) ? dropMinutes(req.duration, this.booked.get(req.id) ?? 0) : this.bookingMinutes(req);
+    await this.findFor(req, { from, to }, minutes, true);
+  }
+
+  /** BL21.2: Assign on a row, or a drop on a name while Assign is open: the technician gets the job. */
+  async assignFromFind(resourceId: string): Promise<void> {
+    const f = this.find;
+    if (!f?.assign || !f.dates) return;
+    const id = f.requirement.id;
+    this.find = null;
+    await this.assignTo(id, resourceId);
   }
 
   selectRequirement(id: string | null): void {
@@ -547,9 +709,11 @@ export class Board {
     const placeholder: BoardBooking = { id: `pending:${requirementId}`, name: req.name, resourceId, requirementId, workOrderId: req.workOrderId, workOrderName: req.workOrderName,
       start: begin, end: begin + minutes * MINUTE, duration: minutes, statusId: null, priorityColor: req.priorityColor, crewId: null, fields: [{ label: "", value: `${req.workOrderName || req.name} · booking…` }] };
     if (row) { row.bookings.push(placeholder); this.dataVersion++; this.views?.renderRows(); }
+    let done: string | null = null;
     try {
       await this.data.createBooking(requirementId, resourceId, begin, end);
-      this.say(`Booked ${req.workOrderName || req.name} for ${this.resourceName(resourceId)}.`, false);
+      done = `Booked ${req.workOrderName || req.name} for ${this.resourceName(resourceId)}.`;
+      this.say(done, false);
     } catch (e) {
       if (row) { row.bookings = row.bookings.filter((b) => b.id !== placeholder.id); this.dataVersion++; }
       this.views?.renderRows();
@@ -557,7 +721,9 @@ export class Board {
     } finally {
       this.pendingCreates.delete(requirementId);
     }
-    await this.afterChange([resourceId]);
+    const finding = this.findsFor(requirementId);
+    await this.afterChange([resourceId], done ? requirementId : null);
+    if (done && finding && !this.find) this.sayFindClosed(done, req);
   }
 
   /** BL20.3: booking a crew books each member on it that day, through Book Crew. */
@@ -569,15 +735,19 @@ export class Board {
     const placeholder: BoardBooking = { id: `pending:${req.id}`, name: req.name, resourceId: crewId, requirementId: req.id, workOrderId: req.workOrderId, workOrderName: req.workOrderName,
       start: begin, end, duration: minutes, statusId: null, priorityColor: req.priorityColor, crewId, fields: [{ label: "", value: `${req.workOrderName || req.name} · booking the crew…` }] };
     if (row) { row.bookings.push(placeholder); this.dataVersion++; this.views?.renderRows(); }
+    let done: string | null = null;
     try {
       const r = await this.data.bookCrew(req.id, crewId, begin, end);
-      this.say(`Booked ${req.workOrderName || req.name} for ${this.resourceName(crewId)}: ${r.booked} ${r.booked === 1 ? "person" : "people"}.`, false);
+      done = `Booked ${req.workOrderName || req.name} for ${this.resourceName(crewId)}: ${r.booked} ${r.booked === 1 ? "person" : "people"}.`;
+      this.say(done, false);
     } catch (e) {
       if (row) { row.bookings = row.bookings.filter((b) => b.id !== placeholder.id); this.dataVersion++; }
       this.views?.renderRows();
       this.say(`Couldn't book the crew: ${(e as Error).message}`, true);
     } finally { this.pendingCreates.delete(req.id); }
-    await this.afterChange([crewId, ...this.memberIdsOf(crewId)]);
+    const finding = this.findsFor(req.id);
+    await this.afterChange([crewId, ...this.memberIdsOf(crewId)], done ? req.id : null);
+    if (done && finding && !this.find) this.sayFindClosed(done, req);
   }
 
   /** The members of a crew whose rows are loaded, so a change to the crew reloads them too. */
@@ -818,7 +988,8 @@ export class Board {
     this.views?.render();
   }
 
-  private async afterChange(resourceIds: string[]): Promise<void> {
+  /** `bookedFor`: the requirement a new booking was made for, so Find availability can follow what is left of it (BL15.11). */
+  private async afterChange(resourceIds: string[], bookedFor: string | null = null): Promise<void> {
     // BL15.15: reload what the change touched, then everything else in the background.
     // BL20.4: a change to a person's booking can change their crews' rows too.
     const crews = this.resources.filter((r) => this.isCrew(r) && (this.crewMembers.get(r.id) ?? []).some((m) => resourceIds.includes(m.memberId))).map((r) => r.id);
@@ -827,9 +998,34 @@ export class Board {
     try {
       await this.loadRequirements();
       await this.loadRows(ids.filter((id) => this.resourceById(id)));
+      if (bookedFor) await this.followFind(bookedFor);
       if (this.find) await this.computeFind();
     } catch (e) { this.say(`Couldn't refresh: ${(e as Error).message}`, true); }
     this.views?.render();
+    // BL21.19: the drives from Azure Maps are saved in the background, a few seconds later.
+    if (this.showTravel() && this.flex.travel.routes) {
+      window.clearTimeout(this.driveTimer);
+      this.driveTimer = window.setTimeout(() => { if (!this.busy) void this.refresh(); }, DRIVES_MS);
+    }
+  }
+
+  /**
+   * BL15.11: after a booking of the requirement Find availability searches for, Find closes once nothing is
+   * left to book, so it can't be booked twice by mistake; otherwise its Duration becomes the time still left.
+   */
+  private findsFor(requirementId: string): boolean { return !!this.find && !this.find.assign && this.find.requirement.id === requirementId; }
+
+  private async followFind(requirementId: string): Promise<void> {
+    const f = this.find;
+    if (!f || !this.findsFor(requirementId)) return;
+    const booked = this.booked.get(requirementId)
+      ?? bookedMinutes(requirementId, await this.data.requirementBookings([requirementId]), this.statuses);
+    if (isFullyBooked(f.requirement.duration, booked)) { this.find = null; return; }
+    f.minutes = dropMinutes(f.requirement.duration, booked);
+  }
+
+  private sayFindClosed(done: string, req: BoardRequirement): void {
+    this.say(`${done} ${req.workOrderName || req.name} is fully booked, so Find availability has closed.`, false);
   }
 
   private placeLocally(b: BoardBooking, from: RowState, start: number, end: number, resourceId: string): void {
@@ -890,24 +1086,24 @@ export class Board {
     await this.findFor(req, { from: day, to: day }, Math.max(15, Math.round((b.end - b.start) / MINUTE)));
   }
 
-  private async findFor(req: BoardRequirement, dates: { from: DateKey; to: DateKey }, minutes: number): Promise<void> {
+  private async findFor(req: BoardRequirement, dates: { from: DateKey; to: DateKey }, minutes: number, assign = false): Promise<void> {
     const [chars, preferred] = await Promise.all([
       this.data.requirementCharacteristics(req.id).catch(() => [] as NamedId[]),
       this.data.preferences(req.workOrderId, req.accountId).catch(() => new Map<string, Preference>()),
     ]);
     const territory = req.territoryId ? { id: req.territoryId, name: req.territoryName } : null;
     this.find = { requirement: req, dates, minutes, characteristics: chars, categories: [], resourceType: null, freeIds: null, slots: new Map(), charIds: null,
-      territory, territoryIds: null, preferred, computing: true };
-    this.showDates(dates);
+      territory, territoryIds: null, preferred, computing: true, assign: assign ? { fits: new Map(), restricted: new Set() } : null };
+    this.showDates(dates, assign);
     this.views?.render();
     await this.computeFind();
     this.views?.render();
   }
 
-  /** Shows a date range: the Hours scale for up to 14 days, otherwise the Days scale. */
-  private showDates(dates: { from: DateKey; to: DateKey }): void {
+  /** Shows a date range: the Hours scale for up to 14 days (Assign: 2 days), otherwise the Days scale. */
+  private showDates(dates: { from: DateKey; to: DateKey }, assign = false): void {
     const span = dayNumber(dates.to) - dayNumber(dates.from) + 1;
-    if (span <= 14) { this.settings.scale = "hours"; this.settings.days = span; } else { this.settings.scale = "days"; this.settings.weeks = Math.min(12, Math.ceil(span / 7)); }
+    if (span <= (assign ? 2 : 14)) { this.settings.scale = "hours"; this.settings.days = span; } else { this.settings.scale = "days"; this.settings.weeks = Math.min(12, Math.ceil((span + 6) / 7)); }
     this.saveSettings();
     this.firstDay = this.startOfRange(dates.from);
     this.rangeVersion++;
@@ -920,12 +1116,13 @@ export class Board {
   async changeFind(change: FindChange): Promise<void> {
     const f = this.find;
     if (!f) return;
+    if (f.assign && (("dates" in change && !change.dates) || ("minutes" in change && change.minutes == null))) return; // Assign always has a window and work
     Object.assign(f, change);
     if ("minutes" in change && change.minutes == null) { f.freeIds = null; f.slots = new Map(); }
     if ("characteristics" in change && !f.characteristics.length) f.charIds = null;
     if ("territory" in change && !f.territory) f.territoryIds = null;
-    if (change.dates) this.showDates(change.dates);
-    const search = "dates" in change || "minutes" in change || "characteristics" in change || "territory" in change;
+    if (change.dates) this.showDates(change.dates, !!f.assign);
+    const search = "dates" in change || "minutes" in change || "characteristics" in change || "territory" in change || (!!f.assign && ("categories" in change || "resourceType" in change));
     if (search) f.computing = true;
     this.views?.render();
     if (search) { await this.computeFind(); this.views?.render(); }
@@ -945,6 +1142,15 @@ export class Board {
       } else f.charIds = null;
       // BL18.7: the territory chip keeps the resources in that territory, crews by their own rows.
       f.territoryIds = f.territory ? await this.data.resourcesInTerritory(f.territory.id) : null;
+      if (f.assign) {
+        // BL21.2: everyone the chips leave, but crews, planned with the job added.
+        f.freeIds = null;
+        f.slots = new Map();
+        const candidates = this.resources.filter((r) => this.mayHaveJobs(r) && this.passesChips(r, f));
+        const result = await this.flex.assignFits(f.requirement, f.minutes ?? 60, f.dates ?? { from: this.today(), to: addDays(this.today(), 13) }, candidates, this.card!, this.zone, this.today(), new Set(f.preferred.keys()));
+        if (this.find === f) Object.assign(f.assign, result);
+        return;
+      }
       if (f.minutes != null) {
         const shown = f.dates ? rangeOf(daysFrom(f.dates.from, dayNumber(f.dates.to) - dayNumber(f.dates.from) + 1), this.zone) : this.range();
         // Free time that has already passed can't be booked, so the search starts now at the earliest.
@@ -1006,7 +1212,7 @@ export class Board {
    * has a booking. Null while their rows are still loading (everything shows meanwhile); empty when off.
    */
   hiddenTime(): Interval[] | null {
-    if (!this.settings.hideNonWorking) return [];
+    if (!this.settings.hideNonWorking || this.settings.scale === "weeks") return [];
     const shown = this.visibleResources();
     if (!shown.length) return [];
     const key = `${this.dataVersion}|${this.zoneCode}|${this.settings.showCanceled}|${shown.map((r) => r.id).join()}`;

@@ -11,6 +11,9 @@ const WO_POST_COLUMNS = ["ofs_systemstatus", "ofs_priority", "ofs_serviceterrito
 /** What BL18.2 compares and reads: the territory follows the postal code, else the service account. */
 const WO_TERRITORY_SOURCES = ["ofs_postalcode", "ofs_country", "ofs_serviceaccount"];
 const BOOKING_LINKS = ["ofs_workorder", "ofs_resourcerequirement"];
+/** What decides the drives to and after a visit (BL21.19), and the saved drive. */
+const BOOKING_TRAVEL = ["ofs_starttime", "ofs_endtime", "ofs_resource", "ofs_workorder", "ofs_bookingstatus", "statecode"];
+const SAVED_DRIVE = ["ofs_estimatedtravelduration", "ofs_estimatedtraveldistance"];
 /** What the agreement plugin compares and reads (BL16.5–BL16.6, BL16.13–BL16.14). */
 const AGREEMENT_COLUMNS = ["ofs_systemstatus", "ofs_startdate", "ofs_enddate", "ownerid"];
 /** Inspections (BL17.2–BL17.5): what the template and task plugins compare. */
@@ -24,6 +27,12 @@ const TASK_INSPECTION = {
 };
 const INCIDENT_COLUMNS = ["ofs_isprimary", "ofs_workorder", "ofs_incidenttype", "ofs_description", "ofs_estimatedduration", "ofs_customerasset", "statecode"];
 
+/** Geocoded tables and their address columns (BL21.10). */
+const STANDARD_ADDRESS = ["address1_line1", "address1_line2", "address1_line3", "address1_city", "address1_stateorprovince", "address1_postalcode", "address1_country"];
+const OUR_ADDRESS = ["ofs_address1", "ofs_address2", "ofs_address3", "ofs_city", "ofs_stateorprovince", "ofs_postalcode", "ofs_country"];
+const GEOCODED = [["account", STANDARD_ADDRESS], ["contact", STANDARD_ADDRESS], ["systemuser", STANDARD_ADDRESS],
+  ["ofs_functionallocation", OUR_ADDRESS], ["ofs_workorder", OUR_ADDRESS], ["ofs_organizationalunit", OUR_ADDRESS]];
+
 export const STEPS = [
   // Work order
   { rule: "BL07, BL14", type: T("WorkOrderPreUpdate"), message: "Update", entity: "ofs_workorder", stage: "preoperation",
@@ -31,23 +40,53 @@ export const STEPS = [
   { rule: "BL18.2", type: T("WorkOrderTerritory"), message: "Create", entity: "ofs_workorder", stage: "preoperation" },
   { rule: "BL18.2", type: T("WorkOrderTerritory"), message: "Update", entity: "ofs_workorder", stage: "preoperation",
     filteringAttributes: ["ofs_postalcode", "ofs_serviceaccount"], images: [{ alias: "pre", type: "pre", attributes: WO_TERRITORY_SOURCES }] },
-  { rule: "BL01.7, BL03.1, BL04.1, BL18.3", type: T("WorkOrderPostCreate"), message: "Create", entity: "ofs_workorder", stage: "postoperation" },
+  { rule: "BL01.7, BL03.1, BL04.1, BL18.3, BL22.6", type: T("WorkOrderPostCreate"), message: "Create", entity: "ofs_workorder", stage: "postoperation" },
   { rule: "BL03.1, BL03.2, BL03.12, BL04, BL07, BL14, BL18.3", type: T("WorkOrderPostUpdate"), message: "Update", entity: "ofs_workorder", stage: "postoperation",
     filteringAttributes: ["ofs_systemstatus", "ofs_priority", "ofs_serviceterritory", ...WO_PRIMARY_INCIDENT],
     images: [{ alias: "pre", type: "pre", attributes: ["ofs_systemstatus", "ofs_priority", "ofs_serviceterritory", ...WO_PRIMARY_INCIDENT] }, { alias: "post", type: "post", attributes: WO_POST_COLUMNS }] },
 
   // Booking
   { rule: "BL05.1", type: T("BookingPreOperation"), message: "Create", entity: "ofs_bookableresourcebooking", stage: "preoperation" },
-  { rule: "BL05.1, BL05.4", type: T("BookingPreOperation"), message: "Update", entity: "ofs_bookableresourcebooking", stage: "preoperation",
+  { rule: "BL05.1, BL05.4, BL21.19", type: T("BookingPreOperation"), message: "Update", entity: "ofs_bookableresourcebooking", stage: "preoperation",
     filteringAttributes: ["ofs_starttime", "ofs_endtime", "ofs_resourcerequirement", "ofs_resource"],
-    images: [{ alias: "pre", type: "pre", attributes: ["ofs_starttime", "ofs_endtime", "ofs_resourcerequirement", "ofs_resource", "ofs_name", "ofs_bookingstatus"] }] },
-  { rule: "BL04.5, BL06", type: T("BookingPostOperation"), message: "Create", entity: "ofs_bookableresourcebooking", stage: "postoperation",
+    images: [{ alias: "pre", type: "pre", attributes: ["ofs_starttime", "ofs_endtime", "ofs_resourcerequirement", "ofs_resource", "ofs_name", "ofs_bookingstatus", "ofs_workorder", ...SAVED_DRIVE] }] },
+  { rule: "BL04.5, BL06, BL21.4", type: T("BookingPostOperation"), message: "Create", entity: "ofs_bookableresourcebooking", stage: "postoperation",
     images: [{ alias: "post", type: "post", attributes: BOOKING_LINKS }] },
   { rule: "BL04.5, BL06", type: T("BookingPostOperation"), message: "Update", entity: "ofs_bookableresourcebooking", stage: "postoperation",
     filteringAttributes: ["ofs_bookingstatus", "statecode", "ofs_resourcerequirement", "ofs_workorder"],
     images: [{ alias: "pre", type: "pre", attributes: BOOKING_LINKS }, { alias: "post", type: "post", attributes: BOOKING_LINKS }] },
   { rule: "BL04.5, BL06", type: T("BookingPostOperation"), message: "Delete", entity: "ofs_bookableresourcebooking", stage: "postoperation",
     images: [{ alias: "pre", type: "pre", attributes: BOOKING_LINKS }] },
+
+  // Drive times from Azure Maps (D52, BL21.19): in the background after a visit, or the position of its work order, changes.
+  { rule: "BL21.19", type: T("BookingTravel"), message: "Create", entity: "ofs_bookableresourcebooking", stage: "postoperation", mode: "async" },
+  { rule: "BL21.19", type: T("BookingTravel"), message: "Update", entity: "ofs_bookableresourcebooking", stage: "postoperation", mode: "async",
+    filteringAttributes: BOOKING_TRAVEL, images: [{ alias: "pre", type: "pre", attributes: [...BOOKING_TRAVEL, ...SAVED_DRIVE] }] },
+  { rule: "BL21.19", type: T("BookingTravel"), message: "Delete", entity: "ofs_bookableresourcebooking", stage: "postoperation", mode: "async",
+    images: [{ alias: "pre", type: "pre", attributes: [...BOOKING_TRAVEL, ...SAVED_DRIVE] }] },
+  { rule: "BL21.19", type: T("WorkOrderTravel"), message: "Update", entity: "ofs_workorder", stage: "postoperation", mode: "async",
+    filteringAttributes: ["ofs_latitude", "ofs_longitude"], images: [{ alias: "pre", type: "pre", attributes: ["ofs_latitude", "ofs_longitude"] }] },
+
+  // Resource requirement: flexible planning (D52)
+  { rule: "BL21.2, BL21.4", type: T("RequirementPreOperation"), message: "Create", entity: "ofs_resourcerequirement", stage: "preoperation" },
+  { rule: "BL21.2, BL21.4", type: T("RequirementPreOperation"), message: "Update", entity: "ofs_resourcerequirement", stage: "preoperation",
+    filteringAttributes: ["ofs_assignedto", "ofs_openforpickup"], images: [{ alias: "pre", type: "pre", attributes: ["ofs_assignedto", "ofs_openforpickup"] }] },
+
+  // D52: jobs go back to the office when their technician is deactivated (BL21.13), or when assigned jobs are turned off (BL21.14).
+  { rule: "BL21.13", type: T("ResourceDeactivated"), message: "Update", entity: "ofs_bookableresource", stage: "postoperation", filteringAttributes: ["statecode"] },
+  { rule: "BL21.14", type: T("AssignedJobsTurnedOff"), message: "Update", entity: "ofs_fieldservicesetting", stage: "postoperation", mode: "async",
+    filteringAttributes: ["ofs_assignedjobsandpickup"], images: [{ alias: "pre", type: "pre", attributes: ["ofs_assignedjobsandpickup"] }] },
+
+  // Geocoding (D52, BL21.10): in the background after an address is saved.
+  ...GEOCODED.flatMap(([entity, address]) => [
+    { rule: "BL21.10", type: T("GeocodeAddress"), message: "Create", entity, stage: "postoperation", mode: "async" },
+    { rule: "BL21.10", type: T("GeocodeAddress"), message: "Update", entity, stage: "postoperation", mode: "async", filteringAttributes: address,
+      images: [{ alias: "pre", type: "pre", attributes: address }] },
+  ]),
+  // Contacts and users are only looked up while they are resources, so also when they become one.
+  { rule: "BL21.10", type: T("GeocodeResource"), message: "Create", entity: "ofs_bookableresource", stage: "postoperation", mode: "async" },
+  { rule: "BL21.10", type: T("GeocodeResource"), message: "Update", entity: "ofs_bookableresource", stage: "postoperation", mode: "async",
+    filteringAttributes: ["ofs_userid", "ofs_contactid", "statecode"] },
 
   // Work order incident
   { rule: "BL03.3, BL03.5", type: T("IncidentPreCreate"), message: "Create", entity: "ofs_workorderincident", stage: "preoperation" },
@@ -59,6 +98,18 @@ export const STEPS = [
   { rule: "BL03.13, BL04.2", type: T("IncidentPostOperation"), message: "Delete", entity: "ofs_workorderincident", stage: "postoperation",
     images: [{ alias: "pre", type: "pre", attributes: INCIDENT_COLUMNS }] },
   { rule: "BL03.5-BL03.7", type: T("IncidentTemplateCopy"), message: "Create", entity: "ofs_workorderincident", stage: "postoperation", mode: "async" },
+
+  // Cases (D53, BL22)
+  { rule: "BL22.5", type: T("WorkOrderFromCase"), message: "Create", entity: "ofs_workorder", stage: "preoperation" },
+  { rule: "BL22.8", type: T("CasePreCreate"), message: "Create", entity: "ofs_case", stage: "preoperation" },
+  { rule: "BL22.2, BL22.8", type: T("CasePreUpdate"), message: "Update", entity: "ofs_case", stage: "preoperation",
+    filteringAttributes: ["statecode", "ofs_queue"], images: [{ alias: "pre", type: "pre", attributes: ["statecode", "ofs_queue"] }] },
+  // Every email in the organization passes, but only those regarding a case are changed (BL22.12).
+  { rule: "BL22.12", type: T("CaseEmailPreCreate"), message: "Create", entity: "email", stage: "preoperation" },
+  // A received email that lands on a case, whoever put it there: Dataverse, Process Case Email or a person (BL22.18).
+  { rule: "BL22.18", type: T("CaseEmailReceived"), message: "Create", entity: "email", stage: "postoperation" },
+  { rule: "BL22.18", type: T("CaseEmailReceived"), message: "Update", entity: "email", stage: "postoperation",
+    filteringAttributes: ["regardingobjectid"], images: [{ alias: "pre", type: "pre", attributes: ["regardingobjectid", "directioncode"] }] },
 
   // Work order product warehouse (D50)
   { rule: "BL08.14", type: T("WorkOrderProductWarehouse"), message: "Create", entity: "ofs_workorderproduct", stage: "preoperation" },
@@ -168,5 +219,28 @@ export const CUSTOM_APIS = [
       { uniqueName: "BookingIds", name: "Booking Ids", type: 10 },
       { uniqueName: "BookingCount", name: "Booking Count", type: 7 },
       { uniqueName: "CanceledCount", name: "Canceled Count", type: 7 },
+    ] },
+  // Cases (D53): called by the flow "Open Field Service - Create cases from email" for each received email. Parameter
+  // type 12 Guid; responses 12 Guid, 10 String. Those who may create cases may call it; it then works with system rights.
+  { uniqueName: "ofs_ProcessCaseEmail", name: "Process Case Email", rule: "BL22.10, BL22.11", type: T("ProcessCaseEmail"),
+    description: "Links a received email to its case, or makes a new case from it, when it was sent to a queue with Create Cases (BL22.10). Writes the queue's acknowledgement for a new case as a draft, which the flow sends (BL22.11). Does nothing to other email.",
+    privilege: "prvCreateofs_Case",
+    parameters: [{ uniqueName: "EmailId", name: "Email Id", type: 12 }],
+    responses: [
+      { uniqueName: "CaseId", name: "Case Id", type: 12 },
+      { uniqueName: "Outcome", name: "Outcome", type: 10 },
+      { uniqueName: "AcknowledgementId", name: "Acknowledgement Id", type: 12 }, // a draft the flow sends (BL22.11)
+    ] },
+  // Geocoding (D52): request parameter type 7 Integer; responses 7 Integer. Administrators only.
+  { uniqueName: "ofs_GeocodeMissing", name: "Geocode Missing", rule: "BL21.10", type: T("GeocodeMissing"),
+    description: "Finds the coordinates of active records with an address and none (BL21.10). Tables limits it, as comma-separated names. Skip passes over those an earlier call couldn't place; call again while Remaining is above 0. Copied: how many of Found took a known position, without a call to Azure Maps.",
+    privilege: "prvWriteofs_fieldservicesetting",
+    parameters: [{ uniqueName: "Skip", name: "Skip", type: 7, optional: true }, { uniqueName: "Tables", name: "Tables", type: 10, optional: true }],
+    responses: [
+      { uniqueName: "Found", name: "Found", type: 7 },
+      { uniqueName: "NotFound", name: "Not Found", type: 7 },
+      { uniqueName: "Failed", name: "Failed", type: 7 },
+      { uniqueName: "Remaining", name: "Remaining", type: 7 },
+      { uniqueName: "Copied", name: "Copied", type: 7 },
     ] },
 ];

@@ -8,6 +8,7 @@
     <RolePrivilege name="prvAppendofs_BookableResourceBooking" level="Global" />
     <RolePrivilege name="prvAppendofs_InspectionAttachment" level="Global" />
     <RolePrivilege name="prvAppendofs_InspectionResponse" level="Global" />
+    <RolePrivilege name="prvAppendofs_ResourceRequirement" level="Global" />
     <RolePrivilege name="prvAppendofs_TimeEntry" level="Basic" />
     <RolePrivilege name="prvAppendofs_TimeOffRequest" level="Basic" />
     <RolePrivilege name="prvAppendofs_WorkOrder" level="Global" />
@@ -30,6 +31,9 @@
     <RolePrivilege name="prvAppendToofs_BusinessClosure" level="Global" />
     <RolePrivilege name="prvAppendToofs_BusinessClosureCalendar" level="Global" />
     <RolePrivilege name="prvAppendToofs_CalendarRule" level="Global" />
+    <RolePrivilege name="prvAppendToofs_Case" level="Global" />
+    <RolePrivilege name="prvAppendToofs_CaseAsset" level="Global" />
+    <RolePrivilege name="prvAppendToofs_CaseCategory" level="Global" />
     <RolePrivilege name="prvAppendToofs_Characteristic" level="Global" />
     <RolePrivilege name="prvAppendToofs_CustomerAsset" level="Global" />
     <RolePrivilege name="prvAppendToofs_fieldservicesetting" level="Global" />
@@ -43,10 +47,13 @@
     <RolePrivilege name="prvAppendToofs_InspectionAttachment" level="Global" />
     <RolePrivilege name="prvAppendToofs_inspectiondefinition" level="Global" />
     <RolePrivilege name="prvAppendToofs_InspectionResponse" level="Global" />
+    <RolePrivilege name="prvAppendToofs_KnowledgeArticle" level="Global" />
+    <RolePrivilege name="prvAppendToofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvAppendToofs_PostalCode" level="Global" />
     <RolePrivilege name="prvAppendToofs_Priority" level="Global" />
     <RolePrivilege name="prvAppendToofs_Product" level="Global" />
     <RolePrivilege name="prvAppendToofs_RequirementCharacteristic" level="Global" />
+    <RolePrivilege name="prvAppendToofs_RequirementResourcePreference" level="Global" />
     <RolePrivilege name="prvAppendToofs_RequirementStatus" level="Global" />
     <RolePrivilege name="prvAppendToofs_ResourceRequirement" level="Global" />
     <RolePrivilege name="prvAppendToofs_ResourceTerritory" level="Global" />
@@ -67,6 +74,7 @@
     <RolePrivilege name="prvAppendToofs_WorkOrderType" level="Global" />
     <RolePrivilege name="prvAppendToTerritory" level="Global" />
     <RolePrivilege name="prvCreateNote" level="Basic" />
+    <RolePrivilege name="prvCreateofs_BookableResourceBooking" level="Basic" />
     <RolePrivilege name="prvCreateofs_InspectionAttachment" level="Basic" />
     <RolePrivilege name="prvCreateofs_InspectionResponse" level="Basic" />
     <RolePrivilege name="prvCreateofs_TimeEntry" level="Basic" />
@@ -90,6 +98,9 @@
     <RolePrivilege name="prvReadofs_BusinessClosure" level="Global" />
     <RolePrivilege name="prvReadofs_BusinessClosureCalendar" level="Global" />
     <RolePrivilege name="prvReadofs_CalendarRule" level="Global" />
+    <RolePrivilege name="prvReadofs_Case" level="Global" />
+    <RolePrivilege name="prvReadofs_CaseAsset" level="Global" />
+    <RolePrivilege name="prvReadofs_CaseCategory" level="Global" />
     <RolePrivilege name="prvReadofs_Characteristic" level="Global" />
     <RolePrivilege name="prvReadofs_CustomerAsset" level="Global" />
     <RolePrivilege name="prvReadofs_fieldservicesetting" level="Global" />
@@ -103,10 +114,13 @@
     <RolePrivilege name="prvReadofs_InspectionAttachment" level="Global" />
     <RolePrivilege name="prvReadofs_inspectiondefinition" level="Global" />
     <RolePrivilege name="prvReadofs_InspectionResponse" level="Global" />
+    <RolePrivilege name="prvReadofs_KnowledgeArticle" level="Global" />
+    <RolePrivilege name="prvReadofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvReadofs_PostalCode" level="Global" />
     <RolePrivilege name="prvReadofs_Priority" level="Global" />
     <RolePrivilege name="prvReadofs_Product" level="Global" />
     <RolePrivilege name="prvReadofs_RequirementCharacteristic" level="Global" />
+    <RolePrivilege name="prvReadofs_RequirementResourcePreference" level="Global" />
     <RolePrivilege name="prvReadofs_RequirementStatus" level="Global" />
     <RolePrivilege name="prvReadofs_ResourceRequirement" level="Global" />
     <RolePrivilege name="prvReadofs_ResourceTerritory" level="Global" />
@@ -132,6 +146,7 @@
     <RolePrivilege name="prvWriteofs_BookableResourceBooking" level="Global" />
     <RolePrivilege name="prvWriteofs_InspectionAttachment" level="Global" />
     <RolePrivilege name="prvWriteofs_InspectionResponse" level="Global" />
+    <RolePrivilege name="prvWriteofs_ResourceRequirement" level="Global" />
     <RolePrivilege name="prvWriteofs_TimeEntry" level="Basic" />
     <RolePrivilege name="prvWriteofs_TimeOffRequest" level="Basic" />
     <RolePrivilege name="prvWriteofs_WorkOrder" level="Global" />

@@ -8,7 +8,7 @@ import { APPS } from "./apps.mjs";
 
 const DEFAULT_ICON = "953b9fac-1e5e-e611-80d6-00155ded156f"; // Microsoft's default app icon web resource
 const APP_ROLES = {
-  ofs_OpenFieldService: ["Open Field Service - Administrator", "Open Field Service - Dispatcher"],
+  ofs_OpenFieldService: ["Open Field Service - Administrator", "Open Field Service - Dispatcher", "Open Field Service - Customer Service"],
   ofs_OpenFieldServiceMobile: ["Open Field Service - Resource", "Open Field Service - Administrator"],
 };
 

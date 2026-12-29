@@ -224,6 +224,10 @@ export const TABLES = [
       lookup("ofs_accountid", "Account", "account", referential),
       whole("ofs_timezone", "Time Zone", { format: "TimeZone", min: -1500, max: 1500, ...REQUIRED }),
       lookup("ofs_warehouse", "Warehouse", "ofs_warehouse", referential), // D50: the resource's default warehouse
+      // D52: where travel to the first job starts and from the last job ends, as Field Service's msdyn_startlocation / msdyn_endlocation.
+      choice("ofs_startlocation", "Start Location", ["Resource Address", "Organizational Unit Address", "Location Agnostic"], { defaultLabel: "Location Agnostic", ...REQUIRED }),
+      choice("ofs_endlocation", "End Location", ["Resource Address", "Organizational Unit Address", "Location Agnostic"], { defaultLabel: "Location Agnostic", ...REQUIRED }),
+      lookup("ofs_organizationalunit", "Organizational Unit", "ofs_organizationalunit", referential),
     ],
   }),
   table({
@@ -282,6 +286,13 @@ export const TABLES = [
     ],
   }),
 
+  // ---------- Organizational units (D25 reversed by D52) ----------
+  table({
+    name: "ofs_organizationalunit", display: "Organizational Unit", plural: "Organizational Units", ownership: "org",
+    description: "A depot or office with an address, where a resource can start and end the day (D52).",
+    columns: [...address()],
+  }),
+
   // ---------- Warehouses (D50) ----------
   table({
     name: "ofs_warehouse", display: "Warehouse", plural: "Warehouses",
@@ -292,12 +303,14 @@ export const TABLES = [
   // ---------- Preferred resources (D45) ----------
   table({
     name: "ofs_requirementresourcepreference", display: "Requirement Resource Preference", plural: "Requirement Resource Preferences",
-    description: "A customer's or a job's preferred technician, shown with a heart in Find availability (D45, BL19).",
+    description: "A customer's or a job's preferred technician, shown with a heart in Find availability (D45, BL19), or a restricted one who never gets the job (D52, BL21).",
     primary: { name: "ofs_name", display: "Name", maxLength: 100, required: "none" },
     columns: [
       lookup("ofs_bookableresource", "Bookable Resource", "ofs_bookableresource", restrict, REQUIRED),
       lookup("ofs_account", "Account", "account", cascadeDelete),
       lookup("ofs_workorder", "Work Order", "ofs_workorder", referential),
+      // D52: Field Service's Preference Type; Restricted keeps the technician off the job.
+      choice("ofs_preferencetype", "Preference Type", ["Preferred", "Restricted"], { defaultLabel: "Preferred", ...REQUIRED }),
     ],
   }),
 
@@ -385,6 +398,8 @@ export const TABLES = [
       dateTime("ofs_timeclosed", "Closed On", "UserLocal"),
       lookup("ofs_closedby", "Closed By", "systemuser", referential),
       lookup("ofs_agreement", "Agreement", "ofs_agreement", referential),
+      // D53: the case the work order came from, as Field Service's msdyn_servicerequest. Deleting the case clears it.
+      lookup("ofs_servicerequest", "Case", "ofs_case", referential),
     ],
   }),
   table({
@@ -420,6 +435,10 @@ export const TABLES = [
       lookup("ofs_status", "Status", "ofs_requirementstatus", restrict, REQUIRED),
       lookup("ofs_priority", "Priority", "ofs_priority", restrict),
       lookup("ofs_territory", "Territory", "territory", referential),
+      // D52, BL21: flexible planning. The technician picks the time, by To Date.
+      lookup("ofs_assignedto", "Assigned To", "ofs_bookableresource", referential),
+      dateTime("ofs_assignedon", "Assigned On", "UserLocal"),
+      yesNo("ofs_openforpickup", "Open for Pickup", false, REQUIRED),
     ],
   }),
   table({
@@ -448,6 +467,11 @@ export const TABLES = [
       dateTime("ofs_actualendtime", "Actual End Time", "UserLocal"),
       memo("ofs_outcomenote", "Outcome Note", 2000),
       lookup("ofs_crew", "Crew", "ofs_bookableresource", referential),
+      // D52, BL21: who chose the time. The board and forms leave the default; the technician app and agreements set theirs.
+      choice("ofs_plannedby", "Planned By", ["Office", "Technician", "Agreement"], { defaultLabel: "Office", ...REQUIRED }),
+      // D52, BL21.19: the drive to the visit from Azure Maps, saved in the background. Empty: the screens show the estimate (BL21.11).
+      minutes("ofs_estimatedtravelduration", "Estimated Travel Duration", { description: "The drive to this visit from Azure Maps, with traffic, plus the Start-up Minutes. Filled by the system when Azure Maps Drive Times is on in Field Service Settings." }),
+      decimal("ofs_estimatedtraveldistance", "Estimated Travel Distance", 1, 0, 100000, { description: "Kilometers by road to this visit, from Azure Maps. Filled by the system when Azure Maps Drive Times is on in Field Service Settings." }),
     ],
   }),
 
@@ -574,12 +598,29 @@ export const TABLES = [
   // ---------- Agreements (D41) ----------
   table({
     name: "ofs_fieldservicesetting", display: "Field Service Setting", plural: "Field Service Settings", ownership: "org",
-    description: "Company-wide agreement settings: how far ahead and when booking dates and work orders are made (D41, BL16).",
+    description: "Company-wide settings: agreements (D41, BL16), and geocoding and travel time (D52, BL21).",
     columns: [
       whole("ofs_generatebookingdatesxmonthsinadvance", "Generate Booking Dates X Months In Advance", { min: 1, max: 60, ...REQUIRED }),
       whole("ofs_generateagreementwoxdaysinadvance", "Generate Agreement WO X Days In Advance", { min: 0, max: 365 }),
       dateTime("ofs_agreementrecordgeneration", "Agreement Record Generation Timing", "TimeZoneIndependent"),
       yesNo("ofs_autogeneratewoforagreementbooking", "Auto Generate WO for Agreement Booking", true, REQUIRED),
+      // The yes/no settings of D52 are optional: a settings row from before them has them empty, which counts as No, and
+      // a required empty one would stop the form from being saved.
+      // D52, BL21.10: geocoding through the company's own Azure Maps account. Field Service's msdyn_autogeocodeaddresses;
+      // the key is a secured column only administrators read, used on the server only.
+      yesNo("ofs_autogeocodeaddresses", "Auto Geo Code Addresses", false),
+      text("ofs_azuremapskey", "Azure Maps Key", 200, { secured: true, description: "The company's Azure Maps subscription key. Secured: only administrators with the Open Field Service - Maps Key profile read it, and only the server uses it." }),
+      // D52, BL21.11: the travel estimate. Empty numbers use the defaults in brackets.
+      yesNo("ofs_calculatetravel", "Calculate Travel", false),
+      yesNo("ofs_azuremapsdrivetimes", "Azure Maps Drive Times", false, { description: "No: travel is estimated from the straight line, free. Yes: the drive to each new or changed visit comes from Azure Maps, by road and with traffic. Azure charges for routes after the free ones each month. Needs Calculate Travel and an Azure Maps key." }),
+      decimal("ofs_traveldetourfactor", "Detour Factor", 2, 1, 3, { description: "Road distance ÷ straight-line distance (1.3)." }),
+      whole("ofs_travelstartupminutes", "Start-up Minutes", { min: 0, max: 120, description: "Minutes added to each trip to park and get going (5)." }),
+      whole("ofs_travelspeednear", "Speed for the First 10 km", { min: 5, max: 200, description: "Average km/h for the first 10 km of a trip (40)." }),
+      whole("ofs_travelspeedfar", "Speed After That", { min: 5, max: 200, description: "Average km/h beyond the first 10 km (90)." }),
+      whole("ofs_travelallowance", "Allowance for Jobs Without a Location", { min: 0, max: 480, description: "Minutes of travel counted before a job whose location isn't known (30)." }),
+      // D52, BL21.14–BL21.15: assigned jobs and pickup on or off for the company, and the status Start now sets.
+      yesNo("ofs_assignedjobsandpickup", "Assigned Jobs and Pickup", false, { description: "Yes: jobs can be assigned to a technician or opened for pickup. No: the board and the technician app work with bookings only." }),
+      lookup("ofs_startnowstatus", "Start Now Status", "ofs_bookingstatus", restrict, { description: "The booking status a visit gets when the technician presses Start now. Empty: In Progress." }),
     ],
   }),
   table({
@@ -717,6 +758,61 @@ export const TABLES = [
     ],
   }),
 
+  // ---------- Cases (D53, BL22) ----------
+  // Our own case, not Customer Service's incident (a restricted table). Column names follow Microsoft's where one exists.
+  table({
+    name: "ofs_casecategory", display: "Case Category", plural: "Case Categories", ownership: "org",
+    description: "What a case is about, such as Breakdown or Billing question: a flat list in place of Customer Service's subject tree (D53).",
+    columns: [memo("ofs_description", "Description", 2000)],
+  }),
+  table({
+    name: "ofs_case", display: "Case", plural: "Cases", notes: true, activities: true,
+    description: "A customer's question or problem, from a call, an email or the web, that can become one or more work orders (D53, BL22).",
+    primary: { name: "ofs_title", display: "Case Title", maxLength: 200, required: "required" },
+    statusReasons: { active: ["In Progress", "On Hold", "Waiting for Details", "Researching"], inactive: ["Problem Solved", "Information Provided", "Canceled"] },
+    columns: [
+      text("ofs_ticketnumber", "Case Number", 100, { autoNumber: "CASE-{SEQNUM:6}" }),
+      lookup("ofs_account", "Account", "account", restrict),
+      lookup("ofs_contact", "Contact", "contact", referential),
+      choice("ofs_caseorigincode", "Origin", ["Phone", "Email", "Web"]),
+      lookup("ofs_priority", "Priority", "ofs_priority", restrict),
+      lookup("ofs_casecategory", "Category", "ofs_casecategory", restrict),
+      lookup("ofs_incidenttype", "Incident Type", "ofs_incidenttype", restrict),
+      lookup("ofs_functionallocation", "Functional Location", "ofs_functionallocation", restrict),
+      memo("ofs_description", "Description", 8000),
+      lookup("ofs_agreement", "Agreement", "ofs_agreement", referential),
+      lookup("ofs_queue", "Queue", "queue", referential),
+      memo("ofs_resolution", "Resolution", 4000),
+      dateTime("ofs_resolvedon", "Resolved On", "UserLocal"),
+      dateTime("ofs_lastemailreceived", "Last Email Received", "UserLocal"),
+      yesNo("ofs_unreademail", "Unread Email", false),
+    ],
+  }),
+  table({
+    name: "ofs_caseasset", display: "Case Asset", plural: "Case Assets",
+    description: "A customer asset a case is about, with its own problem; it becomes a work order incident when a work order is made from the case (D53, BL22.6).",
+    primary: { name: "ofs_name", display: "Name", maxLength: 200, required: "none" },
+    columns: [
+      lookup("ofs_case", "Case", "ofs_case", parental, REQUIRED),
+      lookup("ofs_customerasset", "Customer Asset", "ofs_customerasset", restrict, REQUIRED),
+      lookup("ofs_incidenttype", "Incident Type", "ofs_incidenttype", restrict),
+      memo("ofs_description", "Description", 2000),
+      yesNo("ofs_addtoworkorder", "Add to Work Order", true, REQUIRED),
+      lookup("ofs_workorderincident", "Work Order Incident", "ofs_workorderincident", referential),
+      lookup("ofs_account", "Account", "account", referential),
+    ],
+  }),
+  table({
+    name: "ofs_knowledgearticle", display: "Knowledge Article", plural: "Knowledge Articles", notes: true,
+    description: "A simple how-to or answer, filed under a category and an incident type; manuals go on it as notes (D53, BL22.14).",
+    primary: { name: "ofs_title", display: "Title", maxLength: 500, required: "required" },
+    columns: [
+      memo("ofs_content", "Content", 1048576, { format: "RichText" }),
+      lookup("ofs_casecategory", "Category", "ofs_casecategory", restrict),
+      lookup("ofs_incidenttype", "Incident Type", "ofs_incidenttype", restrict),
+    ],
+  }),
+
   // ---------- Inspections (D42, BL17) ----------
   table({
     name: "ofs_inspection", display: "Inspection Template", plural: "Inspection Templates",
@@ -790,9 +886,21 @@ export const TABLES = [
   }),
 ];
 
-// Columns added to standard tables (D21 doesn't apply: they mirror Field Service's own).
+// Columns added to standard tables: account's mirrors Field Service's own (D44); queue's are approved additions (D53).
 export const EXTENSIONS = [
   { name: "account", columns: [lookup("ofs_serviceterritory", "Service Territory", "territory", referential)] }, // D44
+  // D53, BL22.10–BL22.11: the standard queue holds the shared mailbox; these say whether mail to it becomes cases.
+  { name: "queue", columns: [
+    yesNo("ofs_createcases", "Create Cases", false, { ...REQUIRED, description: "Yes: email to this queue's address becomes cases, and the queue takes cases. No: Open Field Service leaves the queue and its email alone (BL22.10)." }),
+    // Named as Customer Service's automatic record creation rule names them (convertrule.sendautomaticresponse, responsetemplateid).
+    yesNo("ofs_sendautomaticresponse", "Send Automatic Response", false, { ...REQUIRED, description: "Yes: whoever sent an email that becomes a new case gets an automatic reply from this queue with the case number, written from the Response Email Template. No: no automatic reply (BL22.11)." }),
+    // Dataverse allows no lookup to email templates, so the template's id is kept as text and the form shows it with the Email Template control.
+    text("ofs_responsetemplateid", "Response Email Template", 100, { description: "The email template the automatic reply is written from: an organization template for Contact, Account or User. Write {CaseNumber} where the case number goes. Empty: a short standard text in English. Used only when Send Automatic Response is Yes (BL22.11)." }),
+    // BL22.15: Customer Service's Check If Resolved and Resolved Since, with reopening as a choice.
+    choice("ofs_replytoclosedcase", "Reply to Closed Case", ["Keep on Closed Case", "Reopen Case", "Create New Case"], { defaultLabel: "Reopen Case", ...REQUIRED,
+      description: "What an email does when it answers a resolved or canceled case. Reopen Case: the case is set back to In Progress. Create New Case: a new case is made from the email, and the old one stays closed. Keep on Closed Case: the email only goes on the closed case. Replies within Resolved Since always stay on the closed case (BL22.15)." }),
+    minutes("ofs_resolvedsince", "Resolved Since", { description: "A quiet period after a case is resolved or canceled. A reply that arrives within it, such as a thank-you, only goes on the closed case: the case isn't reopened and no new case is made. Later replies follow Reply to Closed Case. Empty: no quiet period, so every reply counts (BL22.15)." }),
+  ] },
 ];
 
 // Totals as Power Fx formula columns (BL08.10, BL14.4). Dataverse formula columns can't

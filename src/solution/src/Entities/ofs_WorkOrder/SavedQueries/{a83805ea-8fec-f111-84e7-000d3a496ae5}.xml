@@ -30,6 +30,11 @@
           <attribute name="ofs_city" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="ofs_systemstatus" operator="in">
+              <value>583120000</value>
+              <value>583120001</value>
+              <value>583120002</value>
+            </condition>
           </filter>
           <link-entity name="ofs_bookableresourcebooking" from="ofs_workorder" to="ofs_workorderid" alias="bk" link-type="any">
             <filter>
@@ -50,7 +55,7 @@
       <LocalizedName description="My Booked Work Orders" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="Work orders the current user is booked on (BL11.2)." languagecode="1033" />
+      <Description description="Work orders the current user is booked on that are not completed, posted or canceled (BL11.2)." languagecode="1033" />
     </Descriptions>
   </savedquery>
 </savedqueries>

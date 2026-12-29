@@ -1,0 +1,108 @@
+/* Open Field Service · Asset List (D54). The same look as Work Order Lines: soft cards and a teal accent. */
+.ofs-al, .ofs-al-overlay {
+  --al-accent: #0e6b63; --al-accent-soft: #e6f2f0; --al-accent-line: #b9d8d3; --al-ink: #1c2422; --al-muted: #5e6b68; --al-line: #e2e7e5;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 14px; color: var(--al-ink); text-align: left;
+}
+.ofs-al { width: 100%; box-sizing: border-box; margin: 2px 0 8px; padding: 6px 10px 10px; border: 1px solid #cfdad6; border-radius: 16px; background: #f5f8f7; }
+.ofs-al *, .ofs-al-overlay * { box-sizing: border-box; }
+.ofs-al button, .ofs-al-overlay button { font: inherit; color: inherit; }
+.ofs-al-icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.ofs-al-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 10px; padding: 0 2px; }
+.ofs-al-titles { display: flex; align-items: baseline; gap: 10px; flex: 1 1 auto; }
+.ofs-al-title { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+.ofs-al-count { font-size: 13px; color: var(--al-muted); }
+.ofs-al-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ofs-al-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 18px;
+  border: 1px solid var(--al-accent-line); background: #fff; color: var(--al-accent) !important; font-weight: 600 !important; cursor: pointer;
+}
+.ofs-al-btn:hover:not(:disabled) { background: var(--al-accent-soft); }
+.ofs-al-primary { background: var(--al-accent); border-color: var(--al-accent); color: #fff !important; }
+.ofs-al-primary:hover:not(:disabled) { background: #0b5952; }
+.ofs-al-btn:disabled { opacity: 0.45; cursor: default; }
+.ofs-al-small { min-height: 34px; padding: 0 12px; }
+.ofs-al-iconbtn { width: 36px; height: 36px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--al-muted) !important; cursor: pointer; }
+.ofs-al-iconbtn:hover { background: #edf1f0; }
+.ofs-al-iconbtn .ofs-al-icon { stroke-width: 2; }
+.ofs-al-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 2px; border: 0; background: transparent; color: var(--al-accent) !important; font-weight: 600 !important; cursor: pointer; }
+.ofs-al-link:hover { text-decoration: underline; }
+.ofs-al button:focus-visible, .ofs-al-overlay button:focus-visible, .ofs-al-check:focus-visible { outline: 2px solid var(--al-accent); outline-offset: 2px; }
+
+.ofs-al-alert { display: none; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: #fcebe9; color: #8c1d13; font-size: 13px; }
+.ofs-al-alert.ofs-al-on { display: block; }
+.ofs-al-empty { padding: 18px 12px; border: 1px dashed var(--al-line); border-radius: 14px; color: var(--al-muted); text-align: center; }
+.ofs-al-hint { flex: 1 1 200px; min-width: 0; font-size: 13px; color: var(--al-muted); }
+
+/* A card per asset. */
+.ofs-al-list { display: flex; flex-direction: column; gap: 8px; }
+.ofs-al-card { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border: 1px solid var(--al-line); border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(16, 32, 28, 0.05); }
+.ofs-al-row { display: flex; align-items: flex-start; gap: 8px; }
+.ofs-al-asset { display: flex; flex: 1 1 auto; align-items: flex-start; gap: 10px; min-width: 0; }
+.ofs-al-asset-icon { width: 22px; height: 22px; margin-top: 1px; color: var(--al-accent); stroke-width: 1.4; }
+.ofs-al-asset-text { min-width: 0; }
+.ofs-al-name { font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.ofs-al button.ofs-al-namebtn { padding: 0; border: 0; background: transparent; color: var(--al-accent); font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+.ofs-al button.ofs-al-namebtn:hover { text-decoration: underline; }
+.ofs-al-none { font-weight: 600; color: var(--al-muted); }
+.ofs-al-meta { font-size: 13px; color: var(--al-muted); overflow-wrap: anywhere; }
+.ofs-al-clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ofs-al-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.ofs-al-chip { padding: 1px 8px; border-radius: 10px; background: #eef1f0; color: var(--al-muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ofs-al-chip-ok { background: #dcf1e6; color: #1d6f49; }
+
+.ofs-al-fields { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.ofs-al-field { display: flex; flex: 1 1 220px; flex-direction: column; gap: 3px; min-width: 0; }
+.ofs-al-grow { flex-grow: 2; flex-basis: 320px; }
+.ofs-al-caption { font-size: 12px; font-weight: 600; color: var(--al-muted); }
+.ofs-al-input { width: 100%; height: 36px; padding: 6px 10px; border: 1px solid #d3dbd8; border-radius: 10px; background: #fbfcfc; font: inherit; color: var(--al-ink); }
+.ofs-al-memo { height: auto; min-height: 36px; line-height: 20px; resize: none; overflow-y: hidden; }
+.ofs-al-input:focus { background: #fff; border-color: var(--al-accent); outline: none; box-shadow: 0 0 0 3px var(--al-accent-soft); }
+.ofs-al-input:disabled { background: #f3f5f4; color: var(--al-muted); opacity: 1; }
+.ofs-al-foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.ofs-al-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ofs-al-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.ofs-al-check { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--al-accent); }
+
+/* An incident under its asset. */
+.ofs-al-incident { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 8px 10px; border-radius: 10px; background: #f7f9f8; }
+.ofs-al-incident.ofs-al-done { background: #eef7f2; }
+.ofs-al-incident.ofs-al-done .ofs-al-name { color: #46534f; }
+.ofs-al-incident-text { flex: 1 1 200px; min-width: 0; }
+.ofs-al-incident-actions { position: relative; display: flex; align-items: center; gap: 10px; }
+.ofs-al-menu { position: absolute; top: 100%; right: 0; z-index: 20; display: flex; flex-direction: column; min-width: 150px; margin-top: 4px; padding: 4px; border: 1px solid var(--al-line); border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(14, 24, 22, 0.18); }
+.ofs-al-menu.ofs-al-up { top: auto; bottom: 100%; margin: 0 0 4px; }
+.ofs-al-menuitem { min-height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; text-align: left; cursor: pointer; }
+.ofs-al-menuitem:hover { background: #f0f4f3; }
+
+/* The Add assets window: a sheet from the bottom on phones, a centred card on wider screens. */
+.ofs-al-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-end; justify-content: center; background: rgba(14, 24, 22, 0.4); }
+.ofs-al-sheet { width: 100%; max-width: 640px; height: 92vh; display: flex; flex-direction: column; background: #fff; border-radius: 18px 18px 0 0; box-shadow: 0 -8px 32px rgba(14, 24, 22, 0.18); }
+@media (min-width: 700px) {
+  .ofs-al-overlay { align-items: center; }
+  .ofs-al-sheet { height: min(80vh, 760px); border-radius: 18px; }
+}
+.ofs-al-busy .ofs-al-sheet { pointer-events: none; }
+.ofs-al-busy .ofs-al-pick-list { opacity: 0.6; }
+.ofs-al-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 8px 20px; }
+.ofs-al-sheet-title { font-size: 18px; font-weight: 650; }
+.ofs-al-tabs { display: flex; margin: 0 16px 10px; padding: 3px; border-radius: 12px; background: #eef2f1; }
+.ofs-al-tab { flex: 1 1 0; min-width: 0; min-height: 34px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: var(--al-muted) !important; font-weight: 600 !important; cursor: pointer; }
+.ofs-al-tab span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofs-al-tab-on { background: #fff; color: var(--al-ink) !important; box-shadow: 0 1px 3px rgba(16, 32, 28, 0.15); }
+.ofs-al-search { display: flex; align-items: center; gap: 8px; margin: 0 16px; padding: 0 12px; height: 42px; flex: none; border: 1px solid #d3dbd8; border-radius: 21px; color: var(--al-muted); }
+.ofs-al-search:focus-within { border-color: var(--al-accent); box-shadow: 0 0 0 3px var(--al-accent-soft); }
+.ofs-al-search-input, .ofs-al-search-input:focus-visible { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; color: var(--al-ink); }
+.ofs-al-tools { display: flex; justify-content: flex-end; min-height: 8px; padding: 2px 20px 0; }
+.ofs-al-overlay .ofs-al-alert { margin: 0 16px 8px; }
+.ofs-al-pick-list { flex: 1 1 auto; min-height: 90px; overflow-y: auto; padding: 4px 12px; display: flex; flex-direction: column; gap: 2px; }
+.ofs-al-pick { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; cursor: pointer; }
+.ofs-al-pick:hover { background: #f4f7f6; }
+.ofs-al-pick.ofs-al-picked { background: var(--al-accent-soft); }
+.ofs-al-pick-all { padding-bottom: 10px; border-bottom: 1px solid var(--al-line); border-radius: 0; }
+.ofs-al-pick-all .ofs-al-name { font-size: 14px; color: var(--al-muted); }
+.ofs-al-pick-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ofs-al-more { align-self: center; margin: 8px 0; }
+.ofs-al-sheet-foot { display: flex; flex-wrap: wrap; gap: 10px 12px; padding: 12px 16px 16px; border-top: 1px solid var(--al-line); }
+.ofs-al-sheet-foot .ofs-al-foot-row { flex: 1 0 100%; }
+.ofs-al-sheet-foot .ofs-al-primary { min-width: 120px; margin-left: auto; }

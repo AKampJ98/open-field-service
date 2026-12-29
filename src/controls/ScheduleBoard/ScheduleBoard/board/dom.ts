@@ -123,6 +123,7 @@ const ICONS = {
   info: "M8 2.25a5.75 5.75 0 1 0 0 11.5a5.75 5.75 0 1 0 0-11.5z M8 7.25v4 M8 4.85v.05",
   search: "M7 2.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9z M10.3 10.3 13.5 13.5",
   collapse: "M8 2.5v11 M1.75 8h4 M4 6l2 2-2 2 M14.25 8h-4 M12 6l-2 2 2 2",
+  person: "M8 2.5a2.75 2.75 0 1 0 0 5.5a2.75 2.75 0 1 0 0-5.5z M2.75 13.5c.6-2.6 2.6-4 5.25-4s4.65 1.4 5.25 4",
 } as const;
 export type IconName = keyof typeof ICONS;
 

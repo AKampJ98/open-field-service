@@ -17,6 +17,8 @@
           <cell name="ofs_duration" width="125" />
           <cell name="ofs_fromdate" width="125" />
           <cell name="ofs_todate" width="125" />
+          <cell name="ofs_assignedto" width="125" />
+          <cell name="ofs_openforpickup" width="125" />
           <cell name="ofs_territory" width="125" />
           <cell name="ofs_isprimary" width="125" />
         </row>
@@ -34,6 +36,8 @@
           <attribute name="ofs_duration" />
           <attribute name="ofs_fromdate" />
           <attribute name="ofs_todate" />
+          <attribute name="ofs_assignedto" />
+          <attribute name="ofs_openforpickup" />
           <attribute name="ofs_territory" />
           <attribute name="ofs_isprimary" />
           <order attribute="ofs_name" descending="false" />

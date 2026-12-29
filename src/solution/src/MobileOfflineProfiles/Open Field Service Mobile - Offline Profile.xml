@@ -1,31 +1,31 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <MobileOfflineProfile MobileOfflineProfileId="e6d76a34-dfec-f111-84e7-000d3a496ae5" Name="Open Field Service Mobile - Offline Profile" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <MobileOfflineProfileItems>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="62738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Bookable Resource Booking">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="24cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Bookable Resource Booking">
       <MobileOfflineProfileItemAssociations>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="980d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_bookableresourcebooking_workorder">
-          <MobileOfflineProfileItemAssociationId>{980D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{62738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="f94cbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_bookableresourcebooking_workorder">
+          <MobileOfflineProfileItemAssociationId>{F94CBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{24CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_bookableresourcebooking_workorder</Name>
           <RelationshipDisplayName>ofs_bookableresourcebooking_workorder</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="990d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_bookableresourcebooking_resourcerequirement">
-          <MobileOfflineProfileItemAssociationId>{990D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{62738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="fb4cbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_bookableresourcebooking_resourcerequirement">
+          <MobileOfflineProfileItemAssociationId>{FB4CBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{24CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_bookableresourcebooking_resourcerequirement</Name>
           <RelationshipDisplayName>ofs_bookableresourcebooking_resourcerequirement</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="9a0d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_timeentry_bookableresourcebooking">
-          <MobileOfflineProfileItemAssociationId>{9A0D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{62738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="fd4cbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_timeentry_bookableresourcebooking">
+          <MobileOfflineProfileItemAssociationId>{FD4CBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{24CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_timeentry_bookableresourcebooking</Name>
           <RelationshipDisplayName>ofs_timeentry_bookableresourcebooking</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
       </MobileOfflineProfileItemAssociations>
-      <MobileOfflineProfileItemId>{62738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{24CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Bookable Resource Booking</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -33,76 +33,83 @@
       <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
       <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
       <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
-      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_bookableresourcebooking"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;filter type="or"&gt;&lt;condition attribute="ofs_starttime" operator="today" /&gt;&lt;condition attribute="ofs_starttime" operator="next-x-days" value="7" /&gt;&lt;condition attribute="ofs_endtime" operator="today" /&gt;&lt;condition attribute="ofs_endtime" operator="next-x-days" value="7" /&gt;&lt;/filter&gt;&lt;/filter&gt;&lt;link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" link-type="any"&gt;&lt;filter type="and"&gt;&lt;condition attribute="ofs_userid" operator="eq-userid" /&gt;&lt;/filter&gt;&lt;/link-entity&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_bookableresourcebooking"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;filter type="or"&gt;&lt;condition attribute="ofs_starttime" operator="last-x-days" value="14" /&gt;&lt;condition attribute="ofs_starttime" operator="today" /&gt;&lt;condition attribute="ofs_starttime" operator="next-x-days" value="7" /&gt;&lt;condition attribute="ofs_endtime" operator="last-x-days" value="14" /&gt;&lt;condition attribute="ofs_endtime" operator="today" /&gt;&lt;condition attribute="ofs_endtime" operator="next-x-days" value="7" /&gt;&lt;/filter&gt;&lt;/filter&gt;&lt;link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" link-type="any"&gt;&lt;filter type="and"&gt;&lt;condition attribute="ofs_userid" operator="eq-userid" /&gt;&lt;/filter&gt;&lt;/link-entity&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_BookableResourceBooking</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="63738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Work Order">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="25cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Work Order">
       <MobileOfflineProfileItemAssociations>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="9b0d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorderincident_workorder">
-          <MobileOfflineProfileItemAssociationId>{9B0D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="fe4cbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorderincident_workorder">
+          <MobileOfflineProfileItemAssociationId>{FE4CBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorderincident_workorder</Name>
           <RelationshipDisplayName>ofs_workorderincident_workorder</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="9f0d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorderproduct_workorder">
-          <MobileOfflineProfileItemAssociationId>{9F0D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="ff4cbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorderproduct_workorder">
+          <MobileOfflineProfileItemAssociationId>{FF4CBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorderproduct_workorder</Name>
           <RelationshipDisplayName>ofs_workorderproduct_workorder</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="a10d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorderservice_workorder">
-          <MobileOfflineProfileItemAssociationId>{A10D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="004dbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorderservice_workorder">
+          <MobileOfflineProfileItemAssociationId>{004DBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorderservice_workorder</Name>
           <RelationshipDisplayName>ofs_workorderservice_workorder</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="a20d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorderservicetask_workorder">
-          <MobileOfflineProfileItemAssociationId>{A20D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="014dbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorderservicetask_workorder">
+          <MobileOfflineProfileItemAssociationId>{014DBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorderservicetask_workorder</Name>
           <RelationshipDisplayName>ofs_workorderservicetask_workorder</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="a50d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorder_Annotations">
-          <MobileOfflineProfileItemAssociationId>{A50D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="024dbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorder_Annotations">
+          <MobileOfflineProfileItemAssociationId>{024DBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorder_Annotations</Name>
           <RelationshipDisplayName>ofs_workorder_Annotations</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="a60d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorder_serviceaccount">
-          <MobileOfflineProfileItemAssociationId>{A60D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="9f4dbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorder_serviceaccount">
+          <MobileOfflineProfileItemAssociationId>{9F4DBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorder_serviceaccount</Name>
           <RelationshipDisplayName>ofs_workorder_serviceaccount</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="a70d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorder_reportedbycontact">
-          <MobileOfflineProfileItemAssociationId>{A70D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="db4ebad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorder_reportedbycontact">
+          <MobileOfflineProfileItemAssociationId>{DB4EBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorder_reportedbycontact</Name>
           <RelationshipDisplayName>ofs_workorder_reportedbycontact</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="a80d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorder_functionallocation">
-          <MobileOfflineProfileItemAssociationId>{A80D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="024fbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorder_functionallocation">
+          <MobileOfflineProfileItemAssociationId>{024FBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorder_functionallocation</Name>
           <RelationshipDisplayName>ofs_workorder_functionallocation</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="a90d20d5-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorder_customerasset">
-          <MobileOfflineProfileItemAssociationId>{A90D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="034fbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorder_customerasset">
+          <MobileOfflineProfileItemAssociationId>{034FBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorder_customerasset</Name>
           <RelationshipDisplayName>ofs_workorder_customerasset</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="7b8514de-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorder_servicerequest">
+          <MobileOfflineProfileItemAssociationId>{7B8514DE-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+          <Name>ofs_workorder_servicerequest</Name>
+          <RelationshipDisplayName>ofs_workorder_servicerequest</RelationshipDisplayName>
+          <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
+        </MobileOfflineProfileItemAssociation>
       </MobileOfflineProfileItemAssociations>
-      <MobileOfflineProfileItemId>{63738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{25CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Work Order</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -113,24 +120,24 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_WorkOrder</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="64738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Work Order Incident">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="26cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Work Order Incident">
       <MobileOfflineProfileItemAssociations>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="30604fdb-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorderincident_customerasset">
-          <MobileOfflineProfileItemAssociationId>{30604FDB-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{64738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="8a8514de-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorderincident_customerasset">
+          <MobileOfflineProfileItemAssociationId>{8A8514DE-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{26CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorderincident_customerasset</Name>
           <RelationshipDisplayName>ofs_workorderincident_customerasset</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="31604fdb-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorderincident_functionallocation">
-          <MobileOfflineProfileItemAssociationId>{31604FDB-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{64738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="9a8514de-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorderincident_functionallocation">
+          <MobileOfflineProfileItemAssociationId>{9A8514DE-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{26CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorderincident_functionallocation</Name>
           <RelationshipDisplayName>ofs_workorderincident_functionallocation</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
       </MobileOfflineProfileItemAssociations>
-      <MobileOfflineProfileItemId>{64738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{26CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Work Order Incident</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -141,9 +148,9 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_WorkOrderIncident</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="65738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Work Order Product">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="27cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Work Order Product">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{65738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{27CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Work Order Product</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -154,9 +161,9 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_WorkOrderProduct</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="66738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Work Order Service">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="28cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Work Order Service">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{66738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{28CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Work Order Service</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -167,17 +174,17 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_WorkOrderService</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="67738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Work Order Service Task">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="29cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Work Order Service Task">
       <MobileOfflineProfileItemAssociations>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="32604fdb-17f7-f111-a2d0-000d3a496ae5" Name="ofs_workorderservicetask_inspectionresponseid">
-          <MobileOfflineProfileItemAssociationId>{32604FDB-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{67738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="aa8514de-60fd-f111-a2d0-000d3a496ae5" Name="ofs_workorderservicetask_inspectionresponseid">
+          <MobileOfflineProfileItemAssociationId>{AA8514DE-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{29CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_workorderservicetask_inspectionresponseid</Name>
           <RelationshipDisplayName>ofs_workorderservicetask_inspectionresponseid</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
       </MobileOfflineProfileItemAssociations>
-      <MobileOfflineProfileItemId>{67738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{29CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Work Order Service Task</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -188,17 +195,17 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_WorkOrderServiceTask</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="68738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Inspection Response">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="2acb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Inspection Response">
       <MobileOfflineProfileItemAssociations>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="34604fdb-17f7-f111-a2d0-000d3a496ae5" Name="ofs_inspectionattachment_inspectionresponseid">
-          <MobileOfflineProfileItemAssociationId>{34604FDB-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{68738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="b68514de-60fd-f111-a2d0-000d3a496ae5" Name="ofs_inspectionattachment_inspectionresponseid">
+          <MobileOfflineProfileItemAssociationId>{B68514DE-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{2ACB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_inspectionattachment_inspectionresponseid</Name>
           <RelationshipDisplayName>ofs_inspectionattachment_inspectionresponseid</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
       </MobileOfflineProfileItemAssociations>
-      <MobileOfflineProfileItemId>{68738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{2ACB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Inspection Response</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -209,17 +216,17 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_InspectionResponse</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="69738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Inspection Attachment">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="2ccb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Inspection Attachment">
       <MobileOfflineProfileItemAssociations>
-        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="35604fdb-17f7-f111-a2d0-000d3a496ae5" Name="ofs_inspectionattachment_Annotations">
-          <MobileOfflineProfileItemAssociationId>{35604FDB-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
-          <MobileOfflineProfileItemId>{69738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="c88514de-60fd-f111-a2d0-000d3a496ae5" Name="ofs_inspectionattachment_Annotations">
+          <MobileOfflineProfileItemAssociationId>{C88514DE-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{2CCB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
           <Name>ofs_inspectionattachment_Annotations</Name>
           <RelationshipDisplayName>ofs_inspectionattachment_Annotations</RelationshipDisplayName>
           <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
         </MobileOfflineProfileItemAssociation>
       </MobileOfflineProfileItemAssociations>
-      <MobileOfflineProfileItemId>{69738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{2CCB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Inspection Attachment</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -230,9 +237,9 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_InspectionAttachment</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="6a738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Note">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="32cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Note">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{6A738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{32CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Note</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -243,9 +250,9 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>Annotation</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="6c738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Time Entry">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="33cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Time Entry">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{6C738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{33CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Time Entry</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -256,9 +263,9 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_TimeEntry</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="6e738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Time Off Request">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="34cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Time Off Request">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{6E738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{34CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Time Off Request</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -269,9 +276,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_timeoffrequest"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;filter type="or"&gt;&lt;condition attribute="ofs_endtime" operator="today" /&gt;&lt;condition attribute="ofs_endtime" operator="next-x-years" value="50" /&gt;&lt;/filter&gt;&lt;/filter&gt;&lt;link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" link-type="any"&gt;&lt;filter type="and"&gt;&lt;condition attribute="ofs_userid" operator="eq-userid" /&gt;&lt;/filter&gt;&lt;/link-entity&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_TimeOffRequest</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="6f738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Account">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="35cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Account">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{6F738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{35CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Account</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -282,9 +289,9 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>Account</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="70738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Contact">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="36cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Contact">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{70738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{36CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Contact</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -295,9 +302,9 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>Contact</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="71738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Functional Location">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="38cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Functional Location">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{71738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{38CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Functional Location</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -308,9 +315,9 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_FunctionalLocation</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="72738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Customer Asset">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="3acb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Customer Asset">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{72738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{3ACB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Customer Asset</Name>
       <RecordDistributionCriteria>0</RecordDistributionCriteria>
@@ -321,9 +328,9 @@
       <ProfileItemEntityFilter></ProfileItemEntityFilter>
       <EntitySchemaName>ofs_CustomerAsset</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="73738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Bookable Resource">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="3bcb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Bookable Resource">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{73738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{3BCB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Bookable Resource</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -334,22 +341,56 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_bookableresource"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;condition attribute="ofs_userid" operator="eq-userid" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_BookableResource</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="74738fc8-17f7-f111-a2d0-000d3a496ae5" Name="Resource Requirement">
-      <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{74738FC8-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="3ccb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Resource Requirement">
+      <MobileOfflineProfileItemAssociations>
+        <MobileOfflineProfileItemAssociation MobileOfflineProfileItemAssociationId="fc4cbad7-60fd-f111-a2d0-000d3a496ae5" Name="ofs_resourcerequirement_workorder">
+          <MobileOfflineProfileItemAssociationId>{FC4CBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemAssociationId>
+          <MobileOfflineProfileItemId>{3CCB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+          <Name>ofs_resourcerequirement_workorder</Name>
+          <RelationshipDisplayName>ofs_resourcerequirement_workorder</RelationshipDisplayName>
+          <ProfileItemAssociationEntityFilter></ProfileItemAssociationEntityFilter>
+        </MobileOfflineProfileItemAssociation>
+      </MobileOfflineProfileItemAssociations>
+      <MobileOfflineProfileItemId>{3CCB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Resource Requirement</Name>
-      <RecordDistributionCriteria>0</RecordDistributionCriteria>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
       <RecordsOwnedByMe>0</RecordsOwnedByMe>
       <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
       <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
       <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
-      <ProfileItemEntityFilter></ProfileItemEntityFilter>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_resourcerequirement"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_assignedto" link-type="any"&gt;&lt;filter type="and"&gt;&lt;condition attribute="ofs_userid" operator="eq-userid" /&gt;&lt;/filter&gt;&lt;/link-entity&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_ResourceRequirement</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="ca78cfce-17f7-f111-a2d0-000d3a496ae5" Name="Booking Status">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="3dcb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Work Hour Assignment">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{CA78CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{3DCB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Work Hour Assignment</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_workhourassignment"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" link-type="any"&gt;&lt;filter type="and"&gt;&lt;condition attribute="ofs_userid" operator="eq-userid" /&gt;&lt;/filter&gt;&lt;/link-entity&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_WorkHourAssignment</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="3ecb99cb-60fd-f111-a2d0-000d3a496ae5" Name="User">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{3ECB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>User</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="systemuser"&gt;&lt;filter type="and"&gt;&lt;condition attribute="systemuserid" operator="eq-userid" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>SystemUser</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="3fcb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Booking Status">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{3FCB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Booking Status</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -360,9 +401,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_bookingstatus"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_BookingStatus</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="cc78cfce-17f7-f111-a2d0-000d3a496ae5" Name="Booking Setup Metadata">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="40cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Booking Setup Metadata">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{CC78CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{40CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Booking Setup Metadata</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -373,9 +414,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_bookingsetupmetadata"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_BookingSetupMetadata</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="ce78cfce-17f7-f111-a2d0-000d3a496ae5" Name="Priority">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="41cb99cb-60fd-f111-a2d0-000d3a496ae5" Name="Priority">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{CE78CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{41CB99CB-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Priority</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -386,9 +427,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_priority"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_Priority</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="cf78cfce-17f7-f111-a2d0-000d3a496ae5" Name="Work Order Type">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1113a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Work Order Type">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{CF78CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1113A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Work Order Type</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -399,9 +440,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_workordertype"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_WorkOrderType</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="d078cfce-17f7-f111-a2d0-000d3a496ae5" Name="Work Order Substatus">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1213a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Work Order Substatus">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{D078CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1213A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Work Order Substatus</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -412,9 +453,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_workordersubstatus"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_WorkOrderSubstatus</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="d678cfce-17f7-f111-a2d0-000d3a496ae5" Name="Incident Type">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1313a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Incident Type">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{D678CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1313A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Incident Type</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -425,9 +466,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_incidenttype"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_IncidentType</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="df78cfce-17f7-f111-a2d0-000d3a496ae5" Name="Incident Type Product">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1413a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Incident Type Product">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{DF78CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1413A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Incident Type Product</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -438,9 +479,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_incidenttypeproduct"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_IncidentTypeProduct</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="e878cfce-17f7-f111-a2d0-000d3a496ae5" Name="Incident Type Service">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1513a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Incident Type Service">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{E878CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1513A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Incident Type Service</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -451,9 +492,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_incidenttypeservice"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_IncidentTypeService</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="f078cfce-17f7-f111-a2d0-000d3a496ae5" Name="Incident Type Service Task">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1613a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Incident Type Service Task">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{F078CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1613A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Incident Type Service Task</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -464,9 +505,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_incidenttypeservicetask"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_IncidentTypeServiceTask</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="f178cfce-17f7-f111-a2d0-000d3a496ae5" Name="Service Task Type">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1713a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Service Task Type">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{F178CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1713A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Service Task Type</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -477,9 +518,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_servicetasktype"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_ServiceTaskType</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="f278cfce-17f7-f111-a2d0-000d3a496ae5" Name="Product">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1813a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Product">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{F278CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1813A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Product</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -490,9 +531,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_product"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_Product</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="f378cfce-17f7-f111-a2d0-000d3a496ae5" Name="Unit">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1913a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Unit">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{F378CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1913A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Unit</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -503,9 +544,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_uom"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_uom</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="f678cfce-17f7-f111-a2d0-000d3a496ae5" Name="Unit Group">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1a13a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Unit Group">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{F678CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1A13A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Unit Group</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -516,9 +557,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_uomschedule"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_uomschedule</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="f778cfce-17f7-f111-a2d0-000d3a496ae5" Name="Warehouse">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1b13a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Warehouse">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{F778CFCE-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1B13A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Warehouse</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -529,9 +570,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_warehouse"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_Warehouse</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="960d20d5-17f7-f111-a2d0-000d3a496ae5" Name="Inspection Template">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1c13a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Inspection Template">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{960D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1C13A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Inspection Template</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -542,9 +583,9 @@
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_inspection"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_inspection</EntitySchemaName>
     </MobileOfflineProfileItem>
-    <MobileOfflineProfileItem MobileOfflineProfileItemId="970d20d5-17f7-f111-a2d0-000d3a496ae5" Name="Inspection Template Version">
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1d13a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Inspection Template Version">
       <MobileOfflineProfileItemAssociations />
-      <MobileOfflineProfileItemId>{970D20D5-17F7-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <MobileOfflineProfileItemId>{1D13A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
       <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
       <Name>Inspection Template Version</Name>
       <RecordDistributionCriteria>3</RecordDistributionCriteria>
@@ -554,6 +595,123 @@
       <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
       <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_inspectiondefinition"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
       <EntitySchemaName>ofs_inspectiondefinition</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1e13a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Work Hour Template">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{1E13A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Work Hour Template</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_workhourtemplate"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_WorkHourTemplate</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="1f13a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Calendar Rule">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{1F13A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Calendar Rule</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_calendarrule"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_CalendarRule</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="2013a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Business Closure">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{2013A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Business Closure</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_businessclosure"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_BusinessClosure</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="2113a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Requirement Status">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{2113A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Requirement Status</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_requirementstatus"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_RequirementStatus</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="2213a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Field Service Setting">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{2213A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Field Service Setting</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_fieldservicesetting"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_fieldservicesetting</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="2313a3d1-60fd-f111-a2d0-000d3a496ae5" Name="Organizational Unit">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{2313A3D1-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Organizational Unit</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_organizationalunit"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_OrganizationalUnit</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="f44cbad7-60fd-f111-a2d0-000d3a496ae5" Name="Knowledge Article">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{F44CBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Knowledge Article</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_knowledgearticle"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_KnowledgeArticle</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="f74cbad7-60fd-f111-a2d0-000d3a496ae5" Name="Case Category">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{F74CBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Case Category</Name>
+      <RecordDistributionCriteria>3</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter>&lt;fetch version="1.0" mapping="logical"&gt;&lt;entity name="ofs_casecategory"&gt;&lt;filter type="and"&gt;&lt;condition attribute="statecode" operator="eq" value="0" /&gt;&lt;/filter&gt;&lt;/entity&gt;&lt;/fetch&gt;</ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_CaseCategory</EntitySchemaName>
+    </MobileOfflineProfileItem>
+    <MobileOfflineProfileItem MobileOfflineProfileItemId="f84cbad7-60fd-f111-a2d0-000d3a496ae5" Name="Case">
+      <MobileOfflineProfileItemAssociations />
+      <MobileOfflineProfileItemId>{F84CBAD7-60FD-F111-A2D0-000D3A496AE5}</MobileOfflineProfileItemId>
+      <RegardingObjectId>{E6D76A34-DFEC-F111-84E7-000D3A496AE5}</RegardingObjectId>
+      <Name>Case</Name>
+      <RecordDistributionCriteria>0</RecordDistributionCriteria>
+      <RecordsOwnedByMe>0</RecordsOwnedByMe>
+      <RecordsOwnedByMyTeam>0</RecordsOwnedByMyTeam>
+      <RecordsOwnedByMyBusinessUnit>0</RecordsOwnedByMyBusinessUnit>
+      <SyncIntervalInMinutes>5</SyncIntervalInMinutes>
+      <ProfileItemEntityFilter></ProfileItemEntityFilter>
+      <EntitySchemaName>ofs_Case</EntitySchemaName>
     </MobileOfflineProfileItem>
   </MobileOfflineProfileItems>
   <MobileOfflineProfileId>{e6d76a34-dfec-f111-84e7-000d3a496ae5}</MobileOfflineProfileId>

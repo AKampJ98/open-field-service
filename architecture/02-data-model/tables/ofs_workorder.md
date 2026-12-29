@@ -37,6 +37,7 @@ Requiredness describes the proposed business rules across all entry points. Unde
 | Primary Incident Estimated Duration | ofs_primaryincidentestimatedduration | Whole number, minutes | Optional | From incident type | — | msdyn_primaryincidentestimatedduration | Map | Can inform the primary requirement's duration. |
 | Primary Incident Customer Asset | ofs_customerasset | Lookup | Optional | None | ofs_customerasset | msdyn_customerasset | Map asset first | The primary incident's asset. Further assets sit on work order incidents (D11). The lookup shows the service account's assets through standard lookup filtering (BL12). |
 | Agreement | ofs_agreement | Lookup | Optional | Set when the work order is generated from an agreement (BL16.9) | ofs_agreement | msdyn_agreement | Map agreement first | The agreement the work order came from (D41). Read-only on the form. |
+| Case | ofs_servicerequest | Lookup | Optional | Set when the work order is made from a case (BL22.4) | ofs_case | msdyn_servicerequest | Map case first | The case the work order came from (D53). Hidden on the form while empty (BL22.7); technicians read the case from it. Deleting the case clears it. |
 | Service Territory | ofs_serviceterritory | Lookup | Optional | From the address's postal code, otherwise the service account (BL18.2) | territory | msdyn_serviceterritory | Map territory first | Copied to the requirement (BL18.3). |
 | Priority | ofs_priority | Lookup | Optional | None | ofs_priority | msdyn_priority | Map priority first | Proposed: copied to the primary requirement. |
 | System Status | ofs_systemstatus | Choice | Yes | Unscheduled | — | msdyn_systemstatus | Map by label | Operational stage, independent of row activation. |
@@ -55,6 +56,8 @@ Field Service columns not included: msdyn_instructions, msdyn_pricelist, msdyn_t
 ## C. Relationships
 
 Each order references one required work order type, one owner and zero or one service account according to the type. Functional location, reported-by contact, primary incident type and primary incident customer asset each have zero or one reference per order. Restrict deletion of referenced business records and use deactivation where appropriate. Resolve ownership explicitly when a person leaves the organization.
+
+A work order made from a [case](ofs_case.md) keeps it in Case, and the case's ticked [case assets](ofs_caseasset.md) become its incidents (D53, [BL22](../../03-business-logic/bl22-cases.md)).
 
 A work order can have its own [preferred resources](ofs_requirementresourcepreference.md) (D45, [BL19](../../03-business-logic/bl19-preferred-resources.md)), shown as a subgrid; its customer's preferred resources count too.
 

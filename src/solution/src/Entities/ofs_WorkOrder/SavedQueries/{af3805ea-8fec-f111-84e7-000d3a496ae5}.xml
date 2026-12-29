@@ -34,6 +34,15 @@
             <condition attribute="statecode" operator="eq" value="0" />
             <condition attribute="ofs_systemstatus" operator="eq" value="583120000" />
           </filter>
+          <link-entity name="ofs_resourcerequirement" from="ofs_workorder" to="ofs_workorderid" link-type="not any" alias="taken">
+            <filter type="and">
+              <condition attribute="statecode" operator="eq" value="0" />
+              <filter type="or">
+                <condition attribute="ofs_assignedto" operator="not-null" />
+                <condition attribute="ofs_openforpickup" operator="eq" value="1" />
+              </filter>
+            </filter>
+          </link-entity>
           <order attribute="createdon" descending="true" />
         </entity>
       </fetch>
@@ -43,7 +52,7 @@
       <LocalizedName description="Unscheduled Work Orders" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="Active work orders with System Status Unscheduled." languagecode="1033" />
+      <Description description="Active work orders with System Status Unscheduled, except those whose job is assigned to a technician or open for pickup (BL21.9)." languagecode="1033" />
     </Descriptions>
   </savedquery>
 </savedqueries>

@@ -90,6 +90,14 @@
                       </cell>
                     </row>
                     <row>
+                      <cell id="{c6696d6b-3703-5b54-b861-56f8d8583384}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Case" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_servicerequest" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_servicerequest" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{761b2009-4a92-4ce1-91ac-7f5c209bd558}" showlabel="true" locklevel="0" colspan="2">
                         <labels>
                           <label description="Work Order Summary" languagecode="1033" />
@@ -134,6 +142,31 @@
                         <control id="ofs_primaryincidentdescription" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="ofs_primaryincidentdescription" disabled="false" />
                       </cell>
                     </row>
+                  </rows>
+                </section>
+                <section name="section_knowledge_articles" showlabel="false" showbar="false" locklevel="0" id="{41e993b5-316a-5552-b8b5-8c4aa83bcb45}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Knowledge Articles" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{c07c5dc9-39f4-535f-836b-48a9da38dadb}" showlabel="false" rowspan="6" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Knowledge Articles" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_primaryincidenttype_knowledgearticles" classid="{5C5600E0-1D6E-4205-A272-BE80DA87FD42}" datafieldname="ofs_primaryincidenttype" disabled="false" uniqueid="{50e223c1-25e5-55e2-bd11-bc625f3c30b8}">
+                          <parameters>
+                            <QuickForms>&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_incidenttype"&gt;8d39e404-60fd-f111-a2d0-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;</QuickForms>
+                            <ControlMode>Edit</ControlMode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
                   </rows>
                 </section>
                 <section name="section_timeline" showlabel="false" showbar="false" locklevel="0" id="{56c57b8d-b881-4bef-b0e7-af98c63551ac}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
@@ -271,7 +304,7 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{676fb023-afca-4732-93e6-4400b5af63d9}" showlabel="true" rowspan="8" auto="false" locklevel="0">
+                      <cell id="{676fb023-afca-4732-93e6-4400b5af63d9}" showlabel="false" rowspan="14" auto="false" locklevel="0">
                         <labels>
                           <label description="Work Order Incidents" languagecode="1033" />
                         </labels>
@@ -295,6 +328,12 @@
                         </control>
                       </cell>
                     </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
                     <row />
                     <row />
                     <row />
@@ -454,6 +493,41 @@
           <columns>
             <column width="100%">
               <sections>
+                <section name="section_requirements" showlabel="false" showbar="false" locklevel="0" id="{91014b1e-7a2b-5fc6-bbac-1026d6200dae}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Requirements" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{26e3804e-c556-5aaa-a3f6-aedb9e60c2e8}" showlabel="true" rowspan="4" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Requirements" languagecode="1033" />
+                        </labels>
+                        <control id="grid_resourcerequirement_workorder" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{b02168c4-fd5a-5661-ab7e-f309e483f30d}">
+                          <parameters>
+                            <ViewId>{284d5553-ec3b-4eb2-a0cc-2e64cc706202}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_resourcerequirement_workorder</RelationshipName>
+                            <TargetEntityType>ofs_resourcerequirement</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
                 <section name="section_bookings" showlabel="false" showbar="false" locklevel="0" id="{a992ba76-0711-4913-8eae-1305050f9d2c}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
                   <labels>
                     <label description="Bookings" languagecode="1033" />
@@ -681,6 +755,49 @@
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{bff2b5f8-ba74-4e88-a168-f3cc61089d51}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.AssetList">
+            <parameters>
+              <data-set name="items">
+                <ViewId>{9d8fc4e5-24ad-4118-bae2-502cdac0747b}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderincident_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderincident</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">incidents</kind>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.AssetList">
+            <parameters>
+              <data-set name="items">
+                <ViewId>{9d8fc4e5-24ad-4118-bae2-502cdac0747b}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderincident_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderincident</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">incidents</kind>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.AssetList">
+            <parameters>
+              <data-set name="items">
+                <ViewId>{9d8fc4e5-24ad-4118-bae2-502cdac0747b}</ViewId>
+                <IsUserView>false</IsUserView>
+                <RelationshipName>ofs_workorderincident_workorder</RelationshipName>
+                <TargetEntityType>ofs_workorderincident</TargetEntityType>
+                <FilteredViewIds />
+                <EnableViewPicker>false</EnableViewPicker>
+              </data-set>
+              <kind static="true" type="Enum">incidents</kind>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

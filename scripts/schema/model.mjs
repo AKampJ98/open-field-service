@@ -47,6 +47,7 @@ export const RECOMMENDED = { required: "recommended" };
 export const table = (def) => ({
   ownership: "user",
   notes: false,
+  activities: false, // D53: activities (email, phone calls, tasks) can be regarding the table; can't be switched off again
   audit: false,
   primary: { name: "ofs_name", display: "Name", maxLength: 100, required: "required" },
   columns: [],

@@ -48,6 +48,22 @@ namespace OpenFieldService.Plugins.Common
             public const int Canceled = Prefix + 2;
         }
 
+        /// <summary>Booking · Planned By (D52, BL21.8).</summary>
+        public static class PlannedBy
+        {
+            public const int Office = Prefix;
+            public const int Technician = Prefix + 1;
+            public const int Agreement = Prefix + 2;
+        }
+
+        /// <summary>Bookable Resource · Start Location (BL21.11).</summary>
+        public static class ResourceLocation
+        {
+            public const int ResourceAddress = Prefix;
+            public const int OrganizationalUnitAddress = Prefix + 1;
+            public const int LocationAgnostic = Prefix + 2;
+        }
+
         public static class WorkLocation
         {
             public const int Onsite = Prefix;
@@ -85,6 +101,37 @@ namespace OpenFieldService.Plugins.Common
             public const int New = 1;
             public const int Transferred = 2;
             public const int Canceled = Prefix;
+        }
+
+        /// <summary>Case · Origin (D53).</summary>
+        public static class CaseOrigin
+        {
+            public const int Phone = Prefix;
+            public const int Email = Prefix + 1;
+            public const int Web = Prefix + 2;
+        }
+
+        /// <summary>
+        /// Case status reasons (D53). The first of each state took the platform's value (1 Active, 2 Inactive);
+        /// the others came from the prefix in the order they were added.
+        /// </summary>
+        public static class CaseStatusReason
+        {
+            public const int InProgress = 1;
+            public const int OnHold = Prefix;
+            public const int WaitingForDetails = Prefix + 1;
+            public const int Researching = Prefix + 2;
+            public const int ProblemSolved = 2;
+            public const int InformationProvided = Prefix + 3;
+            public const int Canceled = Prefix + 4;
+        }
+
+        /// <summary>Queue · Reply to Closed Case (D53, BL22.15).</summary>
+        public static class ReplyToClosedCase
+        {
+            public const int KeepOnClosedCase = Prefix;
+            public const int ReopenCase = Prefix + 1;
+            public const int CreateNewCase = Prefix + 2;
         }
 
         /// <summary>Bookable Resource · Resource Type (D07, D46): labels in order, values from the prefix.</summary>

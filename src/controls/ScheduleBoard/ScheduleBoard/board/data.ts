@@ -4,11 +4,19 @@
 import type { Host, Row } from "./host";
 import type { Membership } from "../../../shared/crews";
 import { LEADER } from "../../../shared/crews";
-import type { Assignment, Closure, DateKey, Interval, ResourceData, Template, TimeOff } from "../../../shared/availability";
+import type { DateKey, Interval, ResourceData } from "../../../shared/availability";
+import { loadAvailability } from "../../../shared/workhours";
 import {
   bookingFetch, cardColumns, cardValue, requirementFetch, resourceFetch, PRIORITY_ALIAS,
   type BoardBooking, type BoardRequirement, type BoardResource, type BookingStatus, type Preference, type QuickFilters,
 } from "../../../shared/board";
+import { pointOf, savedDrive, travelSettings, TRAVEL_SETTING_COLUMNS, type Point, type TravelSettings } from "../../../shared/planning";
+
+/** Where a resource starts and ends its day (D52, BL21.11): a place, unknown (null), or "none" for Location Agnostic. */
+export interface ResourcePlaces { start: Point | null | "none"; end: Point | null | "none" }
+/** Start Location and End Location choices, as in Field Service. */
+const LOCATION = { ResourceAddress: 583120000, OrganizationalUnitAddress: 583120001, LocationAgnostic: 583120002 };
+const PREFERENCE_RESTRICTED = 583120001;
 
 const PREFIX = 583120000;
 const FMT = "@OData.Community.Display.V1.FormattedValue";
@@ -155,6 +163,7 @@ export class BoardData {
           start: Date.parse(String(r.ofs_starttime)), end: Date.parse(String(r.ofs_endtime)),
           duration: Number(r.ofs_duration) || 0, statusId: guid(r._ofs_bookingstatus_value),
           priorityColor: (r[`${PRIORITY_ALIAS}.ofs_prioritycolor`] as string) || null, crewId: guid(r._ofs_crew_value), fields,
+          plannedBy: (r.ofs_plannedby as number) ?? null, drive: savedDrive(r),
         });
       }
     }
@@ -164,62 +173,8 @@ export class BoardData {
   // ---------- Availability (BL13) ----------
 
   /** Work hours, closures and time off of resources around a range; bookings are added by the board. */
-  async availability(resources: { id: string; timeZoneCode: number | null }[], range: Interval): Promise<Map<string, ResourceData>> {
-    const out = new Map<string, ResourceData>();
-    if (!resources.length) return out;
-    const ids = resources.map((r) => r.id);
-    const from = new Date(range.start - 2 * 86400000).toISOString().slice(0, 10);
-    const to = new Date(range.end + 2 * 86400000).toISOString().slice(0, 10);
-    const between = `ofs_endtime gt ${from}T00:00:00Z and ofs_starttime lt ${to}T00:00:00Z`;
-    const assignments: (Assignment & { resourceId: string })[] = [];
-    const timeOff: (TimeOff & { resourceId: string })[] = [];
-    for (const part of chunks(ids)) {
-      const [a, o] = await Promise.all([
-        this.host.query("ofs_workhourassignment", `?$select=_ofs_resource_value,_ofs_workhourtemplate_value,ofs_startdate,ofs_enddate,createdon&$filter=statecode eq 0 and (${anyOf("_ofs_resource_value", part)})`),
-        this.host.query("ofs_timeoffrequest", `?$select=_ofs_resource_value,ofs_name,ofs_starttime,ofs_endtime&$filter=statecode eq 0 and ${between} and (${anyOf("_ofs_resource_value", part)})`),
-      ]);
-      for (const r of a) {
-        if (!r._ofs_workhourtemplate_value || !r.ofs_startdate) continue;
-        assignments.push({ resourceId: guid(r._ofs_resource_value)!, templateId: guid(r._ofs_workhourtemplate_value)!, startDate: isoDate(r.ofs_startdate)!, endDate: isoDate(r.ofs_enddate), createdOn: str(r.createdon) });
-      }
-      for (const r of o) {
-        if (!r.ofs_starttime || !r.ofs_endtime) continue;
-        timeOff.push({ resourceId: guid(r._ofs_resource_value)!, name: str(r.ofs_name) || "Time off", start: str(r.ofs_starttime).slice(0, 16), end: str(r.ofs_endtime).slice(0, 16) });
-      }
-    }
-    const templates = new Map<string, Template>();
-    const templateIds = [...new Set(assignments.map((a) => a.templateId))];
-    for (const part of chunks(templateIds)) {
-      const [t, rules] = await Promise.all([
-        this.host.query("ofs_workhourtemplate", `?$select=ofs_name,ofs_repeateverydays,ofs_cyclestart,_ofs_businessclosurecalendar_value&$filter=${anyOf("ofs_workhourtemplateid", part)}`),
-        this.host.query("ofs_calendarrule", `?$select=_ofs_workhourtemplate_value,ofs_startday,ofs_endday,ofs_starttime,ofs_endtime&$filter=statecode eq 0 and (${anyOf("_ofs_workhourtemplate_value", part)})`),
-      ]);
-      for (const r of t) {
-        const cycleStart = isoDate(r.ofs_cyclestart);
-        templates.set(guid(r.ofs_workhourtemplateid)!, { id: guid(r.ofs_workhourtemplateid)!, name: str(r.ofs_name), repeatEveryDays: Number(r.ofs_repeateverydays) || 7,
-          cycleStart: cycleStart ?? "1970-01-05", closureCalendarId: guid(r._ofs_businessclosurecalendar_value), rules: [] });
-        if (!cycleStart) templates.get(guid(r.ofs_workhourtemplateid)!)!.rules = []; // no Cycle Start: no days can be worked out
-      }
-      for (const r of rules) {
-        const tpl = templates.get(guid(r._ofs_workhourtemplate_value)!);
-        if (!tpl || r.ofs_startday == null || r.ofs_starttime == null || r.ofs_endtime == null || tpl.cycleStart === "1970-01-05") continue;
-        tpl.rules.push({ startDay: Number(r.ofs_startday), endDay: r.ofs_endday == null ? null : Number(r.ofs_endday), startMinutes: Number(r.ofs_starttime) - PREFIX, endMinutes: Number(r.ofs_endtime) - PREFIX });
-      }
-    }
-    const closures: Closure[] = [];
-    const calendars = [...new Set([...templates.values()].map((t) => t.closureCalendarId).filter((x): x is string => !!x))];
-    for (const part of chunks(calendars)) {
-      const rows = await this.host.query("ofs_businessclosure", `?$select=_ofs_businessclosurecalendar_value,ofs_name,ofs_starttime,ofs_endtime&$filter=statecode eq 0 and ${between} and (${anyOf("_ofs_businessclosurecalendar_value", part)})`);
-      for (const r of rows) if (r.ofs_starttime && r.ofs_endtime) closures.push({ calendarId: guid(r._ofs_businessclosurecalendar_value)!, name: str(r.ofs_name) || "Closed", start: str(r.ofs_starttime).slice(0, 16), end: str(r.ofs_endtime).slice(0, 16) });
-    }
-    for (const r of resources) {
-      out.set(r.id, {
-        timeZoneCode: r.timeZoneCode ?? -1,
-        assignments: assignments.filter((a) => a.resourceId === r.id),
-        templates, closures, timeOff: timeOff.filter((t) => t.resourceId === r.id), bookings: [],
-      });
-    }
-    return out;
+  availability(resources: { id: string; timeZoneCode: number | null }[], range: Interval): Promise<Map<string, ResourceData>> {
+    return loadAvailability((entity, options) => this.host.query(entity, options), resources, range);
   }
 
   // ---------- Requirements (BL15.4, BL04.9) ----------
@@ -245,6 +200,9 @@ export class BoardData {
         priorityName: fmt(r, "_ofs_priority_value"), priorityColor: (r["ofs_boardpr.ofs_prioritycolor"] as string) || null,
         createdOn: r.createdon ? Date.parse(String(r.createdon)) : null,
         accountId: guid(r["ofs_boardwo.ofs_serviceaccount"]), territoryId: guid(r._ofs_territory_value), territoryName: fmt(r, "_ofs_territory_value"),
+        assignedToId: guid(r._ofs_assignedto_value), assignedToName: fmt(r, "_ofs_assignedto_value"), openForPickup: r.ofs_openforpickup === true,
+        priorityValue: typeof r["ofs_boardpr.ofs_priorityvalue"] === "number" ? (r["ofs_boardpr.ofs_priorityvalue"] as number) : null,
+        lat: (r["ofs_boardwo.ofs_latitude"] as number) ?? null, lon: (r["ofs_boardwo.ofs_longitude"] as number) ?? null,
       });
     }
     return out;
@@ -266,6 +224,7 @@ export class BoardData {
     return [...seen].map(([id, name]) => ({ id, name }));
   }
 
+
   // ---------- Territories (BL18) and preferred resources (BL19) ----------
 
   async territories(): Promise<NamedId[]> {
@@ -284,15 +243,118 @@ export class BoardData {
     const out = new Map<string, Preference>();
     const parts = [workOrderId ? `_ofs_workorder_value eq ${workOrderId}` : "", accountId ? `_ofs_account_value eq ${accountId}` : ""].filter(Boolean);
     if (!parts.length) return out;
-    const rows = await this.host.query("ofs_requirementresourcepreference", `?$select=_ofs_bookableresource_value,_ofs_workorder_value,_ofs_account_value&$filter=statecode eq 0 and (${parts.join(" or ")})`);
+    const rows = await this.host.query("ofs_requirementresourcepreference", `?$select=_ofs_bookableresource_value,_ofs_workorder_value,_ofs_account_value,ofs_preferencetype&$filter=statecode eq 0 and (${parts.join(" or ")})`);
     for (const r of rows) {
       const id = guid(r._ofs_bookableresource_value);
-      if (!id) continue;
+      if (!id || r.ofs_preferencetype === PREFERENCE_RESTRICTED) continue; // D52: Restricted is no heart
       const kind: Preference = workOrderId && guid(r._ofs_workorder_value) === guid(workOrderId) ? "job" : "customer";
       const had = out.get(id);
       out.set(id, had && had !== kind ? "both" : kind);
     }
     return out;
+  }
+
+  /** D52, BL21.5: resources Restricted on any of some work orders or customers, by work order or account id. */
+  async restricted(workOrderIds: string[], accountIds: string[]): Promise<{ resourceId: string; workOrderId: string | null; accountId: string | null }[]> {
+    const out: { resourceId: string; workOrderId: string | null; accountId: string | null }[] = [];
+    const ids = [...workOrderIds.map((id) => `_ofs_workorder_value eq ${id}`), ...accountIds.map((id) => `_ofs_account_value eq ${id}`)];
+    for (const part of chunks(ids)) {
+      const rows = await this.host.query("ofs_requirementresourcepreference", `?$select=_ofs_bookableresource_value,_ofs_workorder_value,_ofs_account_value&$filter=statecode eq 0 and ofs_preferencetype eq ${PREFERENCE_RESTRICTED} and (${part.join(" or ")})`);
+      for (const r of rows) if (r._ofs_bookableresource_value) out.push({ resourceId: guid(r._ofs_bookableresource_value)!, workOrderId: guid(r._ofs_workorder_value), accountId: guid(r._ofs_account_value) });
+    }
+    return out;
+  }
+
+  // ---------- Flexible planning (D52, BL21) ----------
+
+  /**
+   * Calculate Travel and the estimate's numbers from Field Service Settings, and whether jobs can be assigned or
+   * opened for pickup (BL21.14); the defaults without the row: no travel, no assigned jobs.
+   */
+  async planningSettings(): Promise<{ travel: TravelSettings; assignedJobs: boolean }> {
+    const rows = await this.host.query("ofs_fieldservicesetting", `?$select=${[...TRAVEL_SETTING_COLUMNS, "ofs_assignedjobsandpickup"].join(",")}&$filter=statecode eq 0&$orderby=createdon asc&$top=1`)
+      .catch(() => this.host.query("ofs_fieldservicesetting", `?$select=${TRAVEL_SETTING_COLUMNS.join(",")}&$filter=statecode eq 0&$orderby=createdon asc&$top=1`))
+      .catch(() => [] as Row[]);
+    return { travel: travelSettings(rows[0] ?? null), assignedJobs: rows[0]?.ofs_assignedjobsandpickup === true };
+  }
+
+  /** BL21.9: active jobs due on or before a day, whoever has them: the office, a technician or nobody (open for pickup). */
+  async jobsDue(until: DateKey): Promise<BoardRequirement[]> {
+    const fetch = `<fetch><entity name="ofs_resourcerequirement"><filter><condition attribute="statecode" operator="eq" value="0" />`
+      + `<condition attribute="ofs_todate" operator="on-or-before" value="${until}" /></filter>`
+      + `<link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="ofs_boardrs"><filter><condition attribute="ofs_status" operator="eq" value="${PREFIX}" /></filter></link-entity></entity></fetch>`;
+    return this.requirements({ fetchXml: fetch } as ViewInfo, "");
+  }
+
+  /** The active requirements assigned to some resources, as the requirement pane reads them. */
+  async assignedJobs(resourceIds: string[]): Promise<BoardRequirement[]> {
+    const out: BoardRequirement[] = [];
+    for (const part of chunks(resourceIds, 50)) {
+      const fetch = `<fetch><entity name="ofs_resourcerequirement"><filter><condition attribute="statecode" operator="eq" value="0" /><condition attribute="ofs_assignedto" operator="in">${part.map((id) => `<value>${id}</value>`).join("")}</condition></filter>`
+        + `<link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="ofs_boardrs"><filter><condition attribute="ofs_status" operator="eq" value="${PREFIX}" /></filter></link-entity></entity></fetch>`;
+      out.push(...await this.requirements({ fetchXml: fetch } as ViewInfo, ""));
+    }
+    return out;
+  }
+
+  /** Latitude and longitude of work orders (BL21.11). */
+  async workOrderPlaces(ids: string[]): Promise<Map<string, Point | null>> {
+    const out = new Map<string, Point | null>();
+    for (const part of chunks(ids)) {
+      const rows = await this.host.query("ofs_workorder", `?$select=ofs_latitude,ofs_longitude&$filter=${anyOf("ofs_workorderid", part)}`);
+      for (const r of rows) out.set(guid(r.ofs_workorderid)!, pointOf(r.ofs_latitude, r.ofs_longitude));
+    }
+    return out;
+  }
+
+  /**
+   * BL21.11: where resources start and end their day. Resource Address is the user's, contact's or account's
+   * address (whichever the resource has); Organizational Unit Address its unit's; Location Agnostic none.
+   */
+  async resourcePlaces(ids: string[]): Promise<Map<string, ResourcePlaces>> {
+    const out = new Map<string, ResourcePlaces>();
+    const res: Row[] = [];
+    for (const part of chunks(ids)) res.push(...await this.host.query("ofs_bookableresource",
+      `?$select=ofs_startlocation,ofs_endlocation,_ofs_organizationalunit_value,_ofs_userid_value,_ofs_contactid_value,_ofs_accountid_value&$filter=${anyOf("ofs_bookableresourceid", part)}`));
+    const read = async (table: string, idColumn: string, lat: string, lon: string, wanted: string[]) => {
+      const m = new Map<string, Point | null>();
+      for (const part of chunks([...new Set(wanted)])) {
+        const rows = await this.host.query(table, `?$select=${lat},${lon}&$filter=${anyOf(idColumn, part)}`).catch(() => [] as Row[]);
+        for (const r of rows) m.set(guid(r[idColumn])!, pointOf(r[lat], r[lon]));
+      }
+      return m;
+    };
+    const ids_ = (col: string) => res.map((r) => guid(r[col])).filter((x): x is string => !!x);
+    const [units, users, contacts, accounts] = await Promise.all([
+      read("ofs_organizationalunit", "ofs_organizationalunitid", "ofs_latitude", "ofs_longitude", ids_("_ofs_organizationalunit_value")),
+      read("systemuser", "systemuserid", "address1_latitude", "address1_longitude", ids_("_ofs_userid_value")),
+      read("contact", "contactid", "address1_latitude", "address1_longitude", ids_("_ofs_contactid_value")),
+      read("account", "accountid", "address1_latitude", "address1_longitude", ids_("_ofs_accountid_value")),
+    ]);
+    for (const r of res) {
+      const own = (guid(r._ofs_userid_value) && users.get(guid(r._ofs_userid_value)!)) || (guid(r._ofs_contactid_value) && contacts.get(guid(r._ofs_contactid_value)!))
+        || (guid(r._ofs_accountid_value) && accounts.get(guid(r._ofs_accountid_value)!)) || null;
+      const unit = guid(r._ofs_organizationalunit_value) ? units.get(guid(r._ofs_organizationalunit_value)!) ?? null : null;
+      const place = (choice: unknown): Point | null | "none" => choice === LOCATION.ResourceAddress ? own : choice === LOCATION.OrganizationalUnitAddress ? unit : "none";
+      out.set(guid(r.ofs_bookableresourceid)!, { start: place(r.ofs_startlocation), end: place(r.ofs_endlocation) });
+    }
+    return out;
+  }
+
+
+  /** BL21.2: gives a job to a technician, who picks the time; null takes it off them. Its dates stay. */
+  assign(requirementId: string, resourceId: string | null): Promise<void> {
+    return this.host.update("ofs_resourcerequirement", requirementId, { "ofs_AssignedTo@odata.bind": resourceId ? `/ofs_bookableresources(${resourceId})` : null });
+  }
+
+  /** BL21.4: opens a job for pickup (which takes it off its technician) or closes it. */
+  setOpenForPickup(requirementId: string, open: boolean): Promise<void> {
+    return this.host.update("ofs_resourcerequirement", requirementId, { ofs_openforpickup: open });
+  }
+
+  /** The job's window (From Date and To Date). */
+  setDates(requirementId: string, from: DateKey | null, to: DateKey | null): Promise<void> {
+    return this.host.update("ofs_resourcerequirement", requirementId, { ofs_fromdate: from, ofs_todate: to });
   }
 
   // ---------- Crews (BL20) ----------

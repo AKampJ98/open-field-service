@@ -19,6 +19,8 @@
   <EntityRelationship Name="business_unit_ofs_businessclosure" />
   <EntityRelationship Name="business_unit_ofs_businessclosurecalendar" />
   <EntityRelationship Name="business_unit_ofs_calendarrule" />
+  <EntityRelationship Name="business_unit_ofs_case" />
+  <EntityRelationship Name="business_unit_ofs_caseasset" />
   <EntityRelationship Name="business_unit_ofs_characteristic" />
   <EntityRelationship Name="business_unit_ofs_customerasset" />
   <EntityRelationship Name="business_unit_ofs_functionallocation" />
@@ -33,6 +35,7 @@
   <EntityRelationship Name="business_unit_ofs_inspectionresponse" />
   <EntityRelationship Name="business_unit_ofs_invoice" />
   <EntityRelationship Name="business_unit_ofs_invoicedetail" />
+  <EntityRelationship Name="business_unit_ofs_knowledgearticle" />
   <EntityRelationship Name="business_unit_ofs_postalcode" />
   <EntityRelationship Name="business_unit_ofs_priority" />
   <EntityRelationship Name="business_unit_ofs_requirementcharacteristic" />
@@ -90,6 +93,12 @@
   <EntityRelationship Name="lk_ofs_businessclosurecalendar_modifiedby" />
   <EntityRelationship Name="lk_ofs_calendarrule_createdby" />
   <EntityRelationship Name="lk_ofs_calendarrule_modifiedby" />
+  <EntityRelationship Name="lk_ofs_case_createdby" />
+  <EntityRelationship Name="lk_ofs_case_modifiedby" />
+  <EntityRelationship Name="lk_ofs_caseasset_createdby" />
+  <EntityRelationship Name="lk_ofs_caseasset_modifiedby" />
+  <EntityRelationship Name="lk_ofs_casecategory_createdby" />
+  <EntityRelationship Name="lk_ofs_casecategory_modifiedby" />
   <EntityRelationship Name="lk_ofs_characteristic_createdby" />
   <EntityRelationship Name="lk_ofs_characteristic_modifiedby" />
   <EntityRelationship Name="lk_ofs_customerasset_createdby" />
@@ -120,6 +129,10 @@
   <EntityRelationship Name="lk_ofs_invoice_modifiedby" />
   <EntityRelationship Name="lk_ofs_invoicedetail_createdby" />
   <EntityRelationship Name="lk_ofs_invoicedetail_modifiedby" />
+  <EntityRelationship Name="lk_ofs_knowledgearticle_createdby" />
+  <EntityRelationship Name="lk_ofs_knowledgearticle_modifiedby" />
+  <EntityRelationship Name="lk_ofs_organizationalunit_createdby" />
+  <EntityRelationship Name="lk_ofs_organizationalunit_modifiedby" />
   <EntityRelationship Name="lk_ofs_postalcode_createdby" />
   <EntityRelationship Name="lk_ofs_postalcode_modifiedby" />
   <EntityRelationship Name="lk_ofs_priority_createdby" />
@@ -207,6 +220,7 @@
   <EntityRelationship Name="ofs_agreementbookingsetup_workordertype" />
   <EntityRelationship Name="ofs_bookableresource_accountid" />
   <EntityRelationship Name="ofs_bookableresource_contactid" />
+  <EntityRelationship Name="ofs_bookableresource_organizationalunit" />
   <EntityRelationship Name="ofs_bookableresource_userid" />
   <EntityRelationship Name="ofs_bookableresource_warehouse" />
   <EntityRelationship Name="ofs_bookableresourcebooking_bookingstatus" />
@@ -228,10 +242,24 @@
   <EntityRelationship Name="ofs_bookingsetupmetadata_defaultrequirementcompletedstatus" />
   <EntityRelationship Name="ofs_businessclosure_businessclosurecalendar" />
   <EntityRelationship Name="ofs_calendarrule_workhourtemplate" />
+  <EntityRelationship Name="ofs_case_account" />
+  <EntityRelationship Name="ofs_case_agreement" />
+  <EntityRelationship Name="ofs_case_casecategory" />
+  <EntityRelationship Name="ofs_case_contact" />
+  <EntityRelationship Name="ofs_case_functionallocation" />
+  <EntityRelationship Name="ofs_case_incidenttype" />
+  <EntityRelationship Name="ofs_case_priority" />
+  <EntityRelationship Name="ofs_case_queue" />
+  <EntityRelationship Name="ofs_caseasset_account" />
+  <EntityRelationship Name="ofs_caseasset_case" />
+  <EntityRelationship Name="ofs_caseasset_customerasset" />
+  <EntityRelationship Name="ofs_caseasset_incidenttype" />
+  <EntityRelationship Name="ofs_caseasset_workorderincident" />
   <EntityRelationship Name="ofs_customerasset_account" />
   <EntityRelationship Name="ofs_customerasset_functionallocation" />
   <EntityRelationship Name="ofs_customerasset_masterasset" />
   <EntityRelationship Name="ofs_customerasset_parentasset" />
+  <EntityRelationship Name="ofs_fieldservicesetting_startnowstatus" />
   <EntityRelationship Name="ofs_functionallocation_parentfunctionallocation" />
   <EntityRelationship Name="ofs_incidenttype_defaultworkordertype" />
   <EntityRelationship Name="ofs_incidenttypecharacteristic_characteristic" />
@@ -254,6 +282,8 @@
   <EntityRelationship Name="ofs_invoicedetail_invoiceid" />
   <EntityRelationship Name="ofs_invoicedetail_productid" />
   <EntityRelationship Name="ofs_invoicedetail_uomid" />
+  <EntityRelationship Name="ofs_knowledgearticle_casecategory" />
+  <EntityRelationship Name="ofs_knowledgearticle_incidenttype" />
   <EntityRelationship Name="ofs_ofs_functionallocation_account" />
   <EntityRelationship Name="ofs_postalcode_serviceterritory" />
   <EntityRelationship Name="ofs_product_defaultuomid" />
@@ -274,6 +304,7 @@
   <EntityRelationship Name="ofs_requirementresourcepreference_account" />
   <EntityRelationship Name="ofs_requirementresourcepreference_bookableresource" />
   <EntityRelationship Name="ofs_requirementresourcepreference_workorder" />
+  <EntityRelationship Name="ofs_resourcerequirement_assignedto" />
   <EntityRelationship Name="ofs_resourcerequirement_priority" />
   <EntityRelationship Name="ofs_resourcerequirement_status" />
   <EntityRelationship Name="ofs_resourcerequirement_territory" />
@@ -299,6 +330,7 @@
   <EntityRelationship Name="ofs_workorder_priority" />
   <EntityRelationship Name="ofs_workorder_reportedbycontact" />
   <EntityRelationship Name="ofs_workorder_serviceaccount" />
+  <EntityRelationship Name="ofs_workorder_servicerequest" />
   <EntityRelationship Name="ofs_workorder_serviceterritory" />
   <EntityRelationship Name="ofs_workorder_substatus" />
   <EntityRelationship Name="ofs_workorder_workordertype" />
@@ -332,7 +364,9 @@
   <EntityRelationship Name="ofs_workorderservicetask_tasktype" />
   <EntityRelationship Name="ofs_workorderservicetask_workorder" />
   <EntityRelationship Name="ofs_workorderservicetask_workorderincident" />
+  <EntityRelationship Name="organization_ofs_casecategory" />
   <EntityRelationship Name="organization_ofs_fieldservicesetting" />
+  <EntityRelationship Name="organization_ofs_organizationalunit" />
   <EntityRelationship Name="organization_ofs_product" />
   <EntityRelationship Name="organization_ofs_question" />
   <EntityRelationship Name="organization_ofs_questionresponse" />
@@ -358,6 +392,8 @@
   <EntityRelationship Name="owner_ofs_businessclosure" />
   <EntityRelationship Name="owner_ofs_businessclosurecalendar" />
   <EntityRelationship Name="owner_ofs_calendarrule" />
+  <EntityRelationship Name="owner_ofs_case" />
+  <EntityRelationship Name="owner_ofs_caseasset" />
   <EntityRelationship Name="owner_ofs_characteristic" />
   <EntityRelationship Name="owner_ofs_customerasset" />
   <EntityRelationship Name="owner_ofs_functionallocation" />
@@ -372,6 +408,7 @@
   <EntityRelationship Name="owner_ofs_inspectionresponse" />
   <EntityRelationship Name="owner_ofs_invoice" />
   <EntityRelationship Name="owner_ofs_invoicedetail" />
+  <EntityRelationship Name="owner_ofs_knowledgearticle" />
   <EntityRelationship Name="owner_ofs_postalcode" />
   <EntityRelationship Name="owner_ofs_priority" />
   <EntityRelationship Name="owner_ofs_requirementcharacteristic" />
@@ -410,6 +447,8 @@
   <EntityRelationship Name="team_ofs_businessclosure" />
   <EntityRelationship Name="team_ofs_businessclosurecalendar" />
   <EntityRelationship Name="team_ofs_calendarrule" />
+  <EntityRelationship Name="team_ofs_case" />
+  <EntityRelationship Name="team_ofs_caseasset" />
   <EntityRelationship Name="team_ofs_characteristic" />
   <EntityRelationship Name="team_ofs_customerasset" />
   <EntityRelationship Name="team_ofs_functionallocation" />
@@ -424,6 +463,7 @@
   <EntityRelationship Name="team_ofs_inspectionresponse" />
   <EntityRelationship Name="team_ofs_invoice" />
   <EntityRelationship Name="team_ofs_invoicedetail" />
+  <EntityRelationship Name="team_ofs_knowledgearticle" />
   <EntityRelationship Name="team_ofs_postalcode" />
   <EntityRelationship Name="team_ofs_priority" />
   <EntityRelationship Name="team_ofs_requirementcharacteristic" />
@@ -468,6 +508,8 @@
   <EntityRelationship Name="user_ofs_businessclosure" />
   <EntityRelationship Name="user_ofs_businessclosurecalendar" />
   <EntityRelationship Name="user_ofs_calendarrule" />
+  <EntityRelationship Name="user_ofs_case" />
+  <EntityRelationship Name="user_ofs_caseasset" />
   <EntityRelationship Name="user_ofs_characteristic" />
   <EntityRelationship Name="user_ofs_customerasset" />
   <EntityRelationship Name="user_ofs_functionallocation" />
@@ -482,6 +524,7 @@
   <EntityRelationship Name="user_ofs_inspectionresponse" />
   <EntityRelationship Name="user_ofs_invoice" />
   <EntityRelationship Name="user_ofs_invoicedetail" />
+  <EntityRelationship Name="user_ofs_knowledgearticle" />
   <EntityRelationship Name="user_ofs_postalcode" />
   <EntityRelationship Name="user_ofs_priority" />
   <EntityRelationship Name="user_ofs_requirementcharacteristic" />

@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="Found">
+  <description default="Found">
+    <label description="Found" languagecode="1033" />
+  </description>
+  <displayname default="Found">
+    <label description="Found" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Found</name>
+  <type>7</type>
+</customapiresponseproperty>

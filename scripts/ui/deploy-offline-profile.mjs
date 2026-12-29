@@ -24,13 +24,13 @@ const active = `<condition attribute="statecode" operator="eq" value="0" />`;
 const activeRows = (table) => ({ table, criteria: 3, filter: fetch(table, `<filter type="and">${active}</filter>`) });
 const related = (table) => ({ table, criteria: 0 });
 
-// Today or within the next seven days, as Microsoft's default.
-const comingWeek = (column) => `<condition attribute="${column}" operator="today" /><condition attribute="${column}" operator="next-x-days" value="7" />`;
+// Today or within the next seven days, as Microsoft's default, and since D52 the past 14 days, for My work's Overview (BL21.16).
+const window = (column) => `<condition attribute="${column}" operator="last-x-days" value="14" /><condition attribute="${column}" operator="today" /><condition attribute="${column}" operator="next-x-days" value="7" />`;
 
 const TABLES = [
-  // Active bookings of the current user's resource that start or end today or within the next 7 days.
+  // Active bookings of the current user's resource that start or end in the past 14 days, today or within the next 7 days.
   { table: "ofs_bookableresourcebooking", criteria: 3,
-    filter: fetch("ofs_bookableresourcebooking", `<filter type="and">${active}<filter type="or">${comingWeek("ofs_starttime")}${comingWeek("ofs_endtime")}</filter></filter>`
+    filter: fetch("ofs_bookableresourcebooking", `<filter type="and">${active}<filter type="or">${window("ofs_starttime")}${window("ofs_endtime")}</filter></filter>`
       + `<link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" link-type="any"><filter type="and"><condition attribute="ofs_userid" operator="eq-userid" /></filter></link-entity>`) },
   related("ofs_workorder"),
   related("ofs_workorderincident"), related("ofs_workorderproduct"), related("ofs_workorderservice"), related("ofs_workorderservicetask"),
@@ -45,16 +45,31 @@ const TABLES = [
   related("account"), related("contact"), related("ofs_functionallocation"), related("ofs_customerasset"),
   // The user's own resource.
   { table: "ofs_bookableresource", criteria: 3, filter: fetch("ofs_bookableresource", `<filter type="and">${active}<condition attribute="ofs_userid" operator="eq-userid" /></filter>`) },
-  related("ofs_resourcerequirement"),
+  // D52: the requirements assigned to the user's resource, for My work's job list, as well as those of their bookings.
+  { table: "ofs_resourcerequirement", criteria: 3,
+    filter: fetch("ofs_resourcerequirement", `<filter type="and">${active}</filter>`
+      + `<link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_assignedto" link-type="any"><filter type="and"><condition attribute="ofs_userid" operator="eq-userid" /></filter></link-entity>`) },
+  // D52: the user's own work hours, and the user (a Resource Address start location), for My work's plan (BL21.6, BL21.11).
+  { table: "ofs_workhourassignment", criteria: 3,
+    filter: fetch("ofs_workhourassignment", `<filter type="and">${active}</filter>`
+      + `<link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" link-type="any"><filter type="and"><condition attribute="ofs_userid" operator="eq-userid" /></filter></link-entity>`) },
+  { table: "systemuser", criteria: 3, filter: fetch("systemuser", `<filter type="and"><condition attribute="systemuserid" operator="eq-userid" /></filter>`) },
   ...["ofs_bookingstatus", "ofs_bookingsetupmetadata", "ofs_priority", "ofs_workordertype", "ofs_workordersubstatus", "ofs_incidenttype",
     "ofs_incidenttypeproduct", "ofs_incidenttypeservice", "ofs_incidenttypeservicetask", "ofs_servicetasktype", "ofs_product", "ofs_uom", "ofs_uomschedule", "ofs_warehouse",
-    "ofs_inspection", "ofs_inspectiondefinition"].map(activeRows),
+    "ofs_inspection", "ofs_inspectiondefinition",
+    "ofs_workhourtemplate", "ofs_calendarrule", "ofs_businessclosure", "ofs_requirementstatus", "ofs_fieldservicesetting", "ofs_organizationalunit",
+    // D53: all active knowledge articles and their categories, for the incident type's articles panel (BL22.14).
+    "ofs_knowledgearticle", "ofs_casecategory"].map(activeRows),
+  // D53: the case a booked work order came from, read-only.
+  related("ofs_case"),
 ];
 
 // From table → relationship that leads to a related-only table.
 const LINKS = [
   ["ofs_bookableresourcebooking", "ofs_bookableresourcebooking_workorder"],
   ["ofs_bookableresourcebooking", "ofs_bookableresourcebooking_resourcerequirement"],
+  // D52: an assigned job's work order, for its customer, address and location.
+  ["ofs_resourcerequirement", "ofs_resourcerequirement_workorder"],
   ["ofs_bookableresourcebooking", "ofs_timeentry_bookableresourcebooking"],
   ["ofs_workorder", "ofs_workorderincident_workorder"],
   ["ofs_workorder", "ofs_workorderproduct_workorder"],
@@ -65,6 +80,7 @@ const LINKS = [
   ["ofs_workorder", "ofs_workorder_reportedbycontact"],
   ["ofs_workorder", "ofs_workorder_functionallocation"],
   ["ofs_workorder", "ofs_workorder_customerasset"],
+  ["ofs_workorder", "ofs_workorder_servicerequest"],
   ["ofs_workorderincident", "ofs_workorderincident_customerasset"],
   ["ofs_workorderincident", "ofs_workorderincident_functionallocation"],
   ["ofs_workorderservicetask", "ofs_workorderservicetask_inspectionresponseid"],

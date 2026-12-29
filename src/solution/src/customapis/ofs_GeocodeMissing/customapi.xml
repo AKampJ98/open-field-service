@@ -1,0 +1,19 @@
+<customapi uniquename="ofs_GeocodeMissing">
+  <allowedcustomprocessingsteptype>0</allowedcustomprocessingsteptype>
+  <bindingtype>0</bindingtype>
+  <description default="Finds the coordinates of active records with an address and none (BL21.10). Tables limits it, as comma-separated names. Skip passes over those an earlier call couldn't place; call again while Remaining is above 0. Copied: how many of Found took a known position, without a call to Azure Maps.">
+    <label description="Finds the coordinates of active records with an address and none (BL21.10). Tables limits it, as comma-separated names. Skip passes over those an earlier call couldn't place; call again while Remaining is above 0. Copied: how many of Found took a known position, without a call to Azure Maps." languagecode="1033" />
+  </description>
+  <displayname default="Geocode Missing">
+    <label description="Geocode Missing" languagecode="1033" />
+  </displayname>
+  <executeprivilegename>prvWriteofs_fieldservicesetting</executeprivilegename>
+  <iscustomizable>1</iscustomizable>
+  <isfunction>0</isfunction>
+  <isprivate>0</isprivate>
+  <name>Geocode Missing</name>
+  <plugintypeid>
+    <plugintypeexportkey>9A893BDF470F9662EBBCAEA9D7826AFA71DFF10F4033F94A3C1D7387D4A6F3CF</plugintypeexportkey>
+  </plugintypeid>
+  <workflowsdkstepenabled>0</workflowsdkstepenabled>
+</customapi>

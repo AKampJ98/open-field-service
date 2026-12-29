@@ -9,7 +9,7 @@ namespace OpenFieldService.Plugins
     /// <summary>
     /// Booking, before create and update (pre-operation).
     /// BL05.1 required values, End after Start, work order, status, name and duration ·
-    /// BL05.4 duration after a move · BL05.9 a failed check saves nothing.
+    /// BL05.4 duration after a move · BL05.9 a failed check saves nothing · BL21.19 a moved visit's old drive is cleared.
     /// </summary>
     public class BookingPreOperation : OfsPlugin
     {
@@ -58,9 +58,24 @@ namespace OpenFieldService.Plugins
                 }
             }
 
+            // BL21.19: the saved drive belonged to the old time, technician or job. Until the new one is there, the estimate
+            // shows. A visit started now keeps its drive.
+            if (!isCreate && (state.Before<object>("ofs_estimatedtravelduration") != null || state.Before<object>("ofs_estimatedtraveldistance") != null)
+                && (state.Changes("ofs_resource") || state.Changes("ofs_workorder") || (state.Changes("ofs_starttime") && start > DateTime.UtcNow)))
+            {
+                target["ofs_estimatedtravelduration"] = null;
+                target["ofs_estimatedtraveldistance"] = null;
+            }
+
             if (isCreate && state.Get<EntityReference>("ofs_bookingstatus") == null)
             {
                 target["ofs_bookingstatus"] = run.Settings.Value.BookingCommittedStatus;
+            }
+
+            // BL21.8: a booking nobody marked was planned by the office (the board and forms).
+            if (isCreate && state.Get<OptionSetValue>("ofs_plannedby") == null)
+            {
+                target["ofs_plannedby"] = new OptionSetValue(Choices.PlannedBy.Office);
             }
         }
     }
@@ -90,6 +105,19 @@ namespace OpenFieldService.Plugins
             }
             foreach (var id in workOrders) run.WorkOrderStatus.Recalculate(id, run.Statuses);
             foreach (var id in requirements) run.Requirements.RecalculateFromBookings(id, run.Statuses);
+
+            // BL21.4: a job booked at a time is no longer open for pickup. A booking for someone else leaves the job
+            // with its technician, who keeps the work left (BL21.12).
+            if (run.Context.MessageName == "Create" && post?.GetAttributeValue<EntityReference>("ofs_resourcerequirement") is EntityReference booked)
+            {
+                var requirement = run.System.Retrieve("ofs_resourcerequirement", booked.Id, new ColumnSet("ofs_openforpickup"));
+                if (requirement.GetAttributeValue<bool?>("ofs_openforpickup") == true)
+                {
+                    var change = new Entity("ofs_resourcerequirement", booked.Id);
+                    change["ofs_openforpickup"] = false;
+                    run.System.UpdateDerived(change, run.Tagged);
+                }
+            }
         }
     }
 }

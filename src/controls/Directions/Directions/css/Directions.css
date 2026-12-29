@@ -1,0 +1,10 @@
+/* Open Field Service · Directions (D54): the address and the maps buttons, large enough for a thumb. */
+.ofs-dir { box-sizing: border-box; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 2px 0 6px; padding: 10px 12px; border: 1px solid #cfdad6; border-radius: 14px; background: #f5f8f7; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 14px; color: #1c2422; text-align: left; }
+.ofs-dir-address { flex: 1 1 200px; min-width: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.ofs-dir-none { color: #5e6b68; }
+.ofs-dir-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: 8px; }
+.ofs-dir-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid #0e6b63; border-radius: 22px; background: #0e6b63; color: #fff; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.ofs-dir-btn:hover { background: #0b5952; }
+.ofs-dir-btn:focus-visible { outline: 2px solid #0e6b63; outline-offset: 2px; }
+.ofs-dir-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 480px) { .ofs-dir-actions { flex: 1 0 100%; } .ofs-dir-btn { flex: 1 1 0; gap: 6px; padding: 0 8px; } }

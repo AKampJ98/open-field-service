@@ -12,12 +12,14 @@ Open Field Service follows Dynamics 365 Field Service: the same tables, names, s
 
 - **Work orders:** incident types fill in service tasks, products and services. They move through Field Service's statuses, from Unscheduled to Posted.
 - **Schedule board:** a timeline of people, equipment and crews in hours or days. Drag to book, move or reassign, and use Find availability to see who has the right skills and free time. Territories filter the board, and preferred resources come first.
+- **Flexible planning** (optional): give a technician a job with a due date, or leave it open for pickup, and they pick the time themselves. The board and the technician app can count travel between visits, as an estimate or as real drive times with your own Azure Maps key.
 - **Work hours:** templates for each resource's working week, closure calendars for public holidays, and time off requests, all shown on one calendar per resource.
-- **Technician app:** a model-driven app for phones that works offline. Technicians see their bookings, tick off tasks, record the products and services they used, scan barcodes and enter their time.
+- **Technician app:** a model-driven app for phones that works offline. Technicians see their bookings, tick off tasks, record the products and services they used, scan barcodes and enter their time. A job with several assets shows a card for each, and one tap opens directions in Google Maps or Apple Maps.
 - **Agreements:** recurring visits create their work orders ahead of time and can book them on a preferred resource.
 - **Inspections:** checklist templates that technicians fill in on the job, saved as a PDF on the work order's timeline.
 - **Invoice basis:** a posted work order produces an invoice record that you export to your ERP, for example Business Central or Finance and Operations.
-- **Security:** three roles, Administrator, Dispatcher and Resource. Technicians work from their own bookings.
+- **Cases:** customer calls and emails become cases, which turn into work orders with their assets as incidents. Email to a shared mailbox makes a case and replies find it again. A shared inbox shows the newest email of each case, checked every minute. Knowledge articles show for the job's incident type, also offline.
+- **Security:** four roles, Administrator, Dispatcher, Resource and Customer Service. Technicians work from their own bookings; cases are only for those with the Customer Service role.
 
 <p>
   <img src="docs/images/work-hour-template.webp" alt="A work hour template: Monday to Friday 07:00 to 15:00, with Danish holidays" width="49%">
@@ -73,7 +75,7 @@ Open Field Service is one managed solution. Make your own changes in a solution 
 
 ## What isn't in version 1
 
-Maps, geocoding and travel-time planning (D47), automatic scheduling and route optimisation, inventory and stock, price lists, and VAT. The [feature analysis](architecture/01-feature-analysis/README.md) shows what is left out, area by area.
+A map on the board (D47), automatic scheduling and route optimisation, inventory and stock, price lists, and VAT. The [feature analysis](architecture/01-feature-analysis/README.md) shows what is left out, area by area.
 
 ## Contributing
 

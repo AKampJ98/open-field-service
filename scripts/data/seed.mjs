@@ -41,4 +41,6 @@ for (const t of WORK_HOUR_TEMPLATES) {
   for (const r of rules) await ensure("ofs_calendarrule", { ...r, ...(await bind("ofs_calendarrule", "ofs_workhourtemplate", tid)) }, `calendar rule ${r.ofs_name}`);
 }
 
-await ensure("ofs_fieldservicesetting", { ...FIELD_SERVICE_SETTINGS, ofs_agreementrecordgeneration: `${FIELD_SERVICE_SETTINGS.ofs_agreementrecordgeneration}Z` }, "field service settings for agreements");
+const { ofs_startnowstatus: startNow, ...settings } = FIELD_SERVICE_SETTINGS;
+await ensure("ofs_fieldservicesetting", { ...settings, ofs_agreementrecordgeneration: `${settings.ofs_agreementrecordgeneration}Z`,
+  ...(await bind("ofs_fieldservicesetting", "ofs_startnowstatus", ids.get(`b:${startNow.ofs_name}`))) }, "field service settings");

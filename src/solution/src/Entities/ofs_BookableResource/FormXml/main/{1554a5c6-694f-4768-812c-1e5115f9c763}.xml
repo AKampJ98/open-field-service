@@ -77,6 +77,72 @@
                     </row>
                   </rows>
                 </section>
+                <section name="section_scheduling" showlabel="true" showbar="false" locklevel="0" id="{1008e7f9-493f-538d-9df8-951d848ceb23}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Scheduling" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{39d961a1-9255-5141-b587-843cfdae0690}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Start Location" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_startlocation" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_startlocation" disabled="false" />
+                      </cell>
+                      <cell id="{4add0e7f-4f55-5f17-9aa8-c08d8939025c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="End Location" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_endlocation" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_endlocation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{502847b1-2b32-554b-a96d-bf7d436640a9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Organizational Unit" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_organizationalunit" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_organizationalunit" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_assigned_jobs" showlabel="false" showbar="false" locklevel="0" id="{f6d5d1f4-4742-5b00-b8c2-0e41a3e1c43a}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Assigned Jobs" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4879f3ca-4f3d-5b6c-9d08-0b1b0c5a21fa}" showlabel="true" rowspan="6" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Assigned Jobs" languagecode="1033" />
+                        </labels>
+                        <control id="grid_resourcerequirement_assignedto" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{514a4f0a-7973-59cf-9b1b-4324c31670d3}">
+                          <parameters>
+                            <ViewId>{284d5553-ec3b-4eb2-a0cc-2e64cc706202}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_resourcerequirement_assignedto</RelationshipName>
+                            <TargetEntityType>ofs_resourcerequirement</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>
@@ -404,6 +470,16 @@
           </columns>
         </tab>
       </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/planning.js" libraryUniqueId="{71349a4f-cd75-5f64-bd3b-51125fb7c380}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="OFS.Planning.onResourceLoad" libraryName="ofs_/scripts/planning.js" handlerUniqueId="{3ab9abce-46e2-5c4d-b75d-a6f1b6b1829d}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>

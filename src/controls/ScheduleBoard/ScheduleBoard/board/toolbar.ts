@@ -86,11 +86,14 @@ export class Toolbar {
       dateButton,
       h("div", { cls: "ofs-sb-seg", attrs: { role: "group", "aria-label": "Time scale" } },
         button("Hours", () => b.setScale("hours"), { pressed: s.scale === "hours", cls: s.scale === "hours" ? "ofs-sb-on" : "" }),
-        button("Days", () => b.setScale("days"), { pressed: s.scale === "days", cls: s.scale === "days" ? "ofs-sb-on" : "" })),
+        button("Days", () => b.setScale("days"), { pressed: s.scale === "days", cls: s.scale === "days" ? "ofs-sb-on" : "" }),
+        button("Weeks", () => b.setScale("weeks"), { pressed: s.scale === "weeks", cls: s.scale === "weeks" ? "ofs-sb-on" : "", title: "Each resource's booked time per week (BL21.7)" })),
       select(s.scale === "hours" ? "Number of days" : "Number of weeks", lengths, s.scale === "hours" ? s.days : s.weeks, (n) => b.setLength(n)),
       this.zoom,
-      iconButton("collapse", "Hide non-working hours: leave out time when none of the shown resources works (4 hours or more)", () => b.setHideNonWorking(!s.hideNonWorking),
+      s.scale === "weeks" ? null : iconButton("collapse", "Hide non-working hours: leave out time when none of the shown resources works (4 hours or more)", () => b.setHideNonWorking(!s.hideNonWorking),
         { pressed: s.hideNonWorking, cls: `ofs-sb-hidebtn${s.hideNonWorking ? " ofs-sb-on" : ""}` }),
+      // BL21.11: only when Calculate Travel is on in Field Service Settings.
+      b.flex.travel.on ? button("Travel", () => b.setShowTravel(!s.showTravel), { pressed: s.showTravel, cls: `ofs-sb-travelbtn${s.showTravel ? " ofs-sb-on" : ""}`, title: "Show the estimated travel in front of visits and in the workload" }) : null,
       h("span", { cls: "ofs-sb-spacer" }),
       select("Resource view", views, s.resourceViewId ?? "", (id) => void b.setResourceView(id), "ofs-sb-view"),
       this.searchBox,
@@ -164,7 +167,8 @@ export class Toolbar {
       const apply = () => { if (ok(from.value) && ok(to.value) && from.value <= to.value && (from.value !== f.dates!.from || to.value !== f.dates!.to)) void b.changeFind({ dates: { from: from.value, to: to.value } }); };
       from.addEventListener("change", apply);
       to.addEventListener("change", apply);
-      dates = field("Dates", "Search these dates. The board shows them.", from, h("span", { text: "–" }), to, remove("the dates", () => void b.changeFind({ dates: null })));
+      dates = f.assign ? field("Dates", "Rank the technicians on these days. The job keeps its own From Date and To Date.", from, h("span", { text: "–" }), to)
+        : field("Dates", "Search these dates. The board shows them.", from, h("span", { text: "–" }), to, remove("the dates", () => void b.changeFind({ dates: null })));
     } else dates = field("Dates", "Any dates: the search covers the dates on the board.", ...off("Dates on the board", "Set dates", () => void b.changeFind({ dates: searchDates(f.requirement, b.today()) })));
 
     let duration: HTMLElement;
@@ -179,9 +183,9 @@ export class Toolbar {
         if (ev.key === "ArrowUp") { ev.preventDefault(); set(minutes + 15); }
         if (ev.key === "ArrowDown") { ev.preventDefault(); set(minutes - 15); }
       });
-      duration = field("Duration", "Only resources with a continuous free slot at least this long. New bookings get this length.",
-        h("span", { cls: "ofs-sb-stepper" }, button("−", () => set(minutes - 15), { cls: "ofs-sb-step", title: "15 minutes shorter" }), box, button("+", () => set(minutes + 15), { cls: "ofs-sb-step", title: "15 minutes longer" })),
-        remove("the free-time filter", () => void b.changeFind({ minutes: null })));
+      const stepper = h("span", { cls: "ofs-sb-stepper" }, button("−", () => set(minutes - 15), { cls: "ofs-sb-step", title: "15 minutes shorter" }), box, button("+", () => set(minutes + 15), { cls: "ofs-sb-step", title: "15 minutes longer" }));
+      duration = f.assign ? field("Work", "The hours of work the plan places for each technician. Changes apply to this search only, not to the requirement.", stepper)
+        : field("Duration", "Only resources with a continuous free slot at least this long. New bookings get this length.", stepper, remove("the free-time filter", () => void b.changeFind({ minutes: null })));
     } else duration = field("Duration", "Any free time: resources show whether or not they are free.", ...off("Any free time", "Set duration", () => void b.changeFind({ minutes: dropMinutes(f.requirement.duration, b.booked.get(f.requirement.id) ?? 0) })));
 
     const known = (id: string) => b.characteristics.find((c) => c.id === id) ?? f.characteristics.find((c) => c.id === id);
@@ -198,13 +202,31 @@ export class Toolbar {
       ? field("Territory", "Only resources in this territory.", h("span", { cls: "ofs-sb-chip-filter" }, f.territory.name, remove(f.territory.name, () => void b.changeFind({ territory: null }))))
       : req.territoryId ? field("Territory", "Any territory.", ...off("Any territory", "Set territory", () => void b.changeFind({ territory: { id: req.territoryId!, name: req.territoryName } }))) : null;
 
+    if (f.assign) {
+      // BL21.2: Assign, the Find availability way: the people the chips leave, soonest done first.
+      const people = b.resources.filter((r) => b.mayHaveJobs(r));
+      const shown = b.visibleResources();
+      const hidden = people.filter((r) => !shown.includes(r));
+      const restricted = hidden.filter((r) => f.assign!.restricted.has(r.id));
+      const count = f.computing ? "Working out who has room…" : `${shown.length} of ${people.length} people · soonest done first`;
+      const why = hidden.length ? `Not shown: ${hidden.map((r) => `${r.name}${f.assign!.restricted.has(r.id) ? " (Restricted)" : ""}`).join(", ")}.${hidden.length > restricted.length ? " Change or remove a chip to see more." : ""}` : "Everyone in the resource view is shown.";
+      return h("div", { cls: "ofs-sb-find ofs-sb-assignbar", attrs: { role: "group", "aria-label": "Assign" } },
+        h("div", { cls: "ofs-sb-findhead" }, icon("person"), h("span", { cls: "ofs-sb-strong", text: "Assign" }), h("span", { cls: "ofs-sb-findname", text: name, title: "The window becomes the job's dates when you change it and assign. The other chips apply to this search only." })),
+        dates, duration, characteristics, territory, category, type,
+        h("span", { cls: "ofs-sb-spacer" }),
+        h("span", { cls: "ofs-sb-muted", text: count, title: why, attrs: { "aria-live": "polite" } }),
+        button("Close", () => b.clearFind(), { title: "End Assign" }),
+        h("div", { cls: "ofs-sb-findhint", text: "Assign, or drop the job on a name: the technician picks the time within the window. Drop it on a day or a time to book it there instead, as in Find availability." }));
+    }
     const count = f.computing ? "Finding free time…" : `${b.visibleResources().length} of ${b.resources.length} resources`;
     return h("div", { cls: "ofs-sb-find", attrs: { role: "group", "aria-label": "Find availability" } },
       h("div", { cls: "ofs-sb-findhead" }, icon("search"), h("span", { cls: "ofs-sb-strong", text: "Find availability" }), h("span", { cls: "ofs-sb-findname", text: name, title: "Changes here apply to this search only, not to the requirement." })),
       dates, duration, characteristics, territory, category, type,
       h("span", { cls: "ofs-sb-spacer" }),
       h("span", { cls: "ofs-sb-muted", text: count, attrs: { "aria-live": "polite" } }),
-      button("Close", () => b.clearFind(), { title: "End Find availability" }));
+      button("Close", () => b.clearFind(), { title: "End Find availability" }),
+      // BL15.11: a click on a resource's time opens Book with Find's duration from there.
+      h("div", { cls: "ofs-sb-findhint", text: `Click a time on a resource to book ${formatDuration(b.bookingMinutes(req))} from there.` }));
   }
 
   /** What the colours and patterns on the timeline mean. */
@@ -220,7 +242,13 @@ export class Toolbar {
       item("ofs-sb-mark-outside", "Outside working hours"),
       item("ofs-sb-slot", "Free slot (Find availability)"),
       item("ofs-sb-key-now", "Current time"),
-      item("ofs-sb-key-gap", "Hidden time (Hide non-working hours)"));
+      item("ofs-sb-key-gap", "Hidden time (Hide non-working hours)"),
+      h("li", {}, h("i", { cls: "ofs-sb-key ofs-sb-key-phone", text: "📱" }), "Planned by the technician"),
+      ...(this.board.flex.travel.on ? [item("ofs-sb-travel", "Estimated travel")] : []),
+      h("li", { cls: "ofs-sb-legendhead", text: "Load bars" }),
+      item("ofs-sb-wbooked", "Booked"),
+      item("ofs-sb-wfree", "Free"),
+      item("ofs-sb-woff", "Time off, closed or already past"));
   }
 
   private toggleFilters(): void {

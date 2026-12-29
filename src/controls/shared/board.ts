@@ -4,6 +4,7 @@
 
 import { addDays, dayNumber, freeSlots, localDate, localToInstant, mergeIntervals, offsetMinutes, subtractIntervals, type DateKey, type Interval, type ResourceTime } from "./availability";
 import { addToEntity, andIntoRootFilter, condition, el, entityOf, filter, layoutColumns, linkEntities, parseXml, serializeXml, withAttributes, withoutFiltersAndOrders, type XmlNode } from "./fetchxml";
+import { SAVED_DRIVE_COLUMNS, type SavedDrive } from "./planning";
 
 export const PREFIX = 583120000;
 /** Booking status Status = Canceled (ofs_bookingstatus.ofs_status). */
@@ -35,6 +36,10 @@ export interface BoardBooking {
   crewId: string | null;
   /** The Schedule board card view's columns, in order (BL15.3). */
   fields: CardField[];
+  /** Planned By (D52, BL21.8): Office, Technician or Agreement; null on bookings from before it. */
+  plannedBy?: number | null;
+  /** The drive to it from Azure Maps, when saved (BL21.19). */
+  drive?: SavedDrive | null;
 }
 export interface BoardRequirement {
   id: string;
@@ -57,6 +62,15 @@ export interface BoardRequirement {
   /** The requirement's Territory, for Find availability's territory chip (BL18.7). */
   territoryId: string | null;
   territoryName: string;
+  /** Flexible planning (D52, BL21): the technician who has the job, and whether it is open for pickup. */
+  assignedToId?: string | null;
+  assignedToName?: string;
+  openForPickup?: boolean;
+  /** The priority's Priority Value, for the suggested order (higher first). */
+  priorityValue?: number | null;
+  /** The work order's latitude and longitude (BL21.11). */
+  lat?: number | null;
+  lon?: number | null;
 }
 export interface BoardResource { id: string; name: string; type: number | null; typeName: string; timeZoneCode: number | null; categories: string[]; categoryIds: string[] }
 
@@ -314,7 +328,7 @@ export function savedViewFetch(viewFetchXml: string, q: QuickFilters): string {
 }
 
 const iso = (t: number) => new Date(t).toISOString().replace(/\.\d{3}Z$/, "Z");
-export const BOOKING_COLUMNS = ["ofs_bookableresourcebookingid", "ofs_name", "ofs_starttime", "ofs_endtime", "ofs_duration", "ofs_resource", "ofs_bookingstatus", "ofs_resourcerequirement", "ofs_workorder", "ofs_crew"];
+export const BOOKING_COLUMNS = ["ofs_bookableresourcebookingid", "ofs_name", "ofs_starttime", "ofs_endtime", "ofs_duration", "ofs_resource", "ofs_bookingstatus", "ofs_resourcerequirement", "ofs_workorder", "ofs_crew", "ofs_plannedby", ...SAVED_DRIVE_COLUMNS];
 /** Alias of the link from a booking to its requirement's priority, for the priority stripe. */
 export const PRIORITY_ALIAS = "ofs_boardpriority";
 
@@ -366,7 +380,8 @@ export function cardValue(row: Record<string, unknown>, column: { name: string; 
 export function requirementFetch(viewFetchXml: string, search: string, territories: string[] = []): string {
   let fetch = parseXml(viewFetchXml);
   const wo = el("link-entity", { name: "ofs_workorder", from: "ofs_workorderid", to: "ofs_workorder", "link-type": "outer", alias: "ofs_boardwo" },
-    [el("attribute", { name: "ofs_name" }), el("attribute", { name: "ofs_serviceaccount" }), el("attribute", { name: "ofs_city" }), el("attribute", { name: "ofs_primaryincidenttype" })]);
+    [el("attribute", { name: "ofs_name" }), el("attribute", { name: "ofs_serviceaccount" }), el("attribute", { name: "ofs_city" }), el("attribute", { name: "ofs_primaryincidenttype" }),
+      el("attribute", { name: "ofs_latitude" }), el("attribute", { name: "ofs_longitude" })]);
   const pr = el("link-entity", { name: "ofs_priority", from: "ofs_priorityid", to: "ofs_priority", "link-type": "outer", alias: "ofs_boardpr" },
     [el("attribute", { name: "ofs_prioritycolor" }), el("attribute", { name: "ofs_priorityvalue" })]);
   const extra: XmlNode[] = [wo, pr];
@@ -380,7 +395,8 @@ export function requirementFetch(viewFetchXml: string, search: string, territori
     extra.push(filter(parts, "or"));
   }
   fetch = addToEntity(fetch, ...extra);
-  return serializeXml(withAttributes(fetch, ["ofs_resourcerequirementid", "ofs_name", "ofs_workorder", "ofs_priority", "ofs_duration", "ofs_fromdate", "ofs_todate", "createdon", "ofs_territory"]));
+  return serializeXml(withAttributes(fetch, ["ofs_resourcerequirementid", "ofs_name", "ofs_workorder", "ofs_priority", "ofs_duration", "ofs_fromdate", "ofs_todate", "createdon", "ofs_territory",
+    "ofs_assignedto", "ofs_openforpickup"]));
 }
 
 // ---------- Preferred resources (BL19.3) ----------
@@ -399,7 +415,8 @@ export const preferenceText = (p: Preference) => (p === "both" ? "Preferred for 
 export interface BoardSettings {
   resourceViewId: string | null;
   requirementViewId: string | null;
-  scale: "hours" | "days";
+  /** Weeks (D52, BL21.7): each resource's workload per week, with its assigned jobs. */
+  scale: "hours" | "days" | "weeks";
   pxPerHour: number;
   days: number;
   weeks: number;
@@ -418,6 +435,8 @@ export interface BoardSettings {
   bookOnlyOpen: boolean;
   /** BL18.6: the requirement list follows the Territory filter too. */
   filterRequirementsByTerritory: boolean;
+  /** BL21.11: the Travel toggle, shown only when Calculate Travel is on. */
+  showTravel: boolean;
 }
 export type BookSort = "newest" | "oldest" | "view";
 const BOOK_SORTS: BookSort[] = ["newest", "oldest", "view"];
@@ -432,7 +451,7 @@ export const PANE_SHARE = { min: 0.15, max: 0.7, default: 0.3 };
 export const defaultSettings = (): BoardSettings => ({
   resourceViewId: null, requirementViewId: null, scale: "hours", pxPerHour: 60, days: 1, weeks: 2, timeZoneCode: null,
   showCanceled: false, showFullyBooked: false, filtersOpen: false, paneShare: PANE_SHARE.default, paneOpen: true, hideNonWorking: false,
-  bookSort: "newest", bookOnlyOpen: false, filterRequirementsByTerritory: false,
+  bookSort: "newest", bookOnlyOpen: false, filterRequirementsByTerritory: false, showTravel: true,
 });
 const clampInt = (v: unknown, min: number, max: number, fallback: number) => {
   const n = Math.round(Number(v));
@@ -447,7 +466,7 @@ export function readSettings(json: string | null): BoardSettings {
     return {
       resourceViewId: typeof s.resourceViewId === "string" ? s.resourceViewId : null,
       requirementViewId: typeof s.requirementViewId === "string" ? s.requirementViewId : null,
-      scale: s.scale === "days" ? "days" : "hours",
+      scale: s.scale === "days" || s.scale === "weeks" ? s.scale : "hours",
       pxPerHour: clampInt(s.pxPerHour, 4, 240, d.pxPerHour),
       days: clampInt(s.days, 1, 14, d.days),
       weeks: clampInt(s.weeks, 1, 12, d.weeks),
@@ -461,6 +480,7 @@ export function readSettings(json: string | null): BoardSettings {
       bookSort: BOOK_SORTS.includes(s.bookSort as BookSort) ? (s.bookSort as BookSort) : d.bookSort,
       bookOnlyOpen: s.bookOnlyOpen === true,
       filterRequirementsByTerritory: s.filterRequirementsByTerritory === true,
+      showTravel: s.showTravel !== false,
     };
   } catch { return d; }
 }

@@ -1,0 +1,12 @@
+<customapirequestparameter uniquename="EmailId">
+  <description default="Email Id">
+    <label description="Email Id" languagecode="1033" />
+  </description>
+  <displayname default="Email Id">
+    <label description="Email Id" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <isoptional>0</isoptional>
+  <name>Email Id</name>
+  <type>12</type>
+</customapirequestparameter>

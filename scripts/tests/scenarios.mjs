@@ -4,7 +4,7 @@
 //
 // Run: node tests/scenarios.mjs [--keep] [--only=name,name]
 
-import { get, post, patch, del, bind, entitySet, getAll, log, DataverseError } from "../lib/dataverse.mjs";
+import { get, post, patch, del, bind, entitySet, getAll, log, DataverseError, API } from "../lib/dataverse.mjs";
 import { OPTION_PREFIX as P } from "../schema/model.mjs";
 import { BOOKING_STATUSES, REQUIREMENT_STATUSES, BOOKING_SETUP_METADATA, WORK_HOUR_TEMPLATES, FIELD_SERVICE_SETTINGS } from "../data/starting-data.mjs";
 
@@ -122,7 +122,10 @@ const SCENARIOS = {
     for (const r of BOOKING_STATUSES) await compare("ofs_bookingstatus", r);
     for (const r of REQUIREMENT_STATUSES) await compare("ofs_requirementstatus", r);
     for (const t of WORK_HOUR_TEMPLATES) { await compare("ofs_workhourtemplate", t); for (const r of t.rules) await compare("ofs_calendarrule", r); }
-    await compare("ofs_fieldservicesetting", FIELD_SERVICE_SETTINGS);
+    const { ofs_startnowstatus: startNow, ...settings } = FIELD_SERVICE_SETTINGS;
+    await compare("ofs_fieldservicesetting", settings);
+    const startRow = await read("ofs_fieldservicesetting", FIELD_SERVICE_SETTINGS.id, lk("ofs_startnowstatus")).catch(() => null);
+    if (startRow && startRow[lk("ofs_startnowstatus")] !== startNow.id) differences.push("ofs_fieldservicesetting.ofs_startnowstatus");
     const m = BOOKING_SETUP_METADATA, id = (list, name) => list.find((x) => x.ofs_name === name).id;
     const lookups = { ofs_defaultbookingcommittedstatus: id(BOOKING_STATUSES, m.committed), ofs_defaultbookingcanceledstatus: id(BOOKING_STATUSES, m.canceled), ofs_defaultbookingcompletedstatus: id(BOOKING_STATUSES, m.completed),
       ofs_defaultrequirementactivestatus: id(REQUIREMENT_STATUSES, m.requirementActive), ofs_defaultrequirementcompletedstatus: id(REQUIREMENT_STATUSES, m.requirementCompleted), ofs_defaultrequirementcanceledstatus: id(REQUIREMENT_STATUSES, m.requirementCanceled) };
@@ -655,15 +658,18 @@ const SCENARIOS = {
     const s3dates = await datesOf(s3);
     const wo3 = await generate(s3dates[0].ofs_agreementbookingdateid); created.push(["ofs_workorder", wo3]);
     check("no Preferred Start Time: the work order waits unbooked (BL16.10)", (await list("ofs_bookableresourcebooking", `_ofs_workorder_value eq ${wo3}`, "ofs_name")).length, 0);
+    const req3 = await read("ofs_resourcerequirement", (await primaryRequirement(wo3)).ofs_resourcerequirementid, "_ofs_assignedto_value,ofs_assignedon");
+    check("…but the preferred resource is assigned the job and picks the time (BL21.2, D52)", [req3[lk("ofs_assignedto")], !!req3.ofs_assignedon], [d.resource2, true]);
     await update("ofs_agreementbookingsetup", s3, { ofs_preferredstarttime: "2000-01-01T07:30:00Z" });
     await update("ofs_bookableresource", d.resource2, { statecode: 1, statuscode: 2 });
     const s3dates2 = (await datesOf(s3)).filter((x) => x.ofs_status === DATE.Active);
     const wo4 = await generate(s3dates2[0].ofs_agreementbookingdateid); created.push(["ofs_workorder", wo4]);
-    const bk4 = await list("ofs_bookableresourcebooking", `_ofs_workorder_value eq ${wo4}`, "ofs_starttime,ofs_endtime,_ofs_resource_value");
+    const bk4 = await list("ofs_bookableresourcebooking", `_ofs_workorder_value eq ${wo4}`, "ofs_bookableresourcebookingid,ofs_starttime,ofs_endtime,_ofs_resource_value");
     await update("ofs_bookableresource", d.resource2, { statecode: 0, statuscode: 1 });
     const req4 = await primaryRequirement(wo4);
     check("an inactive preferred resource is still booked, for the requirement's duration when there's no Estimated Duration (BL16.10)",
       [bk4.length, bk4[0]?.[lk("ofs_resource")], minutesBetween(bk4[0]?.ofs_starttime, bk4[0]?.ofs_endtime)], [1, d.resource2, req4.ofs_duration || 60]);
+    check("an agreement's own booking is marked Planned By Agreement (BL21.8)", (await read("ofs_bookableresourcebooking", bk4[0]?.ofs_bookableresourcebookingid, "ofs_plannedby")).ofs_plannedby, P + 2);
 
     // 11. Daylight saving time: a summer visit is booked at the same clock time.
     // 15 June next year: inside the 12-month horizon, in summer time.
@@ -937,6 +943,530 @@ const SCENARIOS = {
     let blocked = false;
     try { await del(`${await entitySet("ofs_warehouse")}(${van})`); } catch { blocked = true; }
     check("a warehouse used by a work order product can't be deleted (Restrict, D50)", blocked, true);
+  },
+
+  async flexiblePlanning(d) {
+    console.log("Flexible planning (D52, BL21)");
+    const PLANNED = { Office: P, Technician: P + 1, Agreement: P + 2 };
+    const wo = await newWorkOrder(d);
+    const req = (await primaryRequirement(wo)).ofs_resourcerequirementid;
+    const state = async () => {
+      const r = await read("ofs_resourcerequirement", req, "_ofs_assignedto_value,ofs_assignedon,ofs_openforpickup");
+      return { to: r[lk("ofs_assignedto")] ?? null, on: r.ofs_assignedon ?? null, open: r.ofs_openforpickup ?? false, etag: r["@odata.etag"] };
+    };
+    const assign = async (resourceId) => update("ofs_resourcerequirement", req, resourceId ? await b("ofs_resourcerequirement", "ofs_assignedto", resourceId) : { "ofs_AssignedTo@odata.bind": null });
+
+    check("a new job is neither assigned nor open for pickup", [(await state()).to, (await state()).open], [null, false]);
+    const t0 = Date.now();
+    await assign(d.resource);
+    let s1 = await state();
+    check("assigning sets Assigned On to now (BL21.2)", [s1.to, !!s1.on && Math.abs(Date.parse(s1.on) - t0) < 5 * 60000], [d.resource, true]);
+
+    await update("ofs_resourcerequirement", req, { ofs_openforpickup: true });
+    s1 = await state();
+    check("opening an assigned job for pickup takes it off its technician (BL21.4)", [s1.open, s1.to, s1.on], [true, null, null]);
+
+    await assign(d.resource2);
+    s1 = await state();
+    check("assigning a job open for pickup closes it for pickup (BL21.4)", [s1.open, s1.to, !!s1.on], [false, d.resource2, true]);
+
+    // Take (BL21.5): first one wins, through the row version, with no plugin.
+    await update("ofs_resourcerequirement", req, { ofs_openforpickup: true });
+    const open = await state();
+    await patch(`${await entitySet("ofs_resourcerequirement")}(${req})`, await b("ofs_resourcerequirement", "ofs_assignedto", d.resource), { headers: { "If-Match": open.etag } });
+    let second = "saved";
+    try { await patch(`${await entitySet("ofs_resourcerequirement")}(${req})`, await b("ofs_resourcerequirement", "ofs_assignedto", d.resource2), { headers: { "If-Match": open.etag } }); }
+    catch (e) { second = e.status; }
+    s1 = await state();
+    check("Take: the first technician gets the job and the second is refused (412) (BL21.5)", [s1.to, s1.open, second], [d.resource, false, 412]);
+
+    await assign(null);
+    s1 = await state();
+    check("unassigning clears Assigned On (BL21.2)", [s1.to, s1.on], [null, null]);
+
+    // Planned By (BL21.8)
+    const office = await newBooking(d, req, d.resource, 8, 1);
+    check("a booking made without Planned By is Office (BL21.8)", (await read("ofs_bookableresourcebooking", office, "ofs_plannedby")).ofs_plannedby, PLANNED.Office);
+    const tech = await create("ofs_bookableresourcebooking", { ofs_starttime: iso(Date.UTC(2026, 11, 8, 8)), ofs_endtime: iso(Date.UTC(2026, 11, 8, 9)), ofs_plannedby: PLANNED.Technician,
+      ...(await b("ofs_bookableresourcebooking", "ofs_resourcerequirement", req)), ...(await b("ofs_bookableresourcebooking", "ofs_resource", d.resource)) });
+    check("a booking the technician planned keeps Technician (BL21.8)", (await read("ofs_bookableresourcebooking", tech, "ofs_plannedby")).ofs_plannedby, PLANNED.Technician);
+
+    // A job booked at a time is no longer open for pickup (BL21.4).
+    const wo2 = await newWorkOrder(d);
+    const req2 = (await primaryRequirement(wo2)).ofs_resourcerequirementid;
+    await update("ofs_resourcerequirement", req2, { ofs_openforpickup: true });
+    await newBooking(d, req2, d.resource2, 12, 1);
+    check("booking a job open for pickup closes it for pickup (BL21.4)", (await read("ofs_resourcerequirement", req2, "ofs_openforpickup")).ofs_openforpickup, false);
+
+    // Preference Type (BL21.5)
+    const pref = await create("ofs_requirementresourcepreference", { ...(await b("ofs_requirementresourcepreference", "ofs_bookableresource", d.resource)), ...(await b("ofs_requirementresourcepreference", "ofs_workorder", wo)) });
+    const restricted = await create("ofs_requirementresourcepreference", { ofs_preferencetype: P + 1, ...(await b("ofs_requirementresourcepreference", "ofs_bookableresource", d.resource2)), ...(await b("ofs_requirementresourcepreference", "ofs_account", d.account)) });
+    check("a preference is Preferred unless set to Restricted (BL21.5)", [(await read("ofs_requirementresourcepreference", pref, "ofs_preferencetype")).ofs_preferencetype, (await read("ofs_requirementresourcepreference", restricted, "ofs_preferencetype")).ofs_preferencetype], [P, P + 1]);
+
+    // Views (BL21.3, BL21.9)
+    const inView = async (name, id) => {
+      const v = (await list("savedquery", `returnedtypecode eq 'ofs_resourcerequirement' and name eq '${name}'`, "savedqueryid"))[0];
+      return (await get(`${await entitySet("ofs_resourcerequirement")}?savedQuery=${v.savedqueryid}`)).value.some((r) => r.ofs_resourcerequirementid === id);
+    };
+    const wo3 = await newWorkOrder(d);
+    const req3 = (await primaryRequirement(wo3)).ofs_resourcerequirementid;
+    check("a new job is in To Plan, not in Assigned or Open for Pickup", [await inView("Requirements To Plan", req3), await inView("Assigned Jobs", req3), await inView("Open for Pickup", req3)], [true, false, false]);
+    await update("ofs_resourcerequirement", req3, { ofs_openforpickup: true });
+    check("open for pickup: in Open for Pickup only", [await inView("Requirements To Plan", req3), await inView("Open for Pickup", req3)], [false, true]);
+    await update("ofs_resourcerequirement", req3, await b("ofs_resourcerequirement", "ofs_assignedto", d.resource));
+    check("assigned: in Assigned only", [await inView("Assigned Jobs", req3), await inView("Open for Pickup", req3), await inView("Requirements To Plan", req3)], [true, false, false]);
+    check("a booked job isn't in To Plan", await inView("Requirements To Plan", req), false);
+    const wo5 = await newWorkOrder(d);
+    const req5 = (await primaryRequirement(wo5)).ofs_resourcerequirementid;
+    const active5 = await inView("Active Requirements", req5);
+    await update("ofs_resourcerequirement", req5, { ofs_openforpickup: true });
+    const open5 = await inView("Active Requirements", req5);
+    await update("ofs_resourcerequirement", req5, await b("ofs_resourcerequirement", "ofs_assignedto", d.resource));
+    check("Active Requirements leaves out jobs open for pickup or assigned (BL21.9)", [active5, open5, await inView("Active Requirements", req5)], [true, false, false]);
+
+    // Booked for someone else, the job stays its technician's (BL21.12).
+    const wo4 = await newWorkOrder(d);
+    const req4 = (await primaryRequirement(wo4)).ofs_resourcerequirementid;
+    const owner4 = async () => {
+      const r = await read("ofs_resourcerequirement", req4, "_ofs_assignedto_value,ofs_assignedon");
+      return [r[lk("ofs_assignedto")] ?? null, r.ofs_assignedon ?? null];
+    };
+    await update("ofs_resourcerequirement", req4, await b("ofs_resourcerequirement", "ofs_assignedto", d.resource));
+    await newBooking(d, req4, d.resource, 8, 1);
+    check("a booking for the job's technician keeps Assigned To (BL21.12)", (await owner4())[0], d.resource);
+    await newBooking(d, req4, d.resource2, 10, 1);
+    const [kept4, on4] = await owner4();
+    check("a booking for someone else keeps Assigned To and Assigned On (BL21.12)", [kept4, !!on4], [d.resource, true]);
+
+    // A deactivated technician's jobs go back to the office (BL21.13).
+    const leaver = await create("ofs_bookableresource", { ofs_name: "OFS TEST Leaver", ofs_resourcetype: P, ofs_timezone: 105 });
+    await update("ofs_resourcerequirement", req4, await b("ofs_resourcerequirement", "ofs_assignedto", leaver));
+    await update("ofs_bookableresource", leaver, { statecode: 1, statuscode: 2 });
+    check("deactivating a resource gives its jobs back (BL21.13)", await owner4(), [null, null]);
+  },
+
+  async geocoding(d) {
+    console.log("Geocoding (D52, BL21.10) without a working key");
+    const settings = (await list("ofs_fieldservicesetting", "statecode eq 0", "ofs_fieldservicesettingid,ofs_autogeocodeaddresses,ofs_azuremapskey"))[0];
+    if (!settings) { check("Field Service Settings exists", false, true); return; }
+    const restore = { ofs_autogeocodeaddresses: settings.ofs_autogeocodeaddresses ?? false, ofs_azuremapskey: settings.ofs_azuremapskey ?? null };
+    try {
+      await update("ofs_fieldservicesetting", settings.ofs_fieldservicesettingid, { ofs_autogeocodeaddresses: false });
+      await expectError("Geocode Missing asks for the setting and the key first (BL21.10)", () => post("ofs_GeocodeMissing", {}), "Auto Geo Code Addresses");
+
+      // A key Azure Maps refuses: the save still works and nothing is stored.
+      await update("ofs_fieldservicesetting", settings.ofs_fieldservicesettingid, { ofs_autogeocodeaddresses: true, ofs_azuremapskey: "not-a-real-key" });
+      const site = await create("ofs_functionallocation", { ofs_name: "OFS TEST Site", ofs_address1: "Rådhuspladsen 1", ofs_postalcode: "1550", ofs_city: "København", ofs_country: "Denmark" });
+      // Background jobs that succeed are deleted (asyncautodelete), so: wait until none is left for the record, then none may have failed.
+      await new Promise((r) => setTimeout(r, 10000));
+      await waitFor("geocode job done", async () => (await list("asyncoperation", `_regardingobjectid_value eq ${site} and statecode ne 3`, "asyncoperationid")).length === 0, 120000);
+      const failedJobs = await list("asyncoperation", `_regardingobjectid_value eq ${site} and statuscode eq 31`, "asyncoperationid");
+      const row = await read("ofs_functionallocation", site, "ofs_latitude,ofs_longitude");
+      check("with a key Azure Maps refuses, the save works, the background job doesn't fail, and no coordinates are stored",
+        [failedJobs.length, row.ofs_latitude ?? null, row.ofs_longitude ?? null], [0, null, null]);
+      const typed = await create("ofs_functionallocation", { ofs_name: "OFS TEST Typed", ofs_address1: "Somewhere 2", ofs_latitude: 55.67594, ofs_longitude: 12.56553 });
+      await new Promise((r) => setTimeout(r, 15000));
+      const kept = await read("ofs_functionallocation", typed, "ofs_latitude,ofs_longitude");
+      check("coordinates given with the address are kept (BL21.10)", [kept.ofs_latitude, kept.ofs_longitude], [55.67594, 12.56553]);
+      const r = await post("ofs_GeocodeMissing", { Skip: 1000000 });
+      check("Geocode Missing runs and reports what it did; Skip passes over records (BL21.10)", [r.Found, r.NotFound, r.Failed, r.Remaining], [0, 0, 0, 0]);
+      await expectError("Geocode Missing refuses a table it doesn't know (BL21.10)", () => post("ofs_GeocodeMissing", { Tables: "lead" }), "doesn't know the table");
+      // A work order at its customer's address copies the customer's position. The key is refused, so this can't come from Azure Maps.
+      const customer = await create("account", { name: "OFS TEST Copied position", address1_line1: "Testvej 1", address1_postalcode: "8000", address1_city: "Aarhus", address1_latitude: 1.11111, address1_longitude: 2.22222 });
+      const job = await create("ofs_workorder", { ...(await b("ofs_workorder", "ofs_workordertype", d.woType)), ...(await b("ofs_workorder", "ofs_serviceaccount", customer)),
+        ofs_address1: "testvej 1", ofs_postalcode: "8000", ofs_city: "Aarhus" });
+      const position = async () => { const w = await read("ofs_workorder", job, "ofs_latitude,ofs_longitude"); return [w.ofs_latitude ?? null, w.ofs_longitude ?? null]; };
+      await waitFor("position copied", async () => (await position())[0] !== null, 60000);
+      check("a work order copies its customer's position when the address is the same (BL21.10)", await position(), [1.11111, 2.22222]);
+      await update("ofs_workorder", job, { ofs_latitude: null, ofs_longitude: null });
+      await post("ofs_GeocodeMissing", { Tables: "ofs_organizationalunit" });
+      check("Geocode Missing leaves the kinds not chosen alone (BL21.10)", await position(), [null, null]);
+      const copied = await post("ofs_GeocodeMissing", { Tables: "ofs_workorder" });
+      check("Geocode Missing copies a known position and counts it (BL21.10)", [copied.Copied >= 1, ...(await position())], [true, 1.11111, 2.22222]);
+      // Skip all but the last record without coordinates: Azure Maps refuses the key, so it counts as failed and nothing changes.
+      const SOURCES = [["account", "address1_", "address1_line1", true], ["contact", "address1_", "address1_line1", true, "ofs_bookableresource_contactid"], ["systemuser", "address1_", "address1_line1", false, "ofs_bookableresource_userid"],
+        ["ofs_functionallocation", "ofs_", "ofs_address1", true], ["ofs_workorder", "ofs_", "ofs_address1", true], ["ofs_organizationalunit", "ofs_", "ofs_address1", true]];
+      let total = 0;
+      for (const [table, pre, street, active, resources] of SOURCES) { // contacts and users: only the resources
+        const filter = `${pre}latitude eq null and (${street} ne null or ${pre}city ne null or ${pre}postalcode ne null) and ${active ? "statecode eq 0" : "isdisabled eq false"}${resources ? ` and ${resources}/any(r:r/statecode eq 0)` : ""}`;
+        total += (await getAll(`${await entitySet(table)}?$select=${table}id&$filter=${filter}`)).length;
+      }
+      const last = await post("ofs_GeocodeMissing", { Skip: total - 1 });
+      check("Geocode Missing calls Azure Maps and counts a refused key as failed, storing nothing (BL21.10)", [last.Found, last.NotFound, last.Failed, last.Remaining], [0, 0, 1, 0]);
+    } finally {
+      await update("ofs_fieldservicesetting", settings.ofs_fieldservicesettingid, restore);
+    }
+  },
+
+  // Asks Azure Maps for about ten routes with the environment's own key, so it only runs when named: --only=drivetimes.
+  async drivetimes(d) {
+    if (!only.includes("drivetimes")) return;
+    console.log("Drive times from Azure Maps (D52, BL21.19)");
+    const settings = (await list("ofs_fieldservicesetting", "statecode eq 0", "ofs_fieldservicesettingid,ofs_calculatetravel,ofs_azuremapsdrivetimes"))[0];
+    const set = (on) => update("ofs_fieldservicesetting", settings.ofs_fieldservicesettingid, { ofs_calculatetravel: true, ofs_azuremapsdrivetimes: on });
+    try {
+      await set(true);
+      const depot = await create("ofs_organizationalunit", { ofs_name: "OFS TEST Depot", ofs_latitude: 55.70754, ofs_longitude: 9.51953 }); // Vejle
+      const tech = async (name) => create("ofs_bookableresource", { ofs_name: name, ofs_resourcetype: P, ofs_timezone: 105, ofs_startlocation: P + 1, ...(await b("ofs_bookableresource", "ofs_organizationalunit", depot)) });
+      const [ann, bob] = [await tech("OFS TEST Ann"), await tech("OFS TEST Bob")];
+      const site = async (lat, lon) => (await primaryRequirement(await newWorkOrder(d, { ofs_latitude: lat, ofs_longitude: lon }))).ofs_resourcerequirementid;
+      const aarhus = await site(56.11058, 10.13252), horsens = await site(55.87032, 9.85945), unknown = await site(null, null);
+      // A Tuesday at least a week ahead.
+      const day = new Date(Date.now() + 7 * 86400000); day.setUTCDate(day.getUTCDate() + ((2 - day.getUTCDay() + 7) % 7));
+      const at = (hour) => iso(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate(), hour));
+      const book = async (req, who, hour) => create("ofs_bookableresourcebooking", { ofs_starttime: at(hour), ofs_endtime: at(hour + 1),
+        ...(await b("ofs_bookableresourcebooking", "ofs_resourcerequirement", req)), ...(await b("ofs_bookableresourcebooking", "ofs_resource", who)) });
+      const drive = async (id) => { const r = await read("ofs_bookableresourcebooking", id, "ofs_estimatedtravelduration,ofs_estimatedtraveldistance"); return [r.ofs_estimatedtravelduration ?? null, r.ofs_estimatedtraveldistance ?? null]; };
+      const until = (id, test) => waitFor("drive", async () => { const v = await drive(id); return test(v) ? v : null; }, 90000);
+      const near = (v, km) => !!v && v[1] !== null && Math.abs(v[1] - km) < km * 0.2 && v[0] > km * 0.5 && v[0] < km * 2 + 10;
+
+      const first = await book(aarhus, ann, 7);
+      check("a new visit gets its drive from the depot: Vejle to Aarhus, about 67 km", near(await until(first, (v) => v[0] !== null), 67), true);
+      const second = await book(horsens, ann, 11);
+      check("the next visit gets its drive from the visit before it: Aarhus to Horsens, about 37 km", near(await until(second, (v) => v[0] !== null), 37), true);
+
+      // Marked by hand, so asking Azure Maps again would show.
+      for (const id of [first, second]) await update("ofs_bookableresourcebooking", id, { ofs_estimatedtravelduration: 1, ofs_estimatedtraveldistance: 1 });
+      await update("ofs_bookableresourcebooking", first, { ofs_endtime: at(9) });
+      await new Promise((r) => setTimeout(r, 10000));
+      check("a longer visit asks Azure Maps for nothing", [await drive(first), await drive(second)], [[1, 1], [1, 1]]);
+
+      await update("ofs_bookableresourcebooking", first, { ofs_starttime: at(13), ofs_endtime: at(14) });
+      check("a moved visit loses its old drive at once", (await drive(first))[1] === 1, false);
+      check("moved after the other: from Horsens now, about 37 km", near(await until(first, (v) => v[0] !== null), 37), true);
+      check("and the other is driven to from the depot: Vejle to Horsens, about 30 km", near(await until(second, (v) => v[1] !== null && v[1] !== 1), 30), true);
+
+      await update("ofs_bookableresourcebooking", second, await b("ofs_bookableresourcebooking", "ofs_resource", bob));
+      check("given to someone else: the visit after it is driven to from the depot again", near(await until(first, (v) => v[1] > 55), 67), true);
+      const nowhere = await book(unknown, bob, 15);
+      await new Promise((r) => setTimeout(r, 10000));
+      check("a visit whose place isn't known has no drive", await drive(nowhere), [null, null]);
+
+      await set(false);
+      await update("ofs_bookableresourcebooking", first, { ofs_starttime: at(8), ofs_endtime: at(9) });
+      await new Promise((r) => setTimeout(r, 10000));
+      check("turned off: a moved visit has no saved drive", await drive(first), [null, null]);
+      const failedJobs = await list("asyncoperation", `statuscode eq 31 and createdon gt ${iso(Date.now() - 600000)} and contains(name,'BL21.19')`, "asyncoperationid");
+      check("no background job failed", failedJobs.length, 0);
+    } finally {
+      await update("ofs_fieldservicesetting", settings.ofs_fieldservicesettingid, { ofs_calculatetravel: settings.ofs_calculatetravel, ofs_azuremapsdrivetimes: settings.ofs_azuremapsdrivetimes });
+    }
+  },
+
+  async cases(d) {
+    console.log("Cases (D53, BL22)");
+    const CASE = { InProgress: 1, ProblemSolved: 2, Canceled: P + 4, Email: P + 1 };
+    const REPLY = { Keep: P, Reopen: P + 1, NewCase: P + 2 };
+    const me = (await get("WhoAmI")).UserId;
+    const root = (await get("businessunits?$select=businessunitid&$filter=_parentbusinessunitid_value eq null")).value[0].businessunitid;
+    const team = await create("team", { name: "OFS TEST Service desk", teamtype: 0, ...(await b("team", "businessunitid", root)), ...(await b("team", "administratorid", me)) });
+    // A team that owns a case queue holds the Customer Service role, as the administrator guide says.
+    const role = (await get(`roles?$select=roleid&$filter=name eq 'Open Field Service - Customer Service' and _businessunitid_value eq ${root}`)).value[0].roleid;
+    await post(`teams(${team})/teamroles_association/$ref`, { "@odata.id": `${API}/roles(${role})` });
+    const assets = [];
+    for (const name of ["Pump 1", "Pump 2", "Pump 3"]) assets.push(await create("ofs_customerasset", { ofs_name: `OFS TEST ${name}`, ...(await b("ofs_customerasset", "ofs_account", d.account)) }));
+    const caseAsset = async (caseId, asset, extra = {}) => create("ofs_caseasset", { ...(await b("ofs_caseasset", "ofs_case", caseId)), ...(await b("ofs_caseasset", "ofs_customerasset", asset)), ...extra });
+    const incidentsOf = async (wo) => list("ofs_workorderincident", `_ofs_workorder_value eq ${wo} and statecode eq 0`, "ofs_workorderincidentid,ofs_isprimary,_ofs_incidenttype_value,_ofs_customerasset_value,ofs_description");
+    const linked = async (id) => (await read("ofs_caseasset", id, "_ofs_workorderincident_value"))[lk("ofs_workorderincident")] ?? null;
+
+    // A work order made from a case (BL22.4–BL22.6). The form's mapping (BL22.4) is copied here by hand.
+    const c1 = await create("ofs_case", { ofs_title: "OFS TEST Pumps leaking", ofs_description: "Both pumps leak at the seal.",
+      ...(await b("ofs_case", "ofs_account", d.account)), ...(await b("ofs_case", "ofs_incidenttype", d.incidentType)) });
+    const number1 = (await read("ofs_case", c1, "ofs_ticketnumber")).ofs_ticketnumber;
+    check("a case gets a case number CASE-000000 (BL22.1)", /^CASE-\d{6}$/.test(number1 ?? ""), true);
+    const r1 = await caseAsset(c1, assets[0], { ofs_description: "Leaks at the shaft seal." }); // the case's incident type
+    const r2 = await caseAsset(c1, assets[1], await b("ofs_caseasset", "ofs_incidenttype", d.incidentType2));
+    const r3 = await caseAsset(c1, assets[0], await b("ofs_caseasset", "ofs_incidenttype", d.incidentType2)); // the same asset again
+    const r4 = await caseAsset(c1, assets[2], { ofs_addtoworkorder: false });
+    const wo1 = await newWorkOrder(d, { ofs_workordersummary: "Both pumps leak at the seal.", ...(await b("ofs_workorder", "ofs_servicerequest", c1)), ...(await b("ofs_workorder", "ofs_primaryincidenttype", d.incidentType)) });
+    const w1 = await read("ofs_workorder", wo1, "ofs_workordersummary,_ofs_customerasset_value");
+    check("the work order summary is the Case Title and Description (BL22.5)", w1.ofs_workordersummary, "OFS TEST Pumps leaking\n\nBoth pumps leak at the seal.");
+    const inc1 = await incidentsOf(wo1);
+    const summary = inc1.map((i) => [i.ofs_isprimary, i[lk("ofs_incidenttype")], i[lk("ofs_customerasset")]]).sort((a, b) => (b[0] - a[0]) || String(a[2]).localeCompare(String(b[2])));
+    const expected = [[true, d.incidentType, assets[0]], ...[[false, d.incidentType2, assets[0]], [false, d.incidentType2, assets[1]]].sort((a, b) => a[2].localeCompare(b[2]))];
+    check("ticked case assets become incidents; the first with the primary type becomes the primary incident (BL22.6)", summary, expected);
+    check("the primary incident takes the case asset's description, and the work order its asset (BL22.6, BL03.4)",
+      [inc1.find((i) => i.ofs_isprimary)?.ofs_description, w1[lk("ofs_customerasset")]], ["Leaks at the shaft seal.", assets[0]]);
+    check("each converted case asset links to its incident; an unticked one doesn't (BL22.6)", [!!(await linked(r1)), !!(await linked(r2)), !!(await linked(r3)), await linked(r4)], [true, true, true, null]);
+    // Let the primary incident's template copy (in the background) finish, so cleanup finds its lines.
+    await waitFor("template copy", async () => (await list("ofs_workorderservicetask", `_ofs_workorder_value eq ${wo1}`, "ofs_name")).length > 0);
+    // Every work order from the case gets the ticked case assets, until Add to Work Order is No.
+    await update("ofs_caseasset", r3, { ofs_addtoworkorder: false });
+    const wo2 = await newWorkOrder(d, { ...(await b("ofs_workorder", "ofs_servicerequest", c1)), ...(await b("ofs_workorder", "ofs_primaryincidenttype", d.incidentType)) });
+    const inc2 = await incidentsOf(wo2);
+    check("a second work order from the case gets the ticked case assets again, without one set to No since (BL22.6)",
+      inc2.map((i) => [i.ofs_isprimary, i[lk("ofs_incidenttype")], i[lk("ofs_customerasset")]]).sort((a, b) => b[0] - a[0]), [[true, d.incidentType, assets[0]], [false, d.incidentType2, assets[1]]]);
+    check("a case asset links to the incident it became last (BL22.6)", await linked(r1), inc2.find((i) => i.ofs_isprimary)?.ofs_workorderincidentid);
+    check("the first work order keeps its incidents (BL22.6)", (await incidentsOf(wo1)).length, 3);
+    await waitFor("template copy", async () => (await list("ofs_workorderservicetask", `_ofs_workorder_value eq ${wo2}`, "ofs_name")).length > 0);
+
+    // A case without an incident type: the first row with one becomes the primary incident; a row without one is skipped.
+    const c2 = await create("ofs_case", { ofs_title: "OFS TEST No type", ...(await b("ofs_case", "ofs_account", d.account)) });
+    const r5 = await caseAsset(c2, assets[2]);
+    const r6 = await caseAsset(c2, assets[1], await b("ofs_caseasset", "ofs_incidenttype", d.incidentType2));
+    const wo3 = await newWorkOrder(d, await b("ofs_workorder", "ofs_servicerequest", c2));
+    const inc3 = await incidentsOf(wo3);
+    const w3 = await read("ofs_workorder", wo3, "_ofs_primaryincidenttype_value,_ofs_customerasset_value");
+    check("without a primary incident type, the first row becomes the primary incident and fills the work order (BL22.6, BL03.4)",
+      [inc3.length, inc3[0]?.ofs_isprimary, w3[lk("ofs_primaryincidenttype")], w3[lk("ofs_customerasset")]], [1, true, d.incidentType2, assets[1]]);
+    check("a row with no incident type, on a case with none, is skipped (BL22.6)", [await linked(r5), !!(await linked(r6))], [null, true]);
+
+    // Resolving and reopening (BL22.2); a new queue hands the case to the queue's owner (BL22.8).
+    await update("ofs_case", c2, { statecode: 1, statuscode: CASE.ProblemSolved, ofs_resolution: "Seal replaced." });
+    const resolved = (await read("ofs_case", c2, "ofs_resolvedon")).ofs_resolvedon;
+    await update("ofs_case", c2, { statecode: 0, statuscode: CASE.InProgress });
+    check("Resolved On is set when the case is resolved and cleared when it is reopened (BL22.2)", [!!resolved, (await read("ofs_case", c2, "ofs_resolvedon")).ofs_resolvedon ?? null], [true, null]);
+    // The queue's automatic reply is a Contact email template (BL22.11), written here as the template editor stores one.
+    const xsl = (inner) => `<?xml version="1.0" ?><xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0"><xsl:output method="text" indent="no"/><xsl:template match="/data">${inner}</xsl:template></xsl:stylesheet>`;
+    const template = await create("template", { title: "OFS TEST Case received", templatetypecode: "contact", languagecode: 1033, ispersonal: false,
+      subject: xsl("<![CDATA[We received your email]]>"), subjectpresentationxml: "<template><text><![CDATA[We received your email]]></text></template>",
+      body: xsl(`<![CDATA[Dear ]]><xsl:choose><xsl:when test="contact/firstname"><xsl:value-of select="contact/firstname" /></xsl:when><xsl:otherwise><![CDATA[customer]]></xsl:otherwise></xsl:choose><![CDATA[, your case is {CaseNumber}.]]>`),
+      presentationxml: "<template><text><![CDATA[Dear customer, your case is {CaseNumber}.]]></text></template>" });
+    const queue = await create("queue", { name: "OFS TEST Support", ofs_createcases: true, ofs_sendautomaticresponse: true, ofs_responsetemplateid: template,
+      ofs_replytoclosedcase: REPLY.Reopen, "ownerid@odata.bind": `/teams(${team})` });
+    const otherQueue = await create("queue", { name: "OFS TEST Sales", ofs_createcases: false });
+    await update("ofs_case", c2, await b("ofs_case", "ofs_queue", queue));
+    const owner2 = await read("ofs_case", c2, "_ownerid_value");
+    check("moving a case to a queue hands it to the queue's owner (BL22.8)", owner2[lk("ownerid")], team);
+    const c4 = await create("ofs_case", { ofs_title: "OFS TEST Made with a queue", ...(await b("ofs_case", "ofs_queue", queue)), "ownerid@odata.bind": `/systemusers(${me})` });
+    check("a case made by hand with a queue goes to the queue's owner too (BL22.8)", (await read("ofs_case", c4, "_ownerid_value"))[lk("ownerid")], team);
+    // Cases in My Queues: also after someone in the team took the case.
+    await post(`teams(${team})/teammembership_association/$ref`, { "@odata.id": `${API}/systemusers(${me})` });
+    await update("ofs_case", c4, { "ownerid@odata.bind": `/systemusers(${me})` });
+    const inMyQueues = (await get("savedqueries?$select=savedqueryid&$filter=returnedtypecode eq 'ofs_case' and name eq 'Cases in My Queues'")).value[0].savedqueryid;
+    const mine = (await get(`ofs_cases?savedQuery=${inMyQueues}`)).value.map((r) => r.ofs_caseid);
+    check("Cases in My Queues lists the cases on the team's queue, waiting or taken (BL22.8)", [mine.includes(c2), mine.includes(c4)], [true, true]);
+
+    // Email to a queue (BL22.10–BL22.11), as server-side sync would add it.
+    const contact = await create("contact", { firstname: "OFS TEST", lastname: "Customer", emailaddress1: "ofs.test.customer@example.com", ...(await b("contact", "parentcustomerid", d.account, "account")) });
+    const set = await entitySet("email");
+    const incoming = async (subject, to, from, extra = {}) => {
+      const party = (mask, who) => who.contact ? { participationtypemask: mask, [`partyid_contact@odata.bind`]: `/contacts(${who.contact})` }
+        : who.user ? { participationtypemask: mask, [`partyid_systemuser@odata.bind`]: `/systemusers(${who.user})` }
+        : who.account ? { participationtypemask: mask, [`partyid_account@odata.bind`]: `/accounts(${who.account})` }
+        : who.queue ? { participationtypemask: mask, [`partyid_queue@odata.bind`]: `/queues(${who.queue})` } : { participationtypemask: mask, addressused: who.address };
+      return create("email", { subject, description: "<p>Hello,</p><p>the pump&nbsp;leaks again.</p>", directioncode: false, email_activity_parties: [party(1, from), party(2, to)], ...extra });
+    };
+    const processEmail = async (id) => post("ofs_ProcessCaseEmail", { EmailId: id });
+    const e1 = await incoming("RE: Pump broken", { queue }, { contact });
+    const p1 = await processEmail(e1);
+    console.log(`    (${p1.Outcome})`);
+    const newCase = p1.CaseId;
+    if (newCase && newCase !== "00000000-0000-0000-0000-000000000000") created.push(["ofs_case", newCase]);
+    const nc = await read("ofs_case", newCase, "ofs_title,ofs_description,ofs_caseorigincode,_ofs_queue_value,_ofs_contact_value,_ofs_account_value,_ownerid_value,ofs_ticketnumber");
+    check("an email to a queue with Create Cases makes a case from the subject and text, origin Email (BL22.10)",
+      [nc.ofs_title, nc.ofs_description, nc.ofs_caseorigincode, nc[lk("ofs_queue")], nc[lk("ofs_contact")], nc[lk("ofs_account")], nc[lk("ownerid")]],
+      ["Pump broken", "Hello,\nthe pump leaks again.", CASE.Email, queue, contact, d.account, team]);
+    check("the email is regarding the new case (BL22.10)", (await read("email", e1, "_regardingobjectid_value"))[lk("regardingobjectid")], newCase);
+    const ack = await list("email", `_regardingobjectid_value eq ${newCase} and directioncode eq true`, "activityid,subject,description");
+    check("the automatic reply is the queue's email template, filled in for the contact, written on the case for the flow to send (BL22.11)",
+      [ack.length, ack[0]?.activityid, ack[0]?.subject, !!ack[0]?.description.includes(`Dear OFS TEST, your case is ${nc.ofs_ticketnumber}.`)],
+      [1, p1.AcknowledgementId, `We received your email [${nc.ofs_ticketnumber}]`, true]);
+    check("processing the same email again changes nothing (BL22.10)", (await processEmail(e1)).CaseId, newCase);
+
+    // Last Email Received and Unread Email (BL22.18): the newest received email of the case, and whether someone has read it.
+    const mailState = async (id) => { const r = await read("ofs_case", id, "ofs_lastemailreceived,ofs_unreademail"); return [r.ofs_lastemailreceived ?? null, r.ofs_unreademail]; };
+    const arrived = async (id) => (await read("email", id, "createdon")).createdon;
+    const markRead = async (id) => update("ofs_case", id, { ofs_unreademail: false });
+    check("a new case from an email is unread, with the email's time as Last Email Received (BL22.18)", await mailState(newCase), [await arrived(e1), true]);
+    await markRead(newCase);
+
+    const e2 = await incoming(`Re: [${nc.ofs_ticketnumber}] more photos`, { queue }, { contact });
+    const p2 = await processEmail(e2);
+    check("an email with the case number in its subject joins that case (BL22.10)", [p2.CaseId, (await read("email", e2, "_regardingobjectid_value"))[lk("regardingobjectid")]], [newCase, newCase]);
+    check("a further email makes the case unread again, with its own time (BL22.18)", await mailState(newCase), [await arrived(e2), true]);
+    await markRead(newCase);
+    // An older email linked by hand afterwards isn't the newest one, so the case stays read.
+    const older = await incoming("Pump broken, photo", { queue }, { contact }, { overriddencreatedon: "2026-01-05T08:00:00Z", ...(await b("email", "regardingobjectid", newCase, "ofs_case")) });
+    check("an older email linked to the case later changes neither (BL22.18)", [(await arrived(older)).slice(0, 10), ...(await mailState(newCase))], ["2026-01-05", await arrived(e2), false]);
+    const e3 = await incoming("Automatic reply: Pump broken", { queue }, { contact }, { internetmessageheaders: JSON.stringify({ "Auto-Submitted": "auto-replied" }) });
+    const p3 = await processEmail(e3);
+    check("an automatic reply makes no case (BL22.10)", [p3.Outcome.startsWith("Skipped"), (await read("email", e3, "_regardingobjectid_value"))[lk("regardingobjectid")] ?? null], [true, null]);
+    const e4 = await incoming("Price list please", { queue: otherQueue }, { contact });
+    check("email to a queue without Create Cases is left alone (BL22.10)", (await processEmail(e4)).Outcome.startsWith("Skipped"), true);
+    const e5 = await incoming("New customer", { queue }, { address: "ofs.test.unknown@example.com" });
+    const p5 = await processEmail(e5);
+    if (p5.CaseId && p5.CaseId !== "00000000-0000-0000-0000-000000000000") created.push(["ofs_case", p5.CaseId]);
+    const unknown = await read("ofs_case", p5.CaseId, "_ofs_contact_value,_ofs_account_value");
+    check("an unknown sender still makes a case, without contact or account (BL22.10)", [unknown[lk("ofs_contact")] ?? null, unknown[lk("ofs_account")] ?? null], [null, null]);
+
+    // Replies to a closed case (BL22.15).
+    const caseState = async (id) => { const r = await read("ofs_case", id, "statecode,statuscode,ofs_resolvedon"); return [r.statecode, r.statuscode, !!r.ofs_resolvedon]; };
+    const regardingOf = async (id) => (await read("email", id, "_regardingobjectid_value"))[lk("regardingobjectid")] ?? null;
+    const resolve = async (id) => update("ofs_case", id, { statecode: 1, statuscode: CASE.ProblemSolved, ofs_resolution: "Pump replaced." });
+    await resolve(newCase);
+    const e6 = await incoming(`RE: [${nc.ofs_ticketnumber}] still leaking`, { queue }, { contact });
+    const p6 = await processEmail(e6);
+    console.log(`    (${p6.Outcome})`);
+    check("Reopen Case: a reply to a resolved case reopens it, In Progress, Resolved On cleared (BL22.15)",
+      [p6.CaseId, await regardingOf(e6), ...(await caseState(newCase))], [newCase, newCase, 0, CASE.InProgress, false]);
+    await resolve(newCase);
+    await update("queue", queue, { ofs_resolvedsince: 60 });
+    const e7 = await incoming(`RE: [${nc.ofs_ticketnumber}] thank you`, { queue }, { contact });
+    await processEmail(e7);
+    check("a reply sooner than Resolved Since after closing stays on the closed case (BL22.15)", [await regardingOf(e7), (await caseState(newCase))[0]], [newCase, 1]);
+    const e8 = await incoming("Automatic reply: Pump broken", { queue }, { contact }, { internetmessageheaders: JSON.stringify({ "Auto-Submitted": "auto-replied" }),
+      ...(await b("email", "regardingobjectid", newCase, "ofs_case")) });
+    await update("queue", queue, { ofs_resolvedsince: null });
+    await processEmail(e8);
+    check("an automatic reply leaves a closed case closed (BL22.15)", [await regardingOf(e8), (await caseState(newCase))[0]], [newCase, 1]);
+
+    await update("queue", queue, { ofs_replytoclosedcase: REPLY.NewCase });
+    const thread = "6f1c3a2e-0b7d-4c55-9a1e-3d2b8c4e5f60";
+    // As Dataverse links a reply to the email it answers: regarding the closed case, in the same conversation.
+    const e9 = await incoming(`RE: [${nc.ofs_ticketnumber}] broken again`, { queue }, { contact }, { conversationtrackingid: thread, ...(await b("email", "regardingobjectid", newCase, "ofs_case")) });
+    const p9 = await processEmail(e9);
+    // It reached the closed case first and then moved to the new one: only the new case is unread.
+    const [closedState, movedState] = [await mailState(newCase), await mailState(p9.CaseId)];
+    check("an email that moves to a new case leaves the old case read, at the email before it (BL22.18)", [closedState, movedState], [[await arrived(e8), false], [await arrived(e9), true]]);
+    console.log(`    (${p9.Outcome})`);
+    const followUp = p9.CaseId;
+    if (followUp && followUp !== newCase && followUp !== "00000000-0000-0000-0000-000000000000") created.push(["ofs_case", followUp]);
+    const fu = await read("ofs_case", followUp, "ofs_title,statecode,ofs_ticketnumber");
+    const fuAck = await list("email", `_regardingobjectid_value eq ${followUp} and directioncode eq true`, "subject");
+    check("Create New Case: a reply to a closed case makes a new case without the old number, with its own automatic reply; the old case stays closed (BL22.15)",
+      [followUp !== newCase, fu.ofs_title, fu.statecode, await regardingOf(e9), (await caseState(newCase))[0], fuAck[0]?.subject],
+      [true, "broken again", 0, followUp, 1, `We received your email [${fu.ofs_ticketnumber}]`]);
+    const e10 = await incoming(`RE: [${nc.ofs_ticketnumber}] and the valve`, { queue }, { contact }, { conversationtrackingid: thread, ...(await b("email", "regardingobjectid", newCase, "ofs_case")) });
+    const p10 = await processEmail(e10);
+    check("a later reply in the same thread joins that new case instead of making another (BL22.15)", [p10.CaseId, await regardingOf(e10)], [followUp, followUp]);
+    await update("queue", queue, { ofs_replytoclosedcase: REPLY.Keep });
+    const e11 = await incoming(`RE: [${nc.ofs_ticketnumber}] one more thing`, { queue }, { contact });
+    await processEmail(e11);
+    check("Keep on Closed Case: the reply stays on the closed case, which stays closed (BL22.15)", [await regardingOf(e11), (await caseState(newCase))[0]], [newCase, 1]);
+
+    // ---------- Deeper checks of the automatic reply (BL22.11) and closed cases (BL22.15) ----------
+    const NONE = "00000000-0000-0000-0000-000000000000";
+    const keepCase = (id) => { if (id && id !== NONE && !created.some(([, x]) => x === id)) created.push(["ofs_case", id]); return id; };
+    const repliesOn = async (caseId) => list("email", `_regardingobjectid_value eq ${caseId} and directioncode eq true`, "activityid,subject,description,statecode");
+    const tpl = async (title, type, subject, inner) => create("template", { title, templatetypecode: type, languagecode: 1033, ispersonal: false,
+      subject: xsl(`<![CDATA[${subject}]]>`), subjectpresentationxml: `<template><text><![CDATA[${subject}]]></text></template>`,
+      body: xsl(inner), presentationxml: "<template><text><![CDATA[x]]></text></template>" });
+    const accountName = (await read("account", d.account, "name")).name;
+    const unresolvedAllowed = (await get("organizations?$select=allowunresolvedpartiesonemailsend")).value[0].allowunresolvedpartiesonemailsend === true;
+    const tplAccount = await tpl("OFS TEST Account reply", "account", "Thanks from us", `<![CDATA[Hello ]]><xsl:value-of select="account/name" /><![CDATA[, case {CaseNumber}.]]>`);
+    // A User template is filled in by Dataverse for the calling user, which in the plugin is the system: it suits text without user fields.
+    const tplUser = await tpl("OFS TEST User reply", "systemuser", "Case {CaseNumber} received", `<![CDATA[The same text for everyone, case {CaseNumber}.]]>`);
+    const tplNoSubject = await tpl("OFS TEST No subject", "contact", "", `<![CDATA[Got it: {CaseNumber}]]>`);
+    const tplGone = await tpl("OFS TEST Deleted", "contact", "Gone", `<![CDATA[Gone]]>`);
+    await del(`templates(${tplGone})`);
+    const replies = await create("queue", { name: "OFS TEST Replies", ofs_createcases: true, ofs_sendautomaticresponse: false, ofs_replytoclosedcase: REPLY.Reopen, "ownerid@odata.bind": `/teams(${team})` });
+    let n = 0;
+    const newFrom = async (who, settings) => {
+      if (settings) await update("queue", replies, settings);
+      const id = await incoming(`Question ${++n}`, { queue: replies }, who);
+      const r = await processEmail(id);
+      keepCase(r.CaseId);
+      const number = r.CaseId && r.CaseId !== NONE ? (await read("ofs_case", r.CaseId, "ofs_ticketnumber")).ofs_ticketnumber : null;
+      return { ...r, number, replies: r.CaseId && r.CaseId !== NONE ? await repliesOn(r.CaseId) : [] };
+    };
+    let r = await newFrom({ contact }, { ofs_sendautomaticresponse: false, ofs_responsetemplateid: template });
+    check("Send Automatic Response = No: a new case, and no automatic reply (BL22.11)", [r.AcknowledgementId, r.replies.length], [NONE, 0]);
+    r = await newFrom({ contact }, { ofs_sendautomaticresponse: true, ofs_responsetemplateid: null });
+    check("no template on the queue: the standard text with the case number, subject RE: original (BL22.11)",
+      [r.replies.length, r.replies[0]?.subject, !!r.replies[0]?.description.includes(`registered it as case ${r.number}`)], [1, `RE: Question ${n} [${r.number}]`, true]);
+    r = await newFrom({ contact }, { ofs_responsetemplateid: tplGone });
+    check("a deleted template: the standard text, and the outcome says so (BL22.11)",
+      [r.replies.length, !!r.replies[0]?.description.includes("registered it as case"), r.Outcome.includes("no longer exists")], [1, true, true]);
+    r = await newFrom({ contact }, { ofs_responsetemplateid: "Case received" });
+    check("a template name typed instead of an id: the standard text, and the outcome says so (BL22.11)",
+      [r.replies.length, r.Outcome.includes("isn't a template's id")], [1, true]);
+    r = await newFrom({ contact }, { ofs_responsetemplateid: tplAccount });
+    check("an Account template is filled in from the case's account (BL22.11)",
+      [r.replies[0]?.subject, !!r.replies[0]?.description.includes(`Hello ${accountName}, case ${r.number}.`)], [`Thanks from us [${r.number}]`, true]);
+    r = await newFrom({ contact }, { ofs_responsetemplateid: tplUser });
+    check("a User template is used as it is; {CaseNumber} in the subject isn't added twice (BL22.11, BL22.12)",
+      [r.replies[0]?.subject, !!r.replies[0]?.description.includes(`The same text for everyone, case ${r.number}.`)], [`Case ${r.number} received`, true]);
+    r = await newFrom({ contact }, { ofs_responsetemplateid: tplNoSubject });
+    check("a template without a subject: RE: original subject (BL22.11)",
+      [r.replies[0]?.subject, !!r.replies[0]?.description.includes(`Got it: ${r.number}`)], [`RE: Question ${n} [${r.number}]`, true]);
+    r = await newFrom({ address: "ofs.test.stranger@example.com" }, { ofs_responsetemplateid: template });
+    check(`an unknown sender and a Contact template: ${unresolvedAllowed ? "the standard text" : "no reply, since email to unknown addresses is off"} (BL22.11)`,
+      [r.replies.length, unresolvedAllowed ? !!r.replies[0]?.description.includes("registered it as case") : r.Outcome.includes("isn't a known contact")], [unresolvedAllowed ? 1 : 0, true]);
+    // As server-side sync links an address it knows to its record: here an account.
+    const accountSender = await create("account", { name: "OFS TEST Mail Account", emailaddress1: "ofs.test.account@example.com" });
+    r = await newFrom({ account: accountSender }, { ofs_responsetemplateid: template });
+    const accountCase = await read("ofs_case", r.CaseId, "_ofs_account_value,_ofs_contact_value");
+    check("an email from an account: the case gets the account; a Contact template can't be filled, so the standard text (BL22.10, BL22.11)",
+      [accountCase[lk("ofs_account")] ?? null, accountCase[lk("ofs_contact")] ?? null, r.replies.length, !!r.replies[0]?.description.includes("registered it as case")], [accountSender, null, 1, true]);
+    r = await newFrom({ account: accountSender }, { ofs_responsetemplateid: tplUser });
+    check("a User template works for a sender who isn't a contact (BL22.11)", !!r.replies[0]?.description.includes(`The same text for everyone, case ${r.number}.`), true);
+
+    // Closed cases, more ways.
+    await update("queue", replies, { ofs_sendautomaticresponse: false, ofs_replytoclosedcase: REPLY.Reopen, ofs_resolvedsince: null });
+    const c3 = await newFrom({ contact });
+    await update("ofs_case", c3.CaseId, { statecode: 1, statuscode: CASE.Canceled });
+    const e12 = await incoming(`RE: [${c3.number}] please come anyway`, { queue: replies }, { contact });
+    await processEmail(e12);
+    check("a reply to a canceled case reopens it too (BL22.15)", [await regardingOf(e12), ...(await caseState(c3.CaseId))], [c3.CaseId, 0, CASE.InProgress, false]);
+    await update("ofs_case", c3.CaseId, { ofs_resolution: "Filter cleaned." });
+    await resolve(c3.CaseId);
+    await update("ofs_case", c3.CaseId, { ofs_resolution: "Filter cleaned." });
+    const ownerBefore = (await read("ofs_case", c3.CaseId, "_ownerid_value"))[lk("ownerid")];
+    await update("queue", replies, { ofs_resolvedsince: 60 });
+    await update("ofs_case", c3.CaseId, { ofs_resolvedon: iso(Date.now() - 2 * 3600000) });
+    const e13 = await incoming(`RE: [${c3.number}] it stopped again`, { queue: replies }, { contact });
+    await processEmail(e13);
+    const c3row = await read("ofs_case", c3.CaseId, "statecode,ofs_resolution,_ownerid_value");
+    check("a reply after Resolved Since has passed reopens the case; the Resolution and the owner stay (BL22.15)",
+      [c3row.statecode, c3row.ofs_resolution, c3row[lk("ownerid")]], [0, "Filter cleaned.", ownerBefore]);
+    check("processing the reopening email again changes nothing (BL22.10)", [(await processEmail(e13)).CaseId, (await caseState(c3.CaseId))[0]], [c3.CaseId, 0]);
+
+    await resolve(c3.CaseId);
+    await update("queue", replies, { ofs_replytoclosedcase: REPLY.NewCase, ofs_resolvedsince: null, ofs_sendautomaticresponse: false });
+    const e14 = await incoming(`RE: [${c3.number}] new problem`, { queue: replies }, { contact });
+    const p14 = await processEmail(e14);
+    keepCase(p14.CaseId);
+    check("Create New Case with Send Automatic Response = No: a new case without a reply (BL22.15, BL22.11)",
+      [p14.CaseId !== c3.CaseId, p14.AcknowledgementId, (await repliesOn(p14.CaseId)).length, (await caseState(c3.CaseId))[0]], [true, NONE, 0, 1]);
+    check("processing that email again makes no third case (BL22.10)", (await processEmail(e14)).CaseId, p14.CaseId);
+    const newNumber = (await read("ofs_case", p14.CaseId, "ofs_ticketnumber")).ofs_ticketnumber;
+    const e15 = await incoming(`RE: [${c3.number}] [${newNumber}] photos`, { queue: replies }, { contact });
+    check("a subject with an old and a new case number goes on the newer case (BL22.10)", (await processEmail(e15)).CaseId, p14.CaseId);
+    const e16 = await incoming("Automatic reply: new problem", { queue: replies }, { contact }, { internetmessageheaders: JSON.stringify({ "Auto-Submitted": "auto-replied" }),
+      ...(await b("email", "regardingobjectid", c3.CaseId, "ofs_case")) });
+    const p16 = await processEmail(e16);
+    check("an automatic reply to a closed case makes no new case (BL22.15)", [p16.CaseId, await regardingOf(e16), (await caseState(c3.CaseId))[0]], [c3.CaseId, c3.CaseId, 1]);
+    const e17 = await incoming(`RE: [${c3.number}] to you directly`, { user: me }, { contact }, await b("email", "regardingobjectid", c3.CaseId, "ofs_case"));
+    const p17 = await processEmail(e17);
+    check("a reply to a closed case sent to a person, not a case queue, leaves the case closed (BL22.15)", [p17.CaseId, (await caseState(c3.CaseId))[0]], [c3.CaseId, 1]);
+    const e18 = await incoming(`RE: [${c3.number}] to sales`, { queue: otherQueue }, { contact }, await b("email", "regardingobjectid", c3.CaseId, "ofs_case"));
+    await processEmail(e18);
+    check("a reply to a closed case sent to a queue without Create Cases leaves the case closed (BL22.15)", (await caseState(c3.CaseId))[0], 1);
+    await update("queue", replies, { ofs_replytoclosedcase: REPLY.Keep, ofs_resolvedsince: 60 });
+    await update("ofs_case", c3.CaseId, { ofs_resolvedon: iso(Date.now() - 2 * 3600000) });
+    const e19 = await incoming(`RE: [${c3.number}] keep`, { queue: replies }, { contact });
+    await processEmail(e19);
+    check("Keep on Closed Case keeps the reply on the closed case after Resolved Since too (BL22.15)", [await regardingOf(e19), (await caseState(c3.CaseId))[0]], [c3.CaseId, 1]);
+
+    // Email written on a case (BL22.12).
+    const out = await create("email", { subject: "Your pump", directioncode: true, ...(await b("email", "regardingobjectid", newCase, "ofs_case")),
+      email_activity_parties: [{ participationtypemask: 1, "partyid_systemuser@odata.bind": `/systemusers(${me})` }, { participationtypemask: 2, "partyid_contact@odata.bind": `/contacts(${contact})` }] });
+    const outRow = await read("email", out, "subject");
+    const from = (await list("activityparty", `_activityid_value eq ${out} and participationtypemask eq 1`, "_partyid_value"))[0];
+    check("an email written on a case goes out from its queue with the case number in the subject (BL22.12)", [outRow.subject, from?.[lk("partyid")]], [`Your pump [${nc.ofs_ticketnumber}]`, queue]);
+    // Reply All, as Dataverse makes it: from the queue, to the customer and the queue. The queue's address without a record counts too.
+    await update("queue", queue, { emailaddress: "ofs.test.support@example.com" });
+    const party = (mask, who, id) => ({ participationtypemask: mask, [`partyid_${who}@odata.bind`]: `/${who}s(${id})` });
+    const recipients = async (id) => (await list("activityparty", `_activityid_value eq ${id} and (participationtypemask eq 2 or participationtypemask eq 3)`, "_partyid_value,participationtypemask"))
+      .map((p) => [p.participationtypemask, p[lk("partyid")]]);
+    const replyAll = await create("email", { subject: "RE: Your pump", directioncode: true, ...(await b("email", "regardingobjectid", newCase, "ofs_case")),
+      email_activity_parties: [party(1, "queue", queue), party(2, "contact", contact), party(2, "queue", queue), party(3, "queue", otherQueue)] });
+    check("a reply to all leaves the sending queue out of its recipients and keeps the others (BL22.12)",
+      (await recipients(replyAll)).sort((x, y) => x[0] - y[0]), [[2, contact], [3, otherQueue]]);
+    const answersOwn = await create("email", { subject: "RE: Your pump", directioncode: true, ...(await b("email", "regardingobjectid", newCase, "ofs_case")),
+      ...(await b("email", "parentactivityid", out, "email")), email_activity_parties: [party(1, "queue", queue), party(2, "queue", queue)] });
+    check("a reply to the queue's own email goes to the people that email was sent to (BL22.12)", await recipients(answersOwn), [[2, contact]]);
+
+    // Email the queue's own mailbox sent to itself, such as Exchange's test message or the queue in copy of its own email.
+    const before = await mailState(newCase);
+    const own1 = await incoming("Mailbox test message", { queue }, { queue });
+    const own2 = await incoming("Mailbox test message", { queue }, { address: "OFS.test.support@example.com" });
+    const own3 = await incoming(`Your pump [${nc.ofs_ticketnumber}]`, { queue }, { queue }, await b("email", "regardingobjectid", newCase, "ofs_case"));
+    const outcomes = [];
+    for (const id of [own1, own2, own3]) outcomes.push((await processEmail(id)).Outcome);
+    check("email from the queue's own mailbox makes no case (BL22.10)", [outcomes.every((o) => o.startsWith("Skipped: sent by the queue's own")), await regardingOf(own1), await regardingOf(own2)], [true, null, null]);
+    check("nor does it reopen a case or make it unread, and neither does an email that was sent (BL22.10, BL22.18)", [(await caseState(newCase))[0], ...(await mailState(newCase))], [1, ...before]);
   },
 };
 

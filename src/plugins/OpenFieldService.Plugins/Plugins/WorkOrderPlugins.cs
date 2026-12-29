@@ -98,7 +98,7 @@ namespace OpenFieldService.Plugins
 
     /// <summary>
     /// Work order, after it is created (post-operation, synchronous).
-    /// BL01.7 / BL04.1 the primary requirement · BL03.1 the primary incident.
+    /// BL01.7 / BL04.1 the primary requirement · BL03.1 the primary incident · BL22.6 the case's assets.
     /// </summary>
     public class WorkOrderPostCreate : OfsPlugin
     {
@@ -107,9 +107,14 @@ namespace OpenFieldService.Plugins
         protected override void Execute(Run run)
         {
             var id = run.Context.PrimaryEntityId;
-            var workOrder = run.System.Retrieve("ofs_workorder", id, new ColumnSet("ofs_name", "ofs_priority", "ownerid", "ofs_primaryincidenttype", "ofs_customerasset", "ofs_serviceterritory"));
+            var workOrder = run.System.Retrieve("ofs_workorder", id, new ColumnSet("ofs_name", "ofs_priority", "ownerid", "ofs_primaryincidenttype", "ofs_customerasset", "ofs_serviceterritory", "ofs_servicerequest"));
             run.Requirements.EnsurePrimary(workOrder);
             run.Incidents.EnsurePrimaryIncident(workOrder, workOrder.GetAttributeValue<EntityReference>("ofs_primaryincidenttype"));
+            if (workOrder.GetAttributeValue<EntityReference>("ofs_servicerequest") != null)
+            {
+                var made = new Cases(run.System, run.Tagged, run.Local.TracingService).CopyAssetsToWorkOrder(workOrder);
+                run.Trace("{0} case assets added as work order incidents.", made);
+            }
         }
     }
 

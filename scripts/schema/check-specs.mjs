@@ -11,7 +11,7 @@ import { TABLES, CALCULATED } from "./tables.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const specDir = join(here, "..", "..", "architecture", "02-data-model", "tables");
-const SKIP_TABLES = new Set(["ofs_organizationalunit"]); // Not in the first version (D25)
+const SKIP_TABLES = new Set(); // None: Organizational Unit came back with D52
 // Documented but not built yet: none at the moment.
 const PLANNED_TABLES = new Set();
 const PLANNED_COLUMNS = new Set();

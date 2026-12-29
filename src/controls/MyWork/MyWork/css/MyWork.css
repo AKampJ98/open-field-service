@@ -1,0 +1,127 @@
+/* Open Field Service · My work (D52, BL21.6): a phone-first list of cards with large tap targets. */
+.ofs-mw { box-sizing: border-box; height: 100%; overflow-y: auto; padding: 8px 10px 24px; background: #f5f5f5; color: #242424;
+  font-family: "Segoe UI", -apple-system, system-ui, sans-serif; font-size: 14px; -webkit-overflow-scrolling: touch; }
+.ofs-mw *, .ofs-mw *::before, .ofs-mw *::after { box-sizing: border-box; }
+.ofs-mw.ofs-mw-busy { cursor: progress; }
+.ofs-mw.ofs-mw-busy .ofs-mw-btn { opacity: .6; pointer-events: none; }
+.ofs-mw-head { display: flex; align-items: center; gap: 8px; margin: 2px 0 6px; }
+.ofs-mw-title { margin: 0; font-size: 20px; font-weight: 600; }
+.ofs-mw-spacer { flex: 1 1 auto; }
+.ofs-mw-offline { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #fff4ce; color: #6b4b00; }
+.ofs-mw-iconbtn { min-width: 40px; min-height: 40px; border: 1px solid #d1d1d1; border-radius: 6px; background: #fff; font-size: 18px; cursor: pointer; }
+.ofs-mw-message { margin: 0 0 8px; padding: 8px 10px; border-radius: 6px; background: #dff6dd; color: #0e4e0e; }
+.ofs-mw-message.ofs-mw-error { background: #fde7e9; color: #a4262c; }
+.ofs-mw-section { margin-top: 12px; }
+.ofs-mw-h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #424242; }
+.ofs-mw-card { display: grid; gap: 3px; margin-bottom: 8px; padding: 10px 12px; background: #fff; border: 1px solid #e0e0e0; border-left: 4px solid #3a9e6e; border-radius: 8px; cursor: pointer; }
+.ofs-mw-card:active { background: #f0f0f0; }
+.ofs-mw-now { border-left-color: #0f6cbd; background: #f3f8fd; }
+.ofs-mw-done { opacity: .6; border-left-color: #8a8886; }
+.ofs-mw-risk { border-left-color: #d13438; }
+.ofs-mw-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ofs-mw-center { justify-content: center; margin: 6px 0; }
+.ofs-mw-strong { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofs-mw-muted { color: #616161; font-size: 13px; }
+.ofs-mw-time { font-variant-numeric: tabular-nums; color: #0f6cbd; font-weight: 600; white-space: nowrap; }
+.ofs-mw-by { font-size: 12px; color: #616161; font-style: italic; }
+.ofs-mw-order { flex: 0 0 auto; min-width: 22px; height: 22px; border-radius: 11px; background: #e6e6e6; text-align: center; line-height: 22px; font-size: 12px; font-weight: 600; }
+.ofs-mw-new { flex: 0 0 auto; font-size: 11px; font-weight: 600; color: #fff; background: #0f6cbd; padding: 1px 7px; border-radius: 9px; }
+.ofs-mw-riskline { color: #a4262c; font-weight: 600; font-size: 13px; }
+.ofs-mw-travel { margin: -2px 0 6px 12px; font-size: 12px; color: #8a5a00; }
+.ofs-mw-empty { padding: 10px 12px; color: #616161; background: #fff; border: 1px dashed #d1d1d1; border-radius: 8px; }
+.ofs-mw-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ofs-mw-btn { min-height: 40px; padding: 0 16px; border: 1px solid #d1d1d1; border-radius: 6px; background: #fff; color: #242424; font: inherit; font-weight: 600; cursor: pointer; }
+.ofs-mw-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ofs-mw-primary { background: #0f6cbd; border-color: #0f6cbd; color: #fff; }
+.ofs-mw-danger { background: #c50f1f; border-color: #c50f1f; color: #fff; }
+.ofs-mw-quiet { border-color: transparent; background: transparent; color: #616161; }
+.ofs-mw-small { min-width: 44px; min-height: 36px; border: 1px solid #d1d1d1; border-radius: 6px; background: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.ofs-mw-link { justify-self: start; border: 0; background: none; padding: 4px 0; color: #0f6cbd; font: inherit; text-decoration: underline; cursor: pointer; }
+.ofs-mw-more { width: 100%; }
+.ofs-mw-sheetback { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; justify-content: center; }
+.ofs-mw-sheet { width: 100%; max-width: 520px; padding: 14px 16px 18px; background: #fff; border-radius: 12px 12px 0 0; box-shadow: 0 -4px 16px rgba(0,0,0,.2); display: grid; gap: 8px; }
+.ofs-mw-big { min-width: 150px; text-align: center; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ofs-mw-field { display: grid; gap: 4px; font-size: 13px; color: #424242; }
+.ofs-mw-input { min-height: 40px; padding: 0 10px; border: 1px solid #d1d1d1; border-radius: 6px; font: inherit; }
+/* Tabs, pills and the Calendar. */
+.ofs-mw-tabs { display: flex; gap: 0; margin: 0 0 8px; padding: 3px; background: #e6e6e6; border-radius: 8px; }
+.ofs-mw-tab { flex: 1 1 0; min-height: 36px; border: 0; border-radius: 6px; background: transparent; color: #424242; font: inherit; font-weight: 600; cursor: pointer; }
+.ofs-mw-tab.ofs-mw-on { background: #fff; color: #242424; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.ofs-mw-pill { flex: 0 0 auto; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 9px; white-space: nowrap; background: #e6e6e6; color: #424242; }
+.ofs-mw-pill-booked { background: #ebf3fc; color: #0b3a66; }
+.ofs-mw-pill-way { background: #fdf0e6; color: #8a3707; }
+.ofs-mw-pill-going { background: #0f6cbd; color: #fff; }
+.ofs-mw-pill-done { background: #dff6dd; color: #0e4e0e; }
+.ofs-mw-way { border-left-color: #ca5010; background: #fffaf6; }
+.ofs-mw-note { margin: 0 0 6px; }
+.ofs-mw-weeknav { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; }
+.ofs-mw-weektitle { flex: 1 1 auto; text-align: center; font-weight: 600; }
+.ofs-mw-weeknav .ofs-mw-small { padding: 0 10px; }
+.ofs-mw-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 10px; }
+.ofs-mw-stripday { display: grid; justify-items: center; gap: 2px; padding: 6px 2px; border: 1px solid #e0e0e0; border-radius: 8px; background: #fff; font: inherit; color: #242424; cursor: pointer; min-width: 0; }
+.ofs-mw-stripday.ofs-mw-today { border: 2px solid #0f6cbd; }
+.ofs-mw-stripday.ofs-mw-off { background: repeating-linear-gradient(45deg, #f5f5f5 0, #f5f5f5 4px, #ebebeb 4px, #ebebeb 8px); color: #616161; }
+.ofs-mw-stripday.ofs-mw-past { opacity: .75; }
+.ofs-mw-wd { font-size: 11px; color: #616161; }
+.ofs-mw-dn { font-size: 16px; font-weight: 600; }
+.ofs-mw-load { display: flex; width: 100%; height: 6px; border-radius: 3px; background: #fff; border: 1px solid #d1d1d1; overflow: hidden; }
+.ofs-mw-load-off { visibility: hidden; }
+.ofs-mw-seg-booked { background: #2b88d8; }
+.ofs-mw-seg-travel { background: #f7c548; }
+.ofs-mw-dl { font-size: 10px; color: #424242; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ofs-mw-traytext { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.ofs-mw-day { margin-top: 10px; scroll-margin-top: 8px; }
+.ofs-mw-dayhead { display: grid; gap: 1px; margin-bottom: 4px; }
+.ofs-mw-dayhead .ofs-mw-h2 { margin: 0; }
+.ofs-mw-day.ofs-mw-today .ofs-mw-dayhead .ofs-mw-h2 { color: #0f6cbd; }
+.ofs-mw-agenda { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; padding: 8px 10px; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; cursor: pointer; }
+.ofs-mw-gap { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; padding: 6px 10px; border: 1px dashed #b3b3b3; border-radius: 8px; background: #fafafa; }
+.ofs-mw-gap.ofs-mw-tap { cursor: pointer; border-color: #3a9e6e; background: #f6fcf9; }
+.ofs-mw-none { padding: 2px 2px 4px; }
+.ofs-mw-small.ofs-mw-btn { min-height: 34px; padding: 0 12px; font-size: 13px; }
+.ofs-mw-gaplist { display: grid; gap: 8px; max-height: 50vh; overflow-y: auto; padding: 2px; }
+.ofs-mw-gapjob { display: grid; gap: 3px; padding: 10px 12px; background: #fff; border: 1px solid #e0e0e0; border-left: 4px solid #3a9e6e; border-radius: 8px; }
+.ofs-mw-gapjob.ofs-mw-nofit { opacity: .55; border-left-color: #c8c6c4; background: #fafafa; }
+.ofs-mw-bookrow { margin-top: 4px; padding-top: 6px; border-top: 1px solid #f0f0f0; }
+.ofs-mw-bookrow .ofs-mw-time { font-size: 15px; }
+/* The free-time sheet is taller on a phone: more jobs, and more about each, in view. */
+.ofs-mw-sheet.ofs-mw-tall { max-height: 92vh; display: flex; flex-direction: column; }
+.ofs-mw-sheet.ofs-mw-tall > * { flex: 0 0 auto; }
+.ofs-mw-sheet.ofs-mw-tall .ofs-mw-gaplist { flex: 1 1 auto; min-height: 0; max-height: none; }
+.ofs-mw-type { flex: 0 0 auto; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 9px; background: #f0ebf8; color: #5c2e91; white-space: nowrap; }
+.ofs-mw-customer { font-size: 14px; color: #242424; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofs-mw-where { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofs-mw-jobhead { display: grid; gap: 3px; padding: 8px 10px; background: #f7f7f7; border-radius: 8px; }
+/* The jobs not booked yet, in total: on Now and the Calendar. */
+.ofs-mw-total { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 6px; padding: 8px 12px; border: 1px dashed #3a9e6e; border-radius: 8px; background: #effaf4; color: #242424; font: inherit; text-align: left; cursor: pointer; }
+.ofs-mw-totalhours { font-weight: 600; color: #0e5c36; white-space: nowrap; }
+.ofs-mw-toast { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 900; margin: 0; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.ofs-mw-btn.ofs-mw-primary { background: #0f6cbd; border-color: #0f6cbd; color: #fff; }
+.ofs-mw-when { flex: 0 0 auto; display: grid; min-width: 66px; font-size: 13px; line-height: 17px; }
+.ofs-mw-nowrap { white-space: nowrap; }
+.ofs-mw-agenda .ofs-mw-strong { white-space: normal; }
+/* Now, Jobs and Calendar (owner, 18 December 2026). */
+.ofs-mw-count { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: #0f6cbd; color: #fff; font-size: 11px; line-height: 18px; vertical-align: 1px; }
+.ofs-mw-card.ofs-mw-large { gap: 4px; padding: 14px 14px 12px; border-left-width: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.ofs-mw-large .ofs-mw-time { font-size: 17px; }
+.ofs-mw-large > .ofs-mw-strong { font-size: 18px; white-space: normal; }
+.ofs-mw-large .ofs-mw-actions .ofs-mw-btn { flex: 1 1 auto; min-height: 46px; font-size: 16px; }
+.ofs-mw-jobstotal { margin: -2px 0 8px; font-weight: 600; color: #0e5c36; }
+.ofs-mw-calhead { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; }
+.ofs-mw-seg { display: inline-flex; padding: 2px; background: #e6e6e6; border-radius: 6px; }
+.ofs-mw-segbtn { min-height: 30px; padding: 0 14px; border: 0; border-radius: 5px; background: transparent; color: #424242; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ofs-mw-segbtn.ofs-mw-on { background: #fff; color: #242424; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.ofs-mw-month { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-bottom: 10px; }
+.ofs-mw-wdh { text-align: center; font-size: 11px; color: #616161; padding: 2px 0; }
+.ofs-mw-stripday.ofs-mw-mday { padding: 4px 2px 3px; gap: 1px; border-radius: 6px; }
+.ofs-mw-mday .ofs-mw-dn { font-size: 14px; }
+.ofs-mw-mday.ofs-mw-outside { opacity: .45; }
+.ofs-mw-mday.ofs-mw-picked { background: #ebf3fc; border-color: #0f6cbd; box-shadow: inset 0 0 0 1px #0f6cbd; }
+.ofs-mw-mday.ofs-mw-off.ofs-mw-picked { background: #ebf3fc; }
+/* In the month, today is its number on blue; the day picked has the blue frame. */
+.ofs-mw-stripday.ofs-mw-mday.ofs-mw-today { border: 1px solid #e0e0e0; }
+.ofs-mw-mday.ofs-mw-today .ofs-mw-dn { min-width: 22px; padding: 0 5px; border-radius: 11px; background: #0f6cbd; color: #fff; }
+.ofs-mw-stripday.ofs-mw-mday.ofs-mw-picked { border: 1px solid #0f6cbd; }
+/* BL21.20: directions to a visit on its way, in the phone's maps app. */
+.ofs-mw-btn.ofs-mw-maps { border-color: #0f6cbd; color: #0f6cbd; }
+.ofs-mw-large .ofs-mw-actions .ofs-mw-maps { flex: 1 1 0; padding: 0 8px; white-space: nowrap; }

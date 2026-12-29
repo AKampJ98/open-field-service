@@ -55,6 +55,15 @@ namespace OpenFieldService.Plugins.Logic
                 ["ofs_statuscolor"] = "#8764B8",
                 ["ofs_description"] = "The visit is done, but a return visit is needed.",
             };
+            yield return new Entity("ofs_bookingstatus", new Guid("6f1a0001-0000-4000-8000-000000000006"))
+            {
+                ["ofs_name"] = "Traveling",
+                ["ofs_status"] = new OptionSetValue(583120001),
+                ["ofs_fieldservicestatus"] = new OptionSetValue(583120001),
+                ["ofs_statuscompletesworkorder"] = true,
+                ["ofs_statuscolor"] = "#CA5010",
+                ["ofs_description"] = "The technician is on the way to the visit.",
+            };
             yield return new Entity("ofs_requirementstatus", new Guid("6f1a0002-0000-4000-8000-000000000001"))
             {
                 ["ofs_name"] = "Active",
@@ -103,6 +112,7 @@ namespace OpenFieldService.Plugins.Logic
                 ["ofs_generateagreementwoxdaysinadvance"] = 7,
                 ["ofs_agreementrecordgeneration"] = new DateTime(2000, 1, 1, 2, 0, 0, DateTimeKind.Unspecified),
                 ["ofs_autogeneratewoforagreementbooking"] = true,
+                ["ofs_startnowstatus"] = new EntityReference("ofs_bookingstatus", new Guid("6f1a0001-0000-4000-8000-000000000006")),
             };
         }
     }

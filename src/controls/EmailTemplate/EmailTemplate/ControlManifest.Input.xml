@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="EmailTemplate" version="1.0.1" display-name-key="Email Template" description-key="Picks an email template like a lookup and keeps its id in a text column, for the Response Email Template of a queue (D53, BL22.11). Dataverse allows no lookup column to email templates." control-type="standard">
+    <external-service-usage enabled="false" />
+    <property name="value" display-name-key="Template id" description-key="A text column that holds the id of the chosen email template." of-type="SingleLine.Text" usage="bound" required="true" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/EmailTemplate.css" order="1" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

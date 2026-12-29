@@ -27,6 +27,14 @@
                         <control id="ofs_bookableresource" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_bookableresource" disabled="false" />
                       </cell>
                     </row>
+                    <row>
+                      <cell id="{8475591a-0ef7-57f9-83ec-93942cece7cb}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Preference Type" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_preferencetype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_preferencetype" disabled="false" />
+                      </cell>
+                    </row>
                   </rows>
                 </section>
               </sections>

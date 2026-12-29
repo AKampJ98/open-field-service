@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{22e378a6-396a-4f76-897d-7b92c7717b18}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_customerasset" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_caseassetid">
+          <cell name="ofs_customerasset" width="125" />
+          <cell name="ofs_incidenttype" width="125" />
+          <cell name="ofs_addtoworkorder" width="125" />
+          <cell name="ofs_description" width="200" />
+          <cell name="wi.ofs_workorder" width="200" />
+          <cell name="wi.ofs_incidentresolved" width="200" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_caseasset">
+          <attribute name="ofs_caseassetid" />
+          <attribute name="ofs_customerasset" />
+          <attribute name="ofs_incidenttype" />
+          <attribute name="ofs_addtoworkorder" />
+          <attribute name="ofs_description" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="1" />
+          </filter>
+          <link-entity name="ofs_workorderincident" from="ofs_workorderincidentid" to="ofs_workorderincident" link-type="outer" alias="wi">
+            <attribute name="ofs_workorder" />
+            <attribute name="ofs_incidentresolved" />
+          </link-entity>
+          <order attribute="createdon" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.8.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Inactive Case Assets" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

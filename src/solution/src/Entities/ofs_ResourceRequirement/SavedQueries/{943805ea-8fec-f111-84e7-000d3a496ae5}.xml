@@ -35,6 +35,11 @@
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
             <condition attribute="ofs_status" operator="not-null" />
+            <condition attribute="ofs_assignedto" operator="null" />
+            <filter type="or">
+              <condition attribute="ofs_openforpickup" operator="eq" value="0" />
+              <condition attribute="ofs_openforpickup" operator="null" />
+            </filter>
           </filter>
           <link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs">
             <filter>
@@ -54,7 +59,7 @@
       <LocalizedName description="Active Requirements" languagecode="1033" />
     </LocalizedNames>
     <Descriptions>
-      <Description description="Requirements still to schedule, most urgent first (BL15.4)." languagecode="1033" />
+      <Description description="Requirements still to schedule, most urgent first (BL15.4). Jobs assigned to a technician or open for pickup are left out (BL21.9)." languagecode="1033" />
     </Descriptions>
   </savedquery>
 </savedqueries>

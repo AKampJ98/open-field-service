@@ -42,6 +42,14 @@
         <field name="ofs_statuscolor" value="#8764B8" />
         <field name="ofs_description" value="The visit is done, but a return visit is needed." />
       </record>
+      <record id="6f1a0001-0000-4000-8000-000000000006">
+        <field name="ofs_name" value="Traveling" />
+        <field name="ofs_status" value="583120001" />
+        <field name="ofs_fieldservicestatus" value="583120001" />
+        <field name="ofs_statuscompletesworkorder" value="True" />
+        <field name="ofs_statuscolor" value="#CA5010" />
+        <field name="ofs_description" value="The technician is on the way to the visit." />
+      </record>
     </records>
     <m2mrelationships />
   </entity>
@@ -108,6 +116,7 @@
         <field name="ofs_generateagreementwoxdaysinadvance" value="7" />
         <field name="ofs_agreementrecordgeneration" value="2000-01-01T02:00:00.0000000" />
         <field name="ofs_autogeneratewoforagreementbooking" value="True" />
+        <field name="ofs_startnowstatus" value="6f1a0001-0000-4000-8000-000000000006" lookupentity="ofs_bookingstatus" lookupentityname="Traveling" />
       </record>
     </records>
     <m2mrelationships />

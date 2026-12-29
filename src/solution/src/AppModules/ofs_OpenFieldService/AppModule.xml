@@ -13,6 +13,8 @@
     <AppModuleComponent type="1" schemaName="account" />
     <AppModuleComponent type="1" schemaName="annotation" />
     <AppModuleComponent type="1" schemaName="contact" />
+    <AppModuleComponent type="1" schemaName="email" />
+    <AppModuleComponent type="1" schemaName="mailbox" />
     <AppModuleComponent type="1" schemaName="ofs_agreement" />
     <AppModuleComponent type="1" schemaName="ofs_agreementbookingdate" />
     <AppModuleComponent type="1" schemaName="ofs_agreementbookingincident" />
@@ -32,6 +34,9 @@
     <AppModuleComponent type="1" schemaName="ofs_businessclosure" />
     <AppModuleComponent type="1" schemaName="ofs_businessclosurecalendar" />
     <AppModuleComponent type="1" schemaName="ofs_calendarrule" />
+    <AppModuleComponent type="1" schemaName="ofs_case" />
+    <AppModuleComponent type="1" schemaName="ofs_caseasset" />
+    <AppModuleComponent type="1" schemaName="ofs_casecategory" />
     <AppModuleComponent type="1" schemaName="ofs_characteristic" />
     <AppModuleComponent type="1" schemaName="ofs_customerasset" />
     <AppModuleComponent type="1" schemaName="ofs_fieldservicesetting" />
@@ -47,6 +52,8 @@
     <AppModuleComponent type="1" schemaName="ofs_inspectionresponse" />
     <AppModuleComponent type="1" schemaName="ofs_invoice" />
     <AppModuleComponent type="1" schemaName="ofs_invoicedetail" />
+    <AppModuleComponent type="1" schemaName="ofs_knowledgearticle" />
+    <AppModuleComponent type="1" schemaName="ofs_organizationalunit" />
     <AppModuleComponent type="1" schemaName="ofs_postalcode" />
     <AppModuleComponent type="1" schemaName="ofs_priority" />
     <AppModuleComponent type="1" schemaName="ofs_product" />
@@ -72,13 +79,17 @@
     <AppModuleComponent type="1" schemaName="ofs_workorderservicetask" />
     <AppModuleComponent type="1" schemaName="ofs_workordersubstatus" />
     <AppModuleComponent type="1" schemaName="ofs_workordertype" />
+    <AppModuleComponent type="1" schemaName="phonecall" />
+    <AppModuleComponent type="1" schemaName="queue" />
     <AppModuleComponent type="1" schemaName="systemuser" />
+    <AppModuleComponent type="1" schemaName="task" />
     <AppModuleComponent type="1" schemaName="team" />
     <AppModuleComponent type="1" schemaName="territory" />
     <AppModuleComponent type="60" id="{21dd1d3b-90ec-f111-84e7-000d3a496ae5}" />
     <AppModuleComponent type="60" id="{33f91570-72ed-f111-84e7-000d3a496ae5}" />
     <AppModuleComponent type="60" id="{ae5fa276-72ed-f111-84e7-000d3a496ae5}" />
     <AppModuleComponent type="60" id="{b45fa276-72ed-f111-84e7-000d3a496ae5}" />
+    <AppModuleComponent type="60" id="{3e003a1f-60fd-f111-a2d0-000d3a496ae5}" />
     <AppModuleComponent type="60" id="{93568f6b-3e63-42af-b46e-043aa737bdfd}" />
     <AppModuleComponent type="60" id="{200a37c5-2bdd-4a10-8b9a-412b4af1066c}" />
     <AppModuleComponent type="60" id="{c808cf1a-e77b-4df0-8601-539b0f9ed459}" />
@@ -89,6 +100,7 @@
   </AppModuleComponents>
   <AppModuleRoleMaps>
     <Role id="{ea497c85-90ec-f111-84e7-000d3a496ae5}" />
+    <Role id="{6e14ce1f-5efd-f111-a2d0-000d3a496ae5}" />
     <Role id="{fbdb7a8b-90ec-f111-84e7-000d3a496ae5}" />
     <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
     <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />

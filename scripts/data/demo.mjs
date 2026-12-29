@@ -20,10 +20,10 @@ async function ensure(table, nameColumn, body) {
 const b = (t, c, id) => bind(t, c, id);
 
 // Customers and sites
-const nordic = await ensure("account", "name", { name: "Nordic Pumps A/S", accountnumber: "10001", address1_line1: "Industrivej 12", address1_city: "Aarhus", address1_postalcode: "8000", address1_country: "Denmark", address1_latitude: 56.15674, address1_longitude: 10.21076 });
+const nordic = await ensure("account", "name", { name: "Nordic Pumps A/S", accountnumber: "10001", address1_line1: "Industrivej 12", address1_city: "Aarhus", address1_postalcode: "8000", address1_country: "Denmark", address1_latitude: 56.11058, address1_longitude: 10.13252 });
 const city = await ensure("account", "name", { name: "City Lifts ApS", accountnumber: "10002", address1_line1: "Vestergade 4", address1_city: "Vejle", address1_postalcode: "7100", address1_country: "Denmark" });
 const hansen = await ensure("contact", "fullname", { firstname: "Mette", lastname: "Hansen", fullname: "Mette Hansen", address1_line1: "Skovvej 3", address1_city: "Silkeborg", address1_postalcode: "8600", address1_country: "Denmark" });
-const plant = await ensure("ofs_functionallocation", "ofs_name", { ofs_name: "Nordic Pumps – Plant 1", ofs_address1: "Industrivej 12", ofs_city: "Aarhus", ofs_postalcode: "8000", ofs_country: "Denmark", ofs_latitude: 56.15674, ofs_longitude: 10.21076 });
+const plant = await ensure("ofs_functionallocation", "ofs_name", { ofs_name: "Nordic Pumps – Plant 1", ofs_address1: "Industrivej 12", ofs_city: "Aarhus", ofs_postalcode: "8000", ofs_country: "Denmark", ofs_latitude: 56.11058, ofs_longitude: 10.13252 });
 const pumpRoom = await ensure("ofs_functionallocation", "ofs_name", { ofs_name: "Plant 1 – Pump room", ...(await b("ofs_functionallocation", "ofs_parentfunctionallocation", plant)) });
 const pump = await ensure("ofs_customerasset", "ofs_name", { ofs_name: "Pump P-101", ofs_assettag: "P-101", ...(await b("ofs_customerasset", "ofs_account", nordic)), ...(await b("ofs_customerasset", "ofs_functionallocation", pumpRoom)) });
 await ensure("ofs_customerasset", "ofs_name", { ofs_name: "Pump P-101 motor", ofs_assettag: "P-101-M", ...(await b("ofs_customerasset", "ofs_parentasset", pump)) });

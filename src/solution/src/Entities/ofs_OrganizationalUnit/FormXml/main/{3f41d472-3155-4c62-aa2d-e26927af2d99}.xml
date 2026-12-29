@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{3f41d472-3155-4c62-aa2d-e26927af2d99}</formid>
+    <IntroducedVersion>1.0.8.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{dc739676-d411-5223-a43e-8cca5c7977ea}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_general" showlabel="true" showbar="false" locklevel="0" id="{448a8992-1f5f-56db-b074-ba0d615a6275}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a58adaf7-3a00-4b4f-8396-f897bb94698a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_address" showlabel="true" showbar="false" locklevel="0" id="{bc366b3b-da69-53d4-ab51-3e132bd6e213}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Address" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{80239d1c-2038-5a41-859b-dbcb4f32be1a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Street 1" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_address1" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_address1" disabled="false" />
+                      </cell>
+                      <cell id="{bf4f7d70-1ebf-5674-8e4a-82232463494a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Street 2" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_address2" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_address2" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4e4a9a19-848b-5b59-aecd-ba290c74b1f9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Street 3" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_address3" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_address3" disabled="false" />
+                      </cell>
+                      <cell id="{57ecd713-4076-5728-a9dc-73b2b4fcb904}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="City" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_city" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_city" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{490bcd1f-9b92-5651-a7ad-f53ec8a1b631}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="State Or Province" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_stateorprovince" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_stateorprovince" disabled="false" />
+                      </cell>
+                      <cell id="{1bd1f1f4-9aa2-578a-9460-6cbe367bd03c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Postal Code" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_postalcode" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_postalcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a4ecfac2-1e4f-5cd5-b80c-94a20b6de64b}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Country/Region" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_country" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_country" disabled="false" />
+                      </cell>
+                      <cell id="{70adcf23-62e9-5d21-b505-dec78109a2e4}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Latitude" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_latitude" classid="{0D2C745A-E5A8-4c8f-BA63-C6D3BB604660}" datafieldname="ofs_latitude" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{23b34b68-dd50-5b6b-8692-335ec90b237c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Longitude" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_longitude" classid="{0D2C745A-E5A8-4c8f-BA63-C6D3BB604660}" datafieldname="ofs_longitude" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_resources" showlabel="false" showbar="false" locklevel="0" id="{1f46ef13-9567-5c16-8431-75186b3b4093}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Resources" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{141bfe1f-5c72-55d7-ab0d-aedffbaa5c36}" showlabel="true" rowspan="6" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Resources" languagecode="1033" />
+                        </labels>
+                        <control id="grid_bookableresource_organizationalunit" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{4217da28-da7c-57b1-b7df-c4724afdb434}">
+                          <parameters>
+                            <ViewId>{89a03768-205e-4488-ad93-6e84fecbc50d}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_bookableresource_organizationalunit</RelationshipName>
+                            <TargetEntityType>ofs_bookableresource</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Organizational Unit" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Organizational Unit main form (Open Field Service)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

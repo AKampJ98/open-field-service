@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="OpenFieldService" constructor="MyWork" version="1.0.13" display-name-key="My Work" description-key="Home screen of a technician in the mobile app (D52, BL21.6). Now: the visit in progress or the next one, with Start now, or directions in the maps app on the phone and Arrived, then the rest of today and the next working day. Jobs, with assigned jobs on: the jobs not booked yet, with Start now, Book and Give back, and jobs open for pickup with Take. Calendar: a month or a week, with free time to book jobs in. On a booking list on a phone or tablet. Works offline, except Take." control-type="standard">
+    <external-service-usage enabled="false" />
+    <data-set name="bookings" display-name-key="Bookings" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/MyWork.css" order="1" />
+    </resources>
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+      <uses-feature name="Utility" required="true" />
+      <uses-feature name="Device.getCurrentPosition" required="false" />
+    </feature-usage>
+  </control>
+</manifest>

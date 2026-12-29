@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{850f89f4-5ffd-f111-a2d0-000d3a496ae5}</WebResourceId>
+  <Name>ofs_/scripts/case.js</Name>
+  <DisplayName>ofs_/scripts/case.js</DisplayName>
+  <WebResourceType>3</WebResourceType>
+  <IntroducedVersion>1.0.8.0</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/ofs_scriptscasejs850F89F4-5FFD-F111-A2D0-000D3A496AE5</FileName>
+</WebResource>

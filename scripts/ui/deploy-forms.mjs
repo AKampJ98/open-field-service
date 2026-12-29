@@ -9,7 +9,7 @@
 
 import { idKeeper } from "../lib/form-ids.mjs";
 import { get, post, patch, getAll, q, log, request } from "../lib/dataverse.mjs";
-import { MAIN_FORMS, QUICK_CREATE, LOOKUP_VIEWS, FIELD_CONTROLS, STANDARD_FORM_TABS } from "./forms.mjs";
+import { MAIN_FORMS, QUICK_CREATE, QUICK_VIEWS, LOOKUP_VIEWS, LOOKUP_FILTERS, FIELD_CONTROLS, STANDARD_FORM_TABS } from "./forms.mjs";
 
 const only = new Set(process.argv.slice(2));
 const CLASS = {
@@ -20,6 +20,7 @@ const CLASS = {
   Picklist: "{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}", State: "{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}", Status: "{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}",
   Lookup: "{270BD3DB-D9AF-4782-9025-509E298DEC0A}", Owner: "{270BD3DB-D9AF-4782-9025-509E298DEC0A}", Customer: "{270BD3DB-D9AF-4782-9025-509E298DEC0A}",
   Grid: "{E7A81278-8635-4d9e-8D4D-59480B391C5B}", Timeline: "{06375649-C143-495E-A496-C962E5B4488E}",
+  QuickView: "{5C5600E0-1D6E-4205-A272-BE80DA87FD42}",
 };
 
 /** The id of an element on the form being built, by key (lib/form-ids.mjs); set for each form. */
@@ -61,6 +62,8 @@ let controlDescriptions = [];
 let readOnly = new Set();
 /** Form components on the current form, so each gets its own control id (ids must be unique on a form). */
 let formComponents = 0;
+/** How often each column is shown again by a PCF control on the current form. */
+let copies = new Map();
 
 async function cellFor(table, item, meta) {
   if (typeof item === "string") {
@@ -74,8 +77,12 @@ async function cellFor(table, item, meta) {
       const target = (await get(`EntityDefinitions(LogicalName=${q(table)})/Attributes(LogicalName=${q(item)})/Microsoft.Dynamics.CRM.LookupAttributeMetadata?$select=Targets`)).Targets[0];
       const view = (await get(`savedqueries?$select=savedqueryid&$filter=returnedtypecode eq ${q(target)} and name eq ${q(onlyView)}`)).value[0];
       if (!view) throw new Error(`View "${onlyView}" not found: run ui/deploy-views.mjs first.`);
-      params = `<parameters><DefaultViewId>{${view.savedqueryid}}</DefaultViewId><AvailableViewIds>{${view.savedqueryid}}</AvailableViewIds><DisableViewPicker>true</DisableViewPicker></parameters>`;
+      params += `<DefaultViewId>{${view.savedqueryid}}</DefaultViewId><AvailableViewIds>{${view.savedqueryid}}</AvailableViewIds><DisableViewPicker>true</DisableViewPicker>`;
     }
+    // Related records filtering (LOOKUP_FILTERS), written as the form designer writes it: the other column as table.column.
+    const filter = LOOKUP_FILTERS[`${table}.${item}`];
+    if (filter) params += `<FilterRelationshipName>${filter.relationship}</FilterRelationshipName><DependentAttributeName>${table}.${filter.dependsOn}</DependentAttributeName><DependentAttributeType>${filter.dependsOnTable}</DependentAttributeType><AllowFilterOff>false</AllowFilterOff>`;
+    if (params) params = `<parameters>${params}</parameters>`;
     const disabled = readOnly.has(item) ? "true" : "false";
     // A PCF control in the ordinary, labelled cell, such as Time Only (FIELD_CONTROLS).
     const custom = FIELD_CONTROLS[`${table}.${item}`];
@@ -89,7 +96,7 @@ async function cellFor(table, item, meta) {
     return { span: m.type === "Memo" ? 2 : 1, xml: `<cell id="${at("cell", item)}" showlabel="true" locklevel="0"${m.type === "Memo" ? ' colspan="2"' : ""}>${lbl(m.label)}${control}</cell>` };
   }
   if (item.kind === "timeline") {
-    return { span: 2, rows: 12, xml: `<cell id="${at("cell", "notescontrol")}" showlabel="false" colspan="2" rowspan="12" locklevel="0">${lbl("Timeline")}<control id="notescontrol" classid="${CLASS.Timeline}"><parameters><DefaultTabId>NotesTab</DefaultTabId></parameters></control></cell>` };
+    return { span: 2, rows: 12, xml: `<cell id="${at("cell", "notescontrol")}" showlabel="false" colspan="2" rowspan="12" locklevel="0">${lbl("Timeline")}<control id="notescontrol" classid="${CLASS.Timeline}"><parameters><DefaultTabId>NotesTab</DefaultTabId>${item.startWith ? `<UClientDefaultFilterJSON>${JSON.stringify(item.startWith)}</UClientDefaultFilterJSON>` : ""}</parameters></control></cell>` };
   }
   if (item.kind === "grid") {
     const view = await associatedView(item.table);
@@ -103,7 +110,7 @@ async function cellFor(table, item, meta) {
       const statics = Object.entries(item.params ?? {}).map(([p, { type, value }]) => `<${p} static="true" type="${type}">${value}</${p}>`).join("");
       controlDescriptions.push(`<controlDescription forControl="${uniqueid}">${[0, 1, 2].map((ff) => `<customControl formFactor="${ff}" name="${item.customControl}"><parameters>${ds}${statics}</parameters></customControl>`).join("")}</controlDescription>`);
     }
-    return { span: 2, rows, xml: `<cell id="${at("cell", id)}" showlabel="${item.customControl ? "false" : "true"}" colspan="2" rowspan="${rows}" auto="false" locklevel="0">${lbl(item.label)}<control id="${id}" classid="${CLASS.Grid}" indicationOfSubgrid="true" uniqueid="${uniqueid}"><parameters><ViewId>{${view}}</ViewId><IsUserView>false</IsUserView><RelationshipName>${relName(item.table, item.lookup)}</RelationshipName><TargetEntityType>${item.table}</TargetEntityType><AutoExpand>Fixed</AutoExpand><EnableQuickFind>false</EnableQuickFind><EnableViewPicker>false</EnableViewPicker><ViewIds /><EnableJumpBar>false</EnableJumpBar><ChartGridMode>Grid</ChartGridMode><VisualizationId /><IsUserChart>false</IsUserChart><EnableChartPicker>false</EnableChartPicker><RecordsPerPage>10</RecordsPerPage></parameters></control></cell>` };
+    return { span: 2, rows, xml: `<cell id="${at("cell", id)}" showlabel="${item.customControl && !item.showLabel ? "false" : "true"}" colspan="2" rowspan="${rows}" auto="false" locklevel="0">${lbl(item.label)}<control id="${id}" classid="${CLASS.Grid}" indicationOfSubgrid="true" uniqueid="${uniqueid}"><parameters><ViewId>{${view}}</ViewId><IsUserView>false</IsUserView><RelationshipName>${relName(item.table, item.lookup)}</RelationshipName><TargetEntityType>${item.table}</TargetEntityType><AutoExpand>Fixed</AutoExpand><EnableQuickFind>false</EnableQuickFind><EnableViewPicker>false</EnableViewPicker><ViewIds /><EnableJumpBar>false</EnableJumpBar><ChartGridMode>Grid</ChartGridMode><VisualizationId /><IsUserChart>false</IsUserChart><EnableChartPicker>false</EnableChartPicker><RecordsPerPage>10</RecordsPerPage></parameters></control></cell>` };
   }
   if (item.kind === "formComponent") {
     // D24: the lookup a second time, shown by the form component control with one of the related
@@ -121,17 +128,28 @@ async function cellFor(table, item, meta) {
     controlDescriptions.push(`<controlDescription forControl="${uniqueid}">${[0, 1, 2].map((ff) => `<customControl formFactor="${ff}" name="MscrmControls.ModelForm.ModelFormControl"><parameters><value>${item.column}</value><QuickForms static="true" type="SingleLine.Text">${quickForms}</QuickForms></parameters></customControl>`).join("")}</controlDescription>`);
     return { span: 2, rows, xml: `<cell id="${at("cell", control)}" showlabel="false" colspan="2" rowspan="${rows}" auto="false" locklevel="0">${lbl(item.label)}<control id="${control}" classid="${CLASS.Lookup}" datafieldname="${item.column}" disabled="false" uniqueid="${uniqueid}" /></cell>` };
   }
+  if (item.kind === "quickView") {
+    // D53: Microsoft's quick view control on the lookup, showing one of the related table's quick view forms (QUICK_VIEWS) read-only.
+    const form = (await get(`systemforms?$select=formid&$filter=objecttypecode eq ${q(item.table)} and type eq 6 and name eq ${q(item.formName)}`)).value[0];
+    if (!form) throw new Error(`Quick view form "${item.formName}" on ${item.table} not found.`);
+    const control = `${item.column}_${item.formName.toLowerCase().replace(/[^a-z0-9]+/g, "")}`;
+    const rows = item.rows ?? 6;
+    const quickForms = `&lt;QuickFormIds&gt;&lt;QuickFormId entityname="${item.table}"&gt;${form.formid}&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;`;
+    return { span: 2, rows, xml: `<cell id="${at("cell", control)}" showlabel="false" colspan="2" rowspan="${rows}" auto="false" locklevel="0">${lbl(item.label)}<control id="${control}" classid="${CLASS.QuickView}" datafieldname="${item.column}" disabled="false" uniqueid="${at("control", control)}"><parameters><QuickForms>${quickForms}</QuickForms><ControlMode>Edit</ControlMode></parameters></control></cell>` };
+  }
   if (item.kind === "fieldControl") {
-    // The column a second time, shown by a PCF control on every form factor. A second copy of a
-    // column needs its own control id, such as "ofs_timezone1".
+    // The column a second time, shown by a PCF control on every form factor. Each further copy of a
+    // column needs its own control id, such as "ofs_timezone1" and "ofs_ticketnumber2".
+    copies.set(item.column, (copies.get(item.column) ?? 0) + 1);
+    const copy = `${item.column}${copies.get(item.column)}`;
     const m = meta.get(item.column);
     if (!m) { missing.push(`${table}.${item.column}`); return null; }
     const classid = m.type === "Integer" ? (m.format === "Duration" ? CLASS.Duration : m.format === "TimeZone" ? CLASS.TimeZone : CLASS.Integer) : CLASS[m.type];
-    const uniqueid = at("control", `${item.column}1`);
+    const uniqueid = at("control", copy);
     const rows = item.rows ?? 8;
     const more = Object.entries(item.more ?? {}).map(([p, c]) => `<${p}>${c}</${p}>`).join("");
     controlDescriptions.push(`<controlDescription forControl="${uniqueid}">${[0, 1, 2].map((ff) => `<customControl formFactor="${ff}" name="${item.customControl}"><parameters><${item.property}>${item.column}</${item.property}>${more}</parameters></customControl>`).join("")}</controlDescription>`);
-    return { span: 2, rows, xml: `<cell id="${at("cell", `${item.column}1`)}" showlabel="false" colspan="2" rowspan="${rows}" auto="false" locklevel="0">${lbl(item.label)}<control id="${item.column}1" classid="${classid}" datafieldname="${item.column}" disabled="false" uniqueid="${uniqueid}" /></cell>` };
+    return { span: 2, rows, xml: `<cell id="${at("cell", copy)}" showlabel="false" colspan="2" rowspan="${rows}" auto="false" locklevel="0">${lbl(item.label)}<control id="${copy}" classid="${classid}" datafieldname="${item.column}" disabled="false" uniqueid="${uniqueid}" /></cell>` };
   }
   throw new Error(`Unknown form item ${JSON.stringify(item)}`);
 }
@@ -156,7 +174,7 @@ async function sectionXml(table, s, meta) {
   sectionsSeen.set(name, n);
   // A section holding only a subgrid, the timeline or a form component hides its heading: the subgrid and the
   // timeline show their own title, and a form component shows the embedded form's own sections (no doubled titles).
-  const solo = s.items.length === 1 && typeof s.items[0] === "object" && ["grid", "timeline", "formComponent"].includes(s.items[0].kind);
+  const solo = s.items.length === 1 && typeof s.items[0] === "object" && ["grid", "timeline", "formComponent", "quickView"].includes(s.items[0].kind);
   return `<section name="${name}" showlabel="${solo ? "false" : "true"}" showbar="false" locklevel="0" id="${idFor(`section:${name}${n > 1 ? `#${n}` : ""}`)}" IsUserDefined="0" layout="varwidth" columns="${s.columns === 1 ? 1 : 2}" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">${lbl(s.label)}<rows>${rows.join("")}</rows></section>`;
 }
 
@@ -171,6 +189,7 @@ async function formXml(def, order, current, seed) {
   controlDescriptions = [];
   readOnly = new Set(def.readOnly ?? []);
   formComponents = 0;
+  copies = new Map();
   const meta = await columns(def.table);
   const tabs = [];
   for (const t of def.tabs) {
@@ -215,10 +234,21 @@ async function saveForm(table, type, name, xml, description, existing) {
 }
 
 const touched = new Set();
+// Quick view forms first: main forms show them (D53).
+for (const def of QUICK_VIEWS) {
+  if (only.size && !only.has(def.table)) continue;
+  const existing = await findForm(def.table, 6, def.name, false);
+  const xml = await formXml(def, undefined, existing?.formxml, `${def.table}|quickview|${def.name}`);
+  await saveForm(def.table, 6, def.name, xml, def.description, existing);
+  touched.add(def.table);
+  log("quick view  ", def.table, `"${def.name}"`);
+}
 const formCount = new Map();
 for (const def of MAIN_FORMS) {
-  const order = formCount.get(def.table) ?? 0;
-  formCount.set(def.table, order + 1);
+  // A form on a standard table (def.standard, such as Case Queue on queue) is matched by name only and is never
+  // the table's default: Microsoft's own forms stay as they are.
+  const order = def.standard ? undefined : formCount.get(def.table) ?? 0;
+  if (!def.standard) formCount.set(def.table, order + 1);
   const primary = order === 0;
   if (only.size && !only.has(def.table)) continue;
   const existing = await findForm(def.table, 2, def.name, primary);
@@ -239,7 +269,7 @@ for (const [table, cols] of QUICK_CREATE) {
   }
   // The quick create form runs the main form's scripts (such as BL08.3's unit default), for the columns it shows.
   const main = MAIN_FORMS.find((d) => d.table === table) ?? {};
-  const scripts = { libraries: main.libraries, onLoad: main.onLoad, onChange: main.onChange?.filter((h) => cols.includes(h.column)) };
+  const scripts = { libraries: main.libraries, onLoad: main.onLoad, onChange: main.onChange?.filter((h) => cols.includes(h.column)), readOnly: main.readOnly };
   const existing = await findForm(table, 7, "Quick Create");
   const xml = await formXml({ table, ...scripts, tabs: [{ label: "General", sections: [{ label: "General", columns: 1, items: cols }] }] }, undefined, existing?.formxml, `${table}|quickcreate`);
   await saveForm(table, 7, "Quick Create", xml, "Quick create form (Open Field Service).", existing);

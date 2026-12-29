@@ -26,8 +26,13 @@ export const APPS = [
         { title: "Agreements", items: [sub("ofs_agreement", "Agreements"), sub("ofs_agreementbookingdate", "Booking Dates")] },
         { title: "Billing", items: [sub("ofs_invoice", "Invoices")] },
       ] },
+      // D53: the case part. Only the Customer Service role sees it: a company that doesn't use cases gives that role to nobody.
+      { title: "Customer Service", groups: [
+        { title: "Cases", items: [list("ofs_case", "Case Inbox", "Case Inbox"), sub("ofs_case", "Cases"), sub("ofs_knowledgearticle", "Knowledge Articles"), list("email", "Emails Not Linked to a Case", "Emails Not Linked to a Case")] },
+        { title: "Settings", items: [list("queue", "Case Queues", "Case Queues"), sub("ofs_casecategory", "Case Categories")] },
+      ] },
       { title: "Resources", groups: [
-        { title: "Resources", items: [sub("ofs_bookableresource", "Resources"), list("ofs_bookableresource", "Crews", "Crews"), page(CREW_PLANNER_PAGE, "Crew Planner"), sub("ofs_bookableresourcecategory", "Categories"), sub("ofs_characteristic", "Characteristics")] },
+        { title: "Resources", items: [sub("ofs_bookableresource", "Resources"), list("ofs_bookableresource", "Crews", "Crews"), page(CREW_PLANNER_PAGE, "Crew Planner"), sub("ofs_bookableresourcecategory", "Categories"), sub("ofs_characteristic", "Characteristics"), sub("ofs_organizationalunit", "Organizational Units")] },
         { title: "Work Hours", items: [sub("ofs_workhourtemplate", "Work Hour Templates"), sub("ofs_timeoffrequest", "Time Off Requests"), sub("ofs_businessclosurecalendar", "Business Closure Calendars")] },
       ] },
       { title: "Settings", groups: [
@@ -45,10 +50,12 @@ export const APPS = [
       "ofs_incidenttypeservicetask", "ofs_incidenttypecharacteristic", "ofs_calendarrule", "ofs_workhourassignment", "ofs_businessclosure", "ofs_invoicedetail", "annotation", "systemuser", "team",
       "ofs_agreementbookingsetup", "ofs_agreementbookingincident", "ofs_agreementbookingproduct", "ofs_agreementbookingservice", "ofs_agreementbookingservicetask",
       "ofs_inspectiondefinition", "ofs_inspectionresponse", "ofs_inspectionattachment", "ofs_question", "ofs_questionresponse",
-      "ofs_resourceterritory", "ofs_requirementresourcepreference", "ofs_bookableresourcegroup"],
+      "ofs_resourceterritory", "ofs_requirementresourcepreference", "ofs_bookableresourcegroup",
+      "ofs_caseasset", "phonecall", "task", "mailbox"],
     // Main forms each table opens with here; listed so the technician forms stay out of the back office.
     // The booking form's form components (SR08) need their work order forms in the app.
-    forms: { ofs_workorder: ["Work Order", ...BOOKING_FORMS], ofs_bookableresourcebooking: ["Bookable Resource Booking"] },
+    // D53: queues open with our Case Queue form, not Microsoft's.
+    forms: { ofs_workorder: ["Work Order", ...BOOKING_FORMS], ofs_bookableresourcebooking: ["Bookable Resource Booking"], queue: ["Case Queue"] },
   },
   {
     uniqueName: "ofs_OpenFieldServiceMobile",
@@ -56,7 +63,8 @@ export const APPS = [
     description: "Technicians, on Power Apps mobile, also offline (SR07, SR08, D26).",
     areas: [
       { title: "My Work", groups: [
-        { title: "My Work", items: [sub("ofs_bookableresourcebooking", "Bookings"), sub("ofs_workorder", "Work Orders"), sub("ofs_timeentry", "Time Entries"), sub("ofs_timeoffrequest", "Time Off")] },
+        // D52: the booking list is My work on phones and tablets (BL21.6).
+        { title: "My Work", items: [sub("ofs_bookableresourcebooking", "My Work"), list("ofs_workorder", "Work Orders", "My Booked Work Orders"), sub("ofs_timeentry", "Time Entries"), sub("ofs_timeoffrequest", "Time Off")] },
         { title: "Customers", items: [sub("account", "Accounts"), sub("ofs_customerasset", "Customer Assets"), sub("ofs_functionallocation", "Functional Locations")] },
       ] },
     ],
@@ -64,10 +72,13 @@ export const APPS = [
       "ofs_bookableresource", "ofs_bookingstatus", "ofs_bookingsetupmetadata", "ofs_priority", "ofs_workordertype", "ofs_workordersubstatus",
       "ofs_incidenttype", "ofs_incidenttypeproduct", "ofs_incidenttypeservice", "ofs_incidenttypeservicetask", "ofs_servicetasktype",
       "ofs_product", "ofs_uom", "ofs_uomschedule", "ofs_warehouse", "contact", "annotation",
-      "ofs_inspection", "ofs_inspectiondefinition", "ofs_inspectionresponse", "ofs_inspectionattachment"],
+      "ofs_inspection", "ofs_inspectiondefinition", "ofs_inspectionresponse", "ofs_inspectionattachment",
+      // D53: the case behind a work order and the incident type's articles, read-only.
+      "ofs_case", "ofs_caseasset", "ofs_knowledgearticle", "ofs_casecategory"],
     // SR08: technicians get the phone-friendly forms.
     forms: { ofs_workorder: ["Technician", ...BOOKING_FORMS], ofs_bookableresourcebooking: ["Technician"] },
-    // BL11.2: the lists show the technician's own bookings and the work orders they are booked on.
-    views: { ofs_bookableresourcebooking: ["My Bookings"], ofs_workorder: ["My Booked Work Orders"] },
+    // BL11.2: the lists show the technician's own bookings and the work orders they are booked on; the work order
+    // list opens on My Booked Work Orders, with the other two in its view list.
+    views: { ofs_bookableresourcebooking: ["My Bookings"], ofs_workorder: ["My Booked Work Orders", "My Assigned Work Orders", "My Completed Work Orders"] },
   },
 ];

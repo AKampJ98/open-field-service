@@ -12,6 +12,7 @@
         <row name="result" id="ofs_requirementresourcepreferenceid">
           <cell name="ofs_name" width="200" />
           <cell name="ofs_bookableresource" width="125" />
+          <cell name="ofs_preferencetype" width="125" />
           <cell name="ofs_account" width="125" />
           <cell name="ofs_workorder" width="125" />
         </row>
@@ -24,6 +25,7 @@
           <attribute name="ofs_requirementresourcepreferenceid" />
           <attribute name="ofs_name" />
           <attribute name="ofs_bookableresource" />
+          <attribute name="ofs_preferencetype" />
           <attribute name="ofs_account" />
           <attribute name="ofs_workorder" />
           <order attribute="ofs_name" descending="false" />

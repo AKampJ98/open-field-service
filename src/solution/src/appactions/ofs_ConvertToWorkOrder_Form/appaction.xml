@@ -1,0 +1,41 @@
+<appaction uniquename="ofs_ConvertToWorkOrder_Form">
+  <appmoduleid>
+    <uniquename>ofs_OpenFieldService</uniquename>
+  </appmoduleid>
+  <buttonaccessibilitytext default="Convert to Work Order">
+    <label description="Convert to Work Order" languagecode="1033" />
+  </buttonaccessibilitytext>
+  <buttonlabeltext default="Convert to Work Order">
+    <label description="Convert to Work Order" languagecode="1033" />
+  </buttonlabeltext>
+  <buttontooltipdescription default="Open a new work order filled from this case. Saving it adds the case's ticked assets as incidents (BL22.4, BL22.6).">
+    <label description="Open a new work order filled from this case. Saving it adds the case's ticked assets as incidents (BL22.4, BL22.6)." languagecode="1033" />
+  </buttontooltipdescription>
+  <buttontooltiptitle default="Convert to Work Order">
+    <label description="Convert to Work Order" languagecode="1033" />
+  </buttontooltiptitle>
+  <context>1</context>
+  <contextentity>
+    <logicalname>ofs_case</logicalname>
+  </contextentity>
+  <contextvalue>ofs_case</contextvalue>
+  <fonticon>$clientsvg:Add</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>ofs_ConvertToWorkOrder_Form</name>
+  <onclickeventjavascriptfunctionname>OFS.Case.convertToWorkOrder</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5,"value":null}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>850f89f4-5ffd-f111-a2d0-000d3a496ae5</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>10.0000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

@@ -7,6 +7,8 @@ import { RequirementPane } from "./requirements";
 import { BookingMenu } from "./menu";
 import { BookDialog } from "./book";
 import { CrewPlanner } from "./planner";
+import { PlanningDialogs } from "./assign";
+import { JobsPane } from "./jobs";
 import { button, h } from "./dom";
 import { PANE_SHARE } from "../../../shared/board";
 
@@ -17,6 +19,8 @@ export class BoardView implements BoardViews {
   private menu: BookingMenu;
   private bookDialog: BookDialog;
   private planner: CrewPlanner;
+  private dialogs: PlanningDialogs;
+  private jobs: JobsPane;
   private main: HTMLElement;
   private toast = h("div", { cls: "ofs-sb-toast", attrs: { role: "status", "aria-live": "polite" } });
   private toastTimer: number | undefined;
@@ -33,10 +37,15 @@ export class BoardView implements BoardViews {
     });
     this.toolbar = new Toolbar(board, this.timeline, root);
     this.bookDialog = new BookDialog(board, this.toolbar);
-    this.menu = new BookingMenu(board, this.toolbar, root);
-    this.pane = new RequirementPane(board, this.timeline, () => this.layout());
+    this.dialogs = new PlanningDialogs(board, this.toolbar);
+    this.menu = new BookingMenu(board, this.toolbar, root, this.dialogs);
+    this.pane = new RequirementPane(board, this.timeline, () => this.layout(), {
+      openMenu: (ev, r) => this.menu.openRequirement(ev, r),
+      assign: (id) => void board.startAssign(id),
+    });
     this.planner = new CrewPlanner(board);
-    const main = h("div", { cls: "ofs-sb-main" }, this.timeline.el, this.toolbar.selection);
+    this.jobs = new JobsPane(board, this.dialogs, this.timeline);
+    const main = h("div", { cls: "ofs-sb-main" }, this.timeline.el, this.jobs.el, this.toolbar.selection);
     this.main = main;
     this.splitter.addEventListener("pointerdown", this.startResize);
     this.splitter.addEventListener("keydown", (ev) => {
@@ -118,6 +127,7 @@ export class BoardView implements BoardViews {
         this.toolbar.render();
         this.timeline.render();
         this.pane.render();
+        this.jobs.render();
       }
     } catch (e) {
       // Say what went wrong on the board itself rather than leaving a blank control.
@@ -135,7 +145,7 @@ export class BoardView implements BoardViews {
 
   renderRows(): void {
     if (this.board.mode === "crews") return;
-    try { this.timeline.renderRows(); } catch (e) { console.error("Schedule board", e); this.showMessage({ text: `The board couldn't draw: ${(e as Error).message}`, error: true }); }
+    try { this.timeline.renderRows(); this.jobs.render(); this.pane.render(); } catch (e) { console.error("Schedule board", e); this.showMessage({ text: `The board couldn't draw: ${(e as Error).message}`, error: true }); }
   }
 
   showMessage(m: Message | null): void {

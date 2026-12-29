@@ -93,6 +93,31 @@
                     </row>
                   </rows>
                 </section>
+                <section name="section_knowledge_articles" showlabel="false" showbar="false" locklevel="0" id="{05fb3ea6-e838-50e0-8e57-aa2b348e0b10}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Knowledge Articles" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ba3a6364-18df-5f59-97ff-190a49ab6cb4}" showlabel="false" rowspan="6" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Knowledge Articles" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_incidenttype_knowledgearticles" classid="{5C5600E0-1D6E-4205-A272-BE80DA87FD42}" datafieldname="ofs_incidenttype" disabled="false" uniqueid="{9fc6db55-a8e1-5c3c-935b-976754940d7b}">
+                          <parameters>
+                            <QuickForms>&lt;QuickFormIds&gt;&lt;QuickFormId entityname="ofs_incidenttype"&gt;8d39e404-60fd-f111-a2d0-000d3a496ae5&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;</QuickForms>
+                            <ControlMode>Edit</ControlMode>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
               </sections>
             </column>
           </columns>

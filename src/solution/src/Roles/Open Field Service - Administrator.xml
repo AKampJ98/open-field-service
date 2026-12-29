@@ -41,6 +41,7 @@
     <RolePrivilege name="prvAppendofs_InspectionResponse" level="Global" />
     <RolePrivilege name="prvAppendofs_Invoice" level="Global" />
     <RolePrivilege name="prvAppendofs_invoicedetail" level="Global" />
+    <RolePrivilege name="prvAppendofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvAppendofs_PostalCode" level="Global" />
     <RolePrivilege name="prvAppendofs_Priority" level="Global" />
     <RolePrivilege name="prvAppendofs_Product" level="Global" />
@@ -66,6 +67,7 @@
     <RolePrivilege name="prvAppendofs_WorkOrderServiceTask" level="Global" />
     <RolePrivilege name="prvAppendofs_WorkOrderSubstatus" level="Global" />
     <RolePrivilege name="prvAppendofs_WorkOrderType" level="Global" />
+    <RolePrivilege name="prvAppendQueue" level="Global" />
     <RolePrivilege name="prvAppendTerritory" level="Global" />
     <RolePrivilege name="prvAppendToAccount" level="Global" />
     <RolePrivilege name="prvAppendToContact" level="Global" />
@@ -104,6 +106,7 @@
     <RolePrivilege name="prvAppendToofs_InspectionResponse" level="Global" />
     <RolePrivilege name="prvAppendToofs_Invoice" level="Global" />
     <RolePrivilege name="prvAppendToofs_invoicedetail" level="Global" />
+    <RolePrivilege name="prvAppendToofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvAppendToofs_PostalCode" level="Global" />
     <RolePrivilege name="prvAppendToofs_Priority" level="Global" />
     <RolePrivilege name="prvAppendToofs_Product" level="Global" />
@@ -129,6 +132,7 @@
     <RolePrivilege name="prvAppendToofs_WorkOrderServiceTask" level="Global" />
     <RolePrivilege name="prvAppendToofs_WorkOrderSubstatus" level="Global" />
     <RolePrivilege name="prvAppendToofs_WorkOrderType" level="Global" />
+    <RolePrivilege name="prvAppendToQueue" level="Global" />
     <RolePrivilege name="prvAppendToTerritory" level="Global" />
     <RolePrivilege name="prvAssignAccount" level="Global" />
     <RolePrivilege name="prvAssignContact" level="Global" />
@@ -185,6 +189,7 @@
     <RolePrivilege name="prvAssignofs_WorkOrderService" level="Global" />
     <RolePrivilege name="prvAssignofs_WorkOrderServiceTask" level="Global" />
     <RolePrivilege name="prvAssignofs_WorkOrderSubstatus" level="Global" />
+    <RolePrivilege name="prvAssignQueue" level="Global" />
     <RolePrivilege name="prvAssignUserQuery" level="Basic" />
     <RolePrivilege name="prvCreateAccount" level="Global" />
     <RolePrivilege name="prvCreateContact" level="Global" />
@@ -223,6 +228,7 @@
     <RolePrivilege name="prvCreateofs_InspectionResponse" level="Global" />
     <RolePrivilege name="prvCreateofs_Invoice" level="Global" />
     <RolePrivilege name="prvCreateofs_invoicedetail" level="Global" />
+    <RolePrivilege name="prvCreateofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvCreateofs_PostalCode" level="Global" />
     <RolePrivilege name="prvCreateofs_Priority" level="Global" />
     <RolePrivilege name="prvCreateofs_Product" level="Global" />
@@ -248,6 +254,7 @@
     <RolePrivilege name="prvCreateofs_WorkOrderServiceTask" level="Global" />
     <RolePrivilege name="prvCreateofs_WorkOrderSubstatus" level="Global" />
     <RolePrivilege name="prvCreateofs_WorkOrderType" level="Global" />
+    <RolePrivilege name="prvCreateQueue" level="Global" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
     <RolePrivilege name="prvCreateTerritory" level="Global" />
     <RolePrivilege name="prvCreateUserQuery" level="Basic" />
@@ -288,6 +295,7 @@
     <RolePrivilege name="prvDeleteofs_InspectionResponse" level="Global" />
     <RolePrivilege name="prvDeleteofs_Invoice" level="Global" />
     <RolePrivilege name="prvDeleteofs_invoicedetail" level="Global" />
+    <RolePrivilege name="prvDeleteofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvDeleteofs_PostalCode" level="Global" />
     <RolePrivilege name="prvDeleteofs_Priority" level="Global" />
     <RolePrivilege name="prvDeleteofs_Product" level="Global" />
@@ -313,6 +321,7 @@
     <RolePrivilege name="prvDeleteofs_WorkOrderServiceTask" level="Global" />
     <RolePrivilege name="prvDeleteofs_WorkOrderSubstatus" level="Global" />
     <RolePrivilege name="prvDeleteofs_WorkOrderType" level="Global" />
+    <RolePrivilege name="prvDeleteQueue" level="Global" />
     <RolePrivilege name="prvDeleteTerritory" level="Global" />
     <RolePrivilege name="prvDeleteUserQuery" level="Basic" />
     <RolePrivilege name="prvReadAccount" level="Global" />
@@ -352,6 +361,7 @@
     <RolePrivilege name="prvReadofs_InspectionResponse" level="Global" />
     <RolePrivilege name="prvReadofs_Invoice" level="Global" />
     <RolePrivilege name="prvReadofs_invoicedetail" level="Global" />
+    <RolePrivilege name="prvReadofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvReadofs_PostalCode" level="Global" />
     <RolePrivilege name="prvReadofs_Priority" level="Global" />
     <RolePrivilege name="prvReadofs_Product" level="Global" />
@@ -377,6 +387,7 @@
     <RolePrivilege name="prvReadofs_WorkOrderServiceTask" level="Global" />
     <RolePrivilege name="prvReadofs_WorkOrderSubstatus" level="Global" />
     <RolePrivilege name="prvReadofs_WorkOrderType" level="Global" />
+    <RolePrivilege name="prvReadQueue" level="Global" />
     <RolePrivilege name="prvReadSharePointData" level="Global" />
     <RolePrivilege name="prvReadSharePointDocument" level="Global" />
     <RolePrivilege name="prvReadTerritory" level="Global" />
@@ -436,6 +447,7 @@
     <RolePrivilege name="prvShareofs_WorkOrderService" level="Global" />
     <RolePrivilege name="prvShareofs_WorkOrderServiceTask" level="Global" />
     <RolePrivilege name="prvShareofs_WorkOrderSubstatus" level="Global" />
+    <RolePrivilege name="prvShareQueue" level="Global" />
     <RolePrivilege name="prvShareUserQuery" level="Basic" />
     <RolePrivilege name="prvWriteAccount" level="Global" />
     <RolePrivilege name="prvWriteContact" level="Global" />
@@ -474,6 +486,7 @@
     <RolePrivilege name="prvWriteofs_InspectionResponse" level="Global" />
     <RolePrivilege name="prvWriteofs_Invoice" level="Global" />
     <RolePrivilege name="prvWriteofs_invoicedetail" level="Global" />
+    <RolePrivilege name="prvWriteofs_OrganizationalUnit" level="Global" />
     <RolePrivilege name="prvWriteofs_PostalCode" level="Global" />
     <RolePrivilege name="prvWriteofs_Priority" level="Global" />
     <RolePrivilege name="prvWriteofs_Product" level="Global" />
@@ -499,6 +512,7 @@
     <RolePrivilege name="prvWriteofs_WorkOrderServiceTask" level="Global" />
     <RolePrivilege name="prvWriteofs_WorkOrderSubstatus" level="Global" />
     <RolePrivilege name="prvWriteofs_WorkOrderType" level="Global" />
+    <RolePrivilege name="prvWriteQueue" level="Global" />
     <RolePrivilege name="prvWriteSharePointData" level="Global" />
     <RolePrivilege name="prvWriteTerritory" level="Global" />
     <RolePrivilege name="prvWriteUserQuery" level="Basic" />

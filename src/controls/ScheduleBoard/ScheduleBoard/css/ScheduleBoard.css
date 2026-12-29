@@ -125,6 +125,14 @@
 .ofs-sb-dayline { position: absolute; top: 0; bottom: 0; border-left: 2px solid #8a8886; z-index: 1; }
 .ofs-sb-slot { position: absolute; top: 2px; bottom: 2px; background: rgba(16,124,16,.12); outline: 2px dashed #107c10; outline-offset: -2px; z-index: 1; }
 .ofs-sb-slotmark { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #0f6cbd; z-index: 2; }
+/* BL15.11: Find availability: what a click books, under the pointer. Under the sticky names (z-index 4). */
+.ofs-sb-preview { position: absolute; top: 4px; bottom: 4px; z-index: 3; pointer-events: none; box-sizing: border-box; display: flex; align-items: center;
+  padding: 0 6px; border: 2px dashed #0f6cbd; border-radius: 3px; background: rgba(15,108,189,.16); color: #0b3a66; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.ofs-sb-previewtext { flex: none; }
+.ofs-sb-preview.ofs-sb-preview-out .ofs-sb-previewtext { position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%);
+  padding: 2px 6px; background: #fff; border: 1px solid #0f6cbd; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+/* Days scale: a band at the foot of the day, so the day's bookings stay readable. */
+.ofs-sb-preview.ofs-sb-preview-day { top: auto; height: 22px; bottom: 3px; }
 /* Hide non-working hours: a double line where time was left out (BL15.17). */
 .ofs-sb-gap { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-left: 1px solid #8a8886; border-right: 1px solid #8a8886; background: #f3f2f1; z-index: 1; }
 .ofs-sb-gaphead { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-left: 1px solid #8a8886; border-right: 1px solid #8a8886; background: #f3f2f1; }
@@ -193,9 +201,10 @@ body.ofs-sb-resizing, body.ofs-sb-resizing * { cursor: row-resize !important; us
 .ofs-sb-reqbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
 .ofs-sb-paneTitle { font-weight: 600; margin-right: 4px; }
 .ofs-sb-reqlist { flex: 1 1 auto; min-height: 0; overflow: auto; border: 1px solid #d1d1d1; border-radius: 4px; user-select: none; }
-.ofs-sb-reqrow { display: grid; grid-template-columns: 26px minmax(90px,1.1fr) minmax(90px,1.3fr) minmax(70px,.9fr) minmax(90px,1.2fr) minmax(60px,.7fr) minmax(100px,1fr) minmax(110px,1.2fr);
+.ofs-sb-reqrow { display: grid; grid-template-columns: 26px minmax(90px,1.1fr) minmax(90px,1.2fr) minmax(70px,.8fr) minmax(80px,1fr) minmax(56px,.6fr) minmax(96px,.9fr) minmax(104px,1.1fr) minmax(90px,1fr);
   align-items: center; gap: 6px; padding: 5px 8px; border-bottom: 1px solid #edebe9; font-size: 12px; cursor: grab; }
 .ofs-sb-reqrow > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-noassign .ofs-sb-reqrow { grid-template-columns: 26px minmax(90px,1.1fr) minmax(90px,1.2fr) minmax(70px,.8fr) minmax(80px,1fr) minmax(56px,.6fr) minmax(96px,.9fr) minmax(104px,1.1fr); }
 .ofs-sb-reqrow:hover:not(.ofs-sb-reqhead) { background: #f5f5f5; }
 .ofs-sb-reqrow.ofs-sb-selected { background: #ebf3fc; }
 .ofs-sb-reqhead { position: sticky; top: 0; z-index: 1; background: #fafafa; font-weight: 600; cursor: default; }
@@ -322,3 +331,96 @@ body.ofs-sb-resizing, body.ofs-sb-resizing * { cursor: row-resize !important; us
 .ofs-sb-req-dragging .ofs-sb-memberrow .ofs-sb-track::after { content: ""; position: absolute; inset: 0; z-index: 3;
   background: repeating-linear-gradient(135deg, rgba(197,15,31,.10) 0 6px, rgba(255,255,255,.35) 6px 12px); }
 .ofs-sb-req-dragging .ofs-sb-memberrow .ofs-sb-name { color: #a4262c; }
+
+/* ---------- Flexible planning (D52, BL21) ---------- */
+/* Weeks: a bar per week with booked, travel, assigned work, at risk, free and time off. */
+.ofs-sb-weekcell { position: absolute; top: 0; bottom: 0; padding: 9px 10px 0; border-left: 2px solid #8a8886; overflow: hidden; cursor: default; box-sizing: border-box; }
+.ofs-sb-weekcell.ofs-sb-thisweek { background: #f5f9fd; }
+.ofs-sb-memberrow .ofs-sb-weekcell { padding-top: 5px; }
+.ofs-sb-wbar { display: flex; height: 18px; border: 1px solid #c8c6c4; border-radius: 3px; overflow: hidden; background: #fff; }
+.ofs-sb-memberrow .ofs-sb-wbar { height: 12px; }
+.ofs-sb-wbar.ofs-sb-wover { border-color: #c50f1f; box-shadow: 0 0 0 1px #c50f1f; }
+.ofs-sb-wseg { height: 100%; flex: 0 0 auto; }
+.ofs-sb-wbooked { background: #2b88d8; }
+.ofs-sb-wtravel, .ofs-sb-travel { background: repeating-linear-gradient(135deg, #f7c548 0, #f7c548 4px, #fbe3a1 4px, #fbe3a1 8px); }
+.ofs-sb-wfree { background: #fff; }
+.ofs-sb-woff { background: repeating-linear-gradient(45deg, #cfcfcf 0, #cfcfcf 2px, #e6e6e6 2px, #e6e6e6 7px); }
+.ofs-sb-wtext { margin-top: 5px; font-size: 11px; color: #424242; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.ofs-sb-memberrow .ofs-sb-wtext { margin-top: 2px; font-size: 10.5px; }
+.ofs-sb-legend .ofs-sb-key.ofs-sb-wbooked, .ofs-sb-legend .ofs-sb-key.ofs-sb-wfree, .ofs-sb-legend .ofs-sb-key.ofs-sb-woff, .ofs-sb-legend .ofs-sb-key.ofs-sb-travel { position: relative; top: auto; bottom: auto; }
+.ofs-sb-legendhead { margin-top: 4px; font-weight: 600; color: #242424; }
+.ofs-sb-legend .ofs-sb-key.ofs-sb-key-phone { border: 0; font-style: normal; text-align: center; line-height: 13px; font-size: 11px; }
+/* Chips under a technician's name: jobs and hours, free from, at risk. */
+.ofs-sb-jobchip { flex: 0 0 auto; font: inherit; font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 8px; border: 1px solid #c8c6c4; background: #fafafa; color: #242424; }
+.ofs-sb-jobchip { cursor: pointer; border-color: #3a9e6e; color: #0e5c38; background: #effaf4; }
+.ofs-sb-jobchip:hover { background: #dff3e8; }
+.ofs-sb-jobchip.ofs-sb-on { background: #3a9e6e; color: #fff; }
+.ofs-sb-jobchip:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+/* BL21.9: a job at risk; BL21.8: the work doesn't fit before it is due. */
+.ofs-sb-jobchip.ofs-sb-chiprisk { border-color: #d13438; color: #a4262c; background: #fdf3f4; font-weight: 600; }
+.ofs-sb-jobchip.ofs-sb-chiprisk:hover { background: #fbe3e5; }
+.ofs-sb-jobchip.ofs-sb-chiprisk.ofs-sb-on { background: #d13438; color: #fff; }
+.ofs-sb-jobchip.ofs-sb-chiptight { border-color: #c19c00; color: #6d5700; background: #fff9e5; font-weight: 600; }
+.ofs-sb-jobchip.ofs-sb-chiptight:hover { background: #fdf0c4; }
+.ofs-sb-jobchip.ofs-sb-chiptight.ofs-sb-on { background: #c19c00; color: #fff; }
+.ofs-sb-tight { color: #6d5700; font-weight: 600; }
+/* BL21.8: the window of the job pointed at in the jobs pane, on the technician's row. */
+.ofs-sb-window { position: absolute; top: 0; bottom: 0; z-index: 1; pointer-events: none; box-sizing: border-box;
+  background: rgba(58,158,110,.13); border-left: 2px solid #3a9e6e; border-right: 2px solid #3a9e6e; }
+/* Over the bookings (z-index 2), under the sticky names (z-index 4). */
+.ofs-sb-windowtext { position: absolute; top: 1px; z-index: 3; pointer-events: none; padding: 0 4px; border-radius: 3px; background: #3a9e6e; color: #fff; font-size: 10px; font-weight: 600; line-height: 14px; white-space: nowrap; }
+.ofs-sb-window.ofs-sb-window-out { border-right: 0; background: #3a9e6e; }
+.ofs-sb-jobitem { cursor: grab; touch-action: none; }
+.ofs-sb-jobitem:hover { background: #f5faf7; }
+.ofs-sb-jobitem button { cursor: pointer; }
+/* Travel in front of visits (BL21.11). */
+.ofs-sb-travel { position: absolute; top: 9px; bottom: 9px; z-index: 1; border-radius: 2px; opacity: .9; pointer-events: auto; }
+.ofs-sb-travelline { font-size: 11px; color: #8a5a00; white-space: nowrap; }
+.ofs-sb-travelbtn.ofs-sb-on { background: #f7c548; border-color: #c19c00; color: #242424; }
+/* A requirement dropped on a name or a week is assigned. */
+.ofs-sb-ghost.ofs-sb-assigning { border-color: #3a9e6e; background: rgba(58,158,110,.16); color: #0e5c38; font-weight: 600; padding: 0 8px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; z-index: 11; }
+/* The jobs of one technician in the suggested order. */
+.ofs-sb-jobspane { position: absolute; top: 0; right: 0; bottom: 0; width: 340px; max-width: 70%; z-index: 20; overflow: auto; background: #fff; border-left: 1px solid #c8c6c4; box-shadow: -4px 0 12px rgba(0,0,0,.12); padding: 10px 12px; box-sizing: border-box; font-size: 12px; }
+.ofs-sb-jobspane[hidden] { display: none; }
+.ofs-sb-jobshead { display: flex; align-items: center; gap: 6px; font-size: 14px; margin-bottom: 2px; }
+.ofs-sb-jobsnote { margin: 6px 0 8px; }
+.ofs-sb-jobitem { border-top: 1px solid #edebe9; padding: 7px 0 7px 8px; border-left: 3px solid #3a9e6e; margin-bottom: 2px; display: grid; gap: 2px; }
+.ofs-sb-jobitem.ofs-sb-jobrisk { border-left-color: #d13438; }
+.ofs-sb-jobline { display: flex; align-items: baseline; gap: 6px; }
+.ofs-sb-jobactions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.ofs-sb-jobactions .ofs-sb-btn { height: 24px; font-size: 11px; padding: 0 7px; }
+/* Assign: technicians with room before the To Date first. */
+.ofs-sb-assign { display: grid; gap: 8px; min-width: 380px; }
+.ofs-sb-assign p { margin: 0; }
+.ofs-sb-assignlist { max-height: 340px; overflow: auto; border: 1px solid #edebe9; border-radius: 4px; }
+.ofs-sb-assignitem { display: grid; gap: 1px; padding: 6px 10px; border-bottom: 1px solid #edebe9; cursor: pointer; }
+.ofs-sb-assignitem:hover { background: #f5f5f5; }
+.ofs-sb-assignitem.ofs-sb-selected { background: #ebf3fc; box-shadow: inset 3px 0 0 #0f6cbd; }
+.ofs-sb-assignitem:focus-visible { outline: 2px solid #0f6cbd; outline-offset: -2px; }
+.ofs-sb-excluded { padding: 6px 10px; font-size: 12px; }
+.ofs-sb-excluded summary { cursor: pointer; color: #424242; }
+.ofs-sb-ontime { color: #0e5c38; }
+.ofs-sb-pickup { color: #6b2fa0; font-weight: 600; }
+.ofs-sb-riskbtn.ofs-sb-active:not(.ofs-sb-on) { color: #a4262c; border-color: #d13438; }
+
+/* D52, BL21.8: the resource summary in the name cell. */
+.ofs-sb-nameline .ofs-sb-spacer { flex: 1 1 auto; }
+.ofs-sb-status { flex: 0 0 auto; font-size: 11px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ofs-sb-status.ofs-sb-free { color: #0e5c38; }
+.ofs-sb-status.ofs-sb-full { color: #616161; }
+.ofs-sb-status.ofs-sb-over { color: #a4262c; }
+.ofs-sb-sbar { height: 8px; margin-top: 3px; border-radius: 4px; }
+.ofs-sb-sumline { display: flex; align-items: center; gap: 6px; margin-top: 3px; white-space: nowrap; overflow: hidden; }
+.ofs-sb-planned { flex: 0 1 auto; font-size: 11px; color: #424242; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-sumline .ofs-sb-jobchip { margin-left: auto; }
+/* BL21.2: Assign. */
+.ofs-sb-assignbar { background: #f1faf5; border-color: #9fd8b9; }
+.ofs-sb-assignbar .ofs-sb-findhead { color: #0e5c38; }
+.ofs-sb-assignbar .ofs-sb-findhead .ofs-sb-strong { color: #0e5c38; }
+.ofs-sb-findhint { flex: 1 0 100%; font-size: 11px; color: #616161; }
+.ofs-sb-rank { flex: 0 0 auto; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: #e0e0e0; color: #242424; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; }
+.ofs-sb-ranked .ofs-sb-nameline .ofs-sb-rank { align-self: center; }
+.ofs-sb-btn.ofs-sb-rowassign { flex: 0 0 auto; height: 22px; padding: 0 8px; font-size: 12px; }
+.ofs-sb-doneby { margin-top: 3px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ofs-sb-doneby.ofs-sb-ontime { font-weight: 600; }
+.ofs-sb-daycell.ofs-sb-outwindow { background: repeating-linear-gradient(45deg, transparent 0, transparent 6px, rgba(0,0,0,.035) 6px, rgba(0,0,0,.035) 8px); }

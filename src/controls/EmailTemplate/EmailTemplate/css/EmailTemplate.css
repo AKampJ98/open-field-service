@@ -1,0 +1,23 @@
+/* Open Field Service · email template picker: looks like the form's own lookup fields. */
+.ofs-et { width: 100%; font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; color: #242424; }
+.ofs-et-box { display: flex; align-items: center; min-height: 33px; box-sizing: border-box; background: #f5f5f5; border: 1px solid transparent; border-radius: 4px; }
+.ofs-et-box:hover { border-color: #d1d1d1; }
+.ofs-et-box:focus-within { border-color: #0f6cbd; background: #fff; }
+.ofs-et-input { flex: 1; min-width: 0; padding: 4px 8px; border: 0; background: transparent; font: inherit; color: inherit; outline: none; }
+.ofs-et-input::placeholder { color: #707070; }
+.ofs-et-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 31px; border: 0; background: transparent; color: #424242; cursor: pointer; }
+.ofs-et-icon:hover { color: #0f6cbd; }
+.ofs-et-icon:disabled, .ofs-et-input:disabled { cursor: default; color: #616161; }
+.ofs-et-tag { display: inline-flex; align-items: center; max-width: 100%; min-height: 33px; box-sizing: border-box; padding: 0 2px 0 8px; background: #ebf3fc; border-radius: 4px; }
+.ofs-et-link { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #115ea3; text-decoration: none; }
+.ofs-et-link:hover { text-decoration: underline; }
+.ofs-et-link.ofs-et-missing { color: #b10e1c; }
+.ofs-et-clear { margin-left: 4px; width: 26px; height: 26px; border: 0; border-radius: 4px; background: transparent; color: #424242; font-size: 16px; line-height: 1; cursor: pointer; }
+.ofs-et-clear:hover { background: #cfe4fa; }
+.ofs-et-list { position: fixed; z-index: 10000; max-height: 320px; overflow-y: auto; background: #fff; border-radius: 4px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12); font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; color: #242424; }
+.ofs-et-item { padding: 6px 12px; cursor: pointer; }
+.ofs-et-item.ofs-et-active { background: #f0f0f0; }
+.ofs-et-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ofs-et-kind { font-size: 12px; color: #616161; }
+.ofs-et-empty { padding: 10px 12px; color: #616161; }

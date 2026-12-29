@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FieldSecurityProfiles xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <FieldSecurityProfile name="Open Field Service - Maps Key" description="Read and change the Azure Maps key in Field Service Settings (D52). Give it only to the administrators who manage the key." fieldsecurityprofileid="{02587800-e7f9-f111-a2d0-000d3a496ae5}">
+    <FieldPermissions>
+      <FieldPermission>
+        <EntityName>ofs_fieldservicesetting</EntityName>
+        <AttributeName>ofs_azuremapskey</AttributeName>
+        <CanRead>4</CanRead>
+        <CanUpdate>4</CanUpdate>
+        <CanCreate>4</CanCreate>
+        <CanReadUnmasked>0</CanReadUnmasked>
+      </FieldPermission>
+    </FieldPermissions>
+  </FieldSecurityProfile>
+</FieldSecurityProfiles>

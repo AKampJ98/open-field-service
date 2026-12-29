@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SdkMessageProcessingStep Name="OFS BL21.10: GeocodeAddress on Update of ofs_organizationalunit (postoperation, async)" SdkMessageProcessingStepId="{924d04fa-e8f9-f111-a2d0-000d3a496ae5}" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SdkMessageId>20bebb1b-ea3e-db11-86a7-000a3a5473e8</SdkMessageId>
+  <PluginTypeExportKey>1BEE5456521C0C6C7C4CE308DED6CDBEE5695B6296193985ECFA75D73A455FBB</PluginTypeExportKey>
+  <PrimaryEntity>ofs_organizationalunit</PrimaryEntity>
+  <AsyncAutoDelete>1</AsyncAutoDelete>
+  <Description>BL21.10</Description>
+  <FilteringAttributes>ofs_address1,ofs_address2,ofs_address3,ofs_city,ofs_stateorprovince,ofs_postalcode,ofs_country</FilteringAttributes>
+  <ImpersonatingUserIdName></ImpersonatingUserIdName>
+  <InvocationSource>1</InvocationSource>
+  <Mode>1</Mode>
+  <Rank>1</Rank>
+  <EventHandlerTypeCode>4602</EventHandlerTypeCode>
+  <Stage>40</Stage>
+  <IsCustomizable>1</IsCustomizable>
+  <IsHidden>0</IsHidden>
+  <SupportedDeployment>0</SupportedDeployment>
+  <IntroducedVersion>1.0.8.0</IntroducedVersion>
+  <SdkMessageProcessingStepImages>
+    <SdkMessageProcessingStepImage Name="pre">
+      <SdkMessageProcessingStepImageId>{582e50d6-bd02-f211-b017-000d3a496ae5}</SdkMessageProcessingStepImageId>
+      <Attributes>ofs_address1,ofs_address2,ofs_address3,ofs_city,ofs_stateorprovince,ofs_postalcode,ofs_country</Attributes>
+      <EntityAlias>pre</EntityAlias>
+      <ImageType>0</ImageType>
+      <MessagePropertyName>Target</MessagePropertyName>
+      <IsCustomizable>1</IsCustomizable>
+    </SdkMessageProcessingStepImage>
+  </SdkMessageProcessingStepImages>
+</SdkMessageProcessingStep>

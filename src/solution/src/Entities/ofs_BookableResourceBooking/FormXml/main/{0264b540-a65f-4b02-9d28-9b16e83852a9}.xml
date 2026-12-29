@@ -88,30 +88,36 @@
                         </labels>
                         <control id="ofs_crew" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_crew" disabled="false" />
                       </cell>
+                      <cell id="{3e65f621-8345-5769-b245-91ef53c58d13}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Planned By" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_plannedby" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_plannedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{aa9a6ea6-e9d0-5065-91f9-f93c57ba0807}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Estimated Travel Duration" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_estimatedtravelduration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_estimatedtravelduration" disabled="true" />
+                      </cell>
+                      <cell id="{8277c948-9d14-5887-abda-d77389b647ad}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Estimated Travel Distance" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_estimatedtraveldistance" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="ofs_estimatedtraveldistance" disabled="true" />
+                      </cell>
                     </row>
                   </rows>
                 </section>
-                <section name="section_visit" showlabel="true" showbar="false" locklevel="0" id="{09d38355-2d0b-43ae-af5c-8d6b6da4abe0}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                <section name="section_visit" showlabel="true" showbar="false" locklevel="0" id="{09d38355-2d0b-43ae-af5c-8d6b6da4abe0}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
                   <labels>
                     <label description="Visit" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{e6a1b7e4-5655-46d9-9756-4cfdc5cbcac3}" showlabel="true" locklevel="0">
-                        <labels>
-                          <label description="Actual Arrival Time" languagecode="1033" />
-                        </labels>
-                        <control id="ofs_actualarrivaltime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_actualarrivaltime" disabled="false" />
-                      </cell>
-                      <cell id="{5a446bb1-4bfd-4ec3-afde-5acf6f4b01fb}" showlabel="true" locklevel="0">
-                        <labels>
-                          <label description="Actual End Time" languagecode="1033" />
-                        </labels>
-                        <control id="ofs_actualendtime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_actualendtime" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{cad0aa96-5708-4265-a630-77a3a91e4a66}" showlabel="true" locklevel="0" colspan="2">
+                      <cell id="{cad0aa96-5708-4265-a630-77a3a91e4a66}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="Outcome Note" languagecode="1033" />
                         </labels>

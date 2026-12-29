@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8d39e404-60fd-f111-a2d0-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.8.0</IntroducedVersion>
+    <FormPresentation>0</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_knowledge_articles" id="{863b69bc-f252-53a1-a5fb-391731059393}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Knowledge Articles" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_knowledge_articles" showlabel="false" showbar="false" locklevel="0" id="{b008f95b-ac4c-5d07-b4f4-77f997aad2cd}" IsUserDefined="0" layout="varwidth" columns="1" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Knowledge Articles" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ebbd7397-d26d-54a3-aad8-6e70f0858042}" showlabel="true" rowspan="5" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Knowledge Articles" languagecode="1033" />
+                        </labels>
+                        <control id="grid_knowledgearticle_incidenttype" classid="{E7A81278-8635-4d9e-8D4D-59480B391C5B}" indicationOfSubgrid="true" uniqueid="{f7f57647-994e-5d08-88c5-39f6a7506b1e}">
+                          <parameters>
+                            <ViewId>{0c16f480-db02-4842-8d39-e9010633369d}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ofs_knowledgearticle_incidenttype</RelationshipName>
+                            <TargetEntityType>ofs_knowledgearticle</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <ViewIds />
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <VisualizationId />
+                            <IsUserChart>false</IsUserChart>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Knowledge Articles" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="The incident type's active knowledge articles, on case, work order and incident forms (BL22.14)." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

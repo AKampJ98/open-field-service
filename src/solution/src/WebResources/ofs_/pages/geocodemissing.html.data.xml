@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{d120e6ed-bd02-f211-b017-000d3a496ae5}</WebResourceId>
+  <Name>ofs_/pages/geocodemissing.html</Name>
+  <DisplayName>ofs_/pages/geocodemissing.html</DisplayName>
+  <WebResourceType>1</WebResourceType>
+  <IntroducedVersion>1.0.8.0</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/ofs_pagesgeocodemissinghtmlD120E6ED-BD02-F211-B017-000D3A496AE5</FileName>
+</WebResource>

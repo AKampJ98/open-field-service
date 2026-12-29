@@ -1,10 +1,12 @@
 // The right-click menu on a booking (BL15.8): open booking, open work order, Move to, Book another
 // resource, change status, cancel by picking a canceled status, and delete after a confirmation.
+// And on a requirement (D52, BL21.2, BL21.4): Assign to, Unassign, Open for pickup, Book at a time, Change dates.
 
 import type { Board } from "./board";
 import type { Toolbar } from "./toolbar";
 import { h, select } from "./dom";
-import { clock, isCanceled, MINUTE, type BoardBooking } from "../../../shared/board";
+import { clock, isCanceled, MINUTE, type BoardBooking, type BoardRequirement } from "../../../shared/board";
+import type { PlanningDialogs } from "./assign";
 import type { CrewBar } from "../../../shared/crews";
 import { localDate } from "../../../shared/availability";
 
@@ -16,7 +18,26 @@ interface Item { label: string; action?: () => void; header?: boolean; current?:
 export class BookingMenu {
   private el: HTMLElement | null = null;
 
-  constructor(private board: Board, private toolbar: Toolbar, private root: HTMLElement) {}
+  constructor(private board: Board, private toolbar: Toolbar, private root: HTMLElement, private dialogs: PlanningDialogs) {}
+
+  /** D52: a requirement's menu in the requirement pane. */
+  openRequirement(ev: MouseEvent, r: BoardRequirement): void {
+    const b = this.board;
+    const items: Item[] = [
+      { label: "Open requirement", action: () => b.host.openRecord("ofs_resourcerequirement", r.id) },
+      ...(r.workOrderId ? [{ label: "Open work order", action: () => b.host.openRecord("ofs_workorder", r.workOrderId!) }] : []),
+      { label: "Plan", header: true },
+      // BL21.14: assigning and pickup only while Assigned Jobs and Pickup is on.
+      ...(b.assignedJobs() ? [
+        { label: r.assignedToId ? "Assign to someone else…" : "Assign to…", action: () => void b.startAssign(r.id) },
+        ...(r.assignedToId ? [{ label: `Unassign ${r.assignedToName || "the technician"}`, action: () => void b.assignTo(r.id, null) }] : []),
+        r.openForPickup ? { label: "Close for pickup", action: () => void b.setPickup(r.id, false) } : { label: "Open for pickup", action: () => void b.setPickup(r.id, true) },
+      ] : []),
+      { label: "Book at a time…", action: () => { b.selectRequirement(r.id); void b.findAvailability(); } },
+      { label: "Change dates…", action: () => void this.dialogs.changeDates(r.id) },
+    ];
+    this.show(ev, `Requirement ${r.workOrderName || r.name}`, items);
+  }
 
   /** BL20.5: a crew bar's menu: its work order, Update members, and a status or cancel for every booking in it. */
   openCrew(ev: MouseEvent, bar: CrewBar<BoardBooking>): void {

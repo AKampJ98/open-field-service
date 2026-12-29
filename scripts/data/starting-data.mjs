@@ -20,6 +20,8 @@ export const BOOKING_STATUSES = [
   { id: "6f1a0001-0000-4000-8000-000000000003", ofs_name: "Completed", ofs_status: BOOKING.Committed, ofs_fieldservicestatus: FS.Completed, ofs_statuscompletesworkorder: true, ofs_statuscolor: "#107C10", ofs_description: "The visit is done and the work is finished." },
   { id: "6f1a0001-0000-4000-8000-000000000004", ofs_name: "Canceled", ofs_status: BOOKING.Canceled, ofs_fieldservicestatus: FS.Canceled, ofs_statuscompletesworkorder: true, ofs_statuscolor: "#8A8886", ofs_description: "The visit won't happen. Its time is released." },
   { id: "6f1a0001-0000-4000-8000-000000000005", ofs_name: "Follow-up required", ofs_status: BOOKING.Committed, ofs_fieldservicestatus: FS.Completed, ofs_statuscompletesworkorder: false, ofs_statuscolor: "#8764B8", ofs_description: "The visit is done, but a return visit is needed." },
+  // D52, BL21.15: Field Service's Traveling, as a status that counts as In Progress (D10). Start now sets it.
+  { id: "6f1a0001-0000-4000-8000-000000000006", ofs_name: "Traveling", ofs_status: BOOKING.Committed, ofs_fieldservicestatus: FS.InProgress, ofs_statuscompletesworkorder: true, ofs_statuscolor: "#CA5010", ofs_description: "The technician is on the way to the visit." },
 ];
 
 export const REQUIREMENT_STATUSES = [
@@ -46,6 +48,8 @@ export const FIELD_SERVICE_SETTINGS = {
   ofs_generateagreementwoxdaysinadvance: 7,
   ofs_agreementrecordgeneration: "2000-01-01T02:00:00",
   ofs_autogeneratewoforagreementbooking: true,
+  // D52, BL21.15: Start now sets Traveling.
+  ofs_startnowstatus: BOOKING_STATUSES.find((s) => s.ofs_name === "Traveling"),
 };
 
 export const WORK_HOUR_TEMPLATES = [

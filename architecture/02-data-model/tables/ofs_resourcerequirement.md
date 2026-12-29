@@ -1,6 +1,6 @@
 # Resource Requirement
 
-**Approved · project owner · 23 November 2026. Territory accepted and built with D44 · 4 December 2026.**
+**Approved · project owner · 23 November 2026. Territory accepted and built with D44 · 4 December 2026. Assigned To, Assigned On and Open for Pickup added for flexible planning (D52) · 17 December 2026.**
 
 ## A. General information
 
@@ -22,6 +22,9 @@
 | Status | ofs_status | Lookup | Yes | The active status for Active | ofs_requirementstatus | msdyn_status | Map by status and name | Requirement status record. |
 | Priority | ofs_priority | Lookup | Optional | None | ofs_priority | msdyn_priority | Map priority first | Shown on the board. The primary requirement takes the work order's priority. |
 | Territory | ofs_territory | Lookup | Optional | The work order's Service Territory (BL18.3) | territory | msdyn_territory | Map territory first | Filters the board's requirement list and becomes a Find availability chip (BL18.6–BL18.7). |
+| Assigned To | ofs_assignedto | Lookup | Optional | None | ofs_bookableresource | — (D52) | Map to a Must choose from preference | Flexible planning (BL21.2): the technician who does the job by its To Date and picks the time. Set by the board, an agreement or Take on the phone. |
+| Assigned On | ofs_assignedon | Date and time | Optional | When Assigned To was last set (BL21.2) | — | — (D52) | Map | Shows a job as new in the technician app for a day. |
+| Open for Pickup | ofs_openforpickup | Yes/No | Yes | No | — | — (D52) | Map | Offered to every technician who may do it (BL21.4). Cleared when someone is assigned. |
 | Owner | ownerid | Owner | Yes | Creating user or owning team | systemuser / team | ownerid | Resolve | Access follows Dataverse roles. |
 | Status / Status Reason | statecode / statuscode | Standard choices | Yes | Active | — | statecode / statuscode | Map | Row administration. |
 

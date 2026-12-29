@@ -1,0 +1,11 @@
+<customapiresponseproperty uniquename="NotFound">
+  <description default="Not Found">
+    <label description="Not Found" languagecode="1033" />
+  </description>
+  <displayname default="Not Found">
+    <label description="Not Found" languagecode="1033" />
+  </displayname>
+  <iscustomizable>1</iscustomizable>
+  <name>Not Found</name>
+  <type>7</type>
+</customapiresponseproperty>

@@ -28,6 +28,15 @@
                       </cell>
                     </row>
                     <row>
+                      <cell id="{42c52dca-62dd-59da-8491-ced4fe285f68}" showlabel="false" rowspan="2" auto="false" locklevel="0">
+                        <labels>
+                          <label description="Directions" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_name1" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_name" disabled="false" uniqueid="{c4fc8741-f306-5210-8308-87c364212da5}" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row>
                       <cell id="{39b29c3e-b9b3-45c9-961e-cc76b6bf20f0}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="" languagecode="1033" />
@@ -49,22 +58,6 @@
                           <label description="" languagecode="1033" />
                         </labels>
                         <control id="ofs_endtime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_endtime" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{cfeda047-b31c-4da4-ac87-699cda2e3d4f}" showlabel="true" locklevel="0">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                        <control id="ofs_actualarrivaltime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_actualarrivaltime" disabled="false" />
-                      </cell>
-                    </row>
-                    <row>
-                      <cell id="{08837d48-60ab-4f3a-aa0b-bedf4531bbe0}" showlabel="true" locklevel="0">
-                        <labels>
-                          <label description="" languagecode="1033" />
-                        </labels>
-                        <control id="ofs_actualendtime" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="ofs_actualendtime" disabled="false" />
                       </cell>
                     </row>
                     <row>
@@ -266,6 +259,23 @@
         <Everyone />
       </DisplayConditions>
       <controlDescriptions>
+        <controlDescription forControl="{c4fc8741-f306-5210-8308-87c364212da5}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.Directions">
+            <parameters>
+              <anchor>ofs_name</anchor>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.Directions">
+            <parameters>
+              <anchor>ofs_name</anchor>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.Directions">
+            <parameters>
+              <anchor>ofs_name</anchor>
+            </parameters>
+          </customControl>
+        </controlDescription>
         <controlDescription forControl="{9ede34b0-91e3-4616-b0f0-e087dcb86656}">
           <customControl formFactor="0" name="MscrmControls.ModelForm.ModelFormControl">
             <parameters>

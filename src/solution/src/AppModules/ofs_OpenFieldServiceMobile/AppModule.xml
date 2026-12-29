@@ -17,6 +17,9 @@
     <AppModuleComponent type="1" schemaName="ofs_bookableresourcebooking" />
     <AppModuleComponent type="1" schemaName="ofs_bookingsetupmetadata" />
     <AppModuleComponent type="1" schemaName="ofs_bookingstatus" />
+    <AppModuleComponent type="1" schemaName="ofs_case" />
+    <AppModuleComponent type="1" schemaName="ofs_caseasset" />
+    <AppModuleComponent type="1" schemaName="ofs_casecategory" />
     <AppModuleComponent type="1" schemaName="ofs_customerasset" />
     <AppModuleComponent type="1" schemaName="ofs_functionallocation" />
     <AppModuleComponent type="1" schemaName="ofs_incidenttype" />
@@ -27,6 +30,7 @@
     <AppModuleComponent type="1" schemaName="ofs_inspectionattachment" />
     <AppModuleComponent type="1" schemaName="ofs_inspectiondefinition" />
     <AppModuleComponent type="1" schemaName="ofs_inspectionresponse" />
+    <AppModuleComponent type="1" schemaName="ofs_knowledgearticle" />
     <AppModuleComponent type="1" schemaName="ofs_priority" />
     <AppModuleComponent type="1" schemaName="ofs_product" />
     <AppModuleComponent type="1" schemaName="ofs_resourcerequirement" />
@@ -46,6 +50,8 @@
     <AppModuleComponent type="161" id="{e6d76a34-dfec-f111-84e7-000d3a496ae5}" />
     <AppModuleComponent type="26" id="{a13805ea-8fec-f111-84e7-000d3a496ae5}" />
     <AppModuleComponent type="26" id="{a83805ea-8fec-f111-84e7-000d3a496ae5}" />
+    <AppModuleComponent type="26" id="{c68dc505-5bfa-f111-a2cf-000d3a496ae5}" />
+    <AppModuleComponent type="26" id="{ce87b1de-fbfa-f111-a2cf-000d3a496ae5}" />
     <AppModuleComponent type="26" id="{cef53491-dcd9-4a08-bc28-0f3303c9ffd4}" />
     <AppModuleComponent type="26" id="{cbbea14c-581a-4894-a9dd-1a00d6739487}" />
     <AppModuleComponent type="26" id="{2ab86bf0-dae3-45b1-8feb-1d49ddfb95b2}" />

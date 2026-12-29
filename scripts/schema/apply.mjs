@@ -52,13 +52,15 @@ function attributeBody(table, col, isPrimary = false) {
     DisplayName: label(col.display),
     Description: label(col.description ?? ""),
     RequiredLevel: reqLevel(col.required),
+    ...(col.secured ? { IsSecured: true } : {}),
   };
   switch (col.type) {
     case "string":
       return { "@odata.type": ODATA("StringAttributeMetadata"), ...common, MaxLength: col.maxLength, FormatName: { Value: "Text" },
         ...(isPrimary ? { IsPrimaryName: true } : {}), ...(col.autoNumber ? { AutoNumberFormat: col.autoNumber } : {}) };
     case "memo":
-      return { "@odata.type": ODATA("MemoAttributeMetadata"), ...common, MaxLength: col.maxLength, Format: "TextArea" };
+      // D53: Format RichText makes the form show the rich text editor (Knowledge Article content).
+      return { "@odata.type": ODATA("MemoAttributeMetadata"), ...common, MaxLength: col.maxLength, Format: col.format ?? "TextArea", ...(col.format ? { FormatName: { Value: col.format } } : {}) };
     case "int":
       return { "@odata.type": ODATA("IntegerAttributeMetadata"), ...common, Format: col.format, MinValue: col.min, MaxValue: col.max };
     case "decimal":
@@ -107,7 +109,7 @@ async function ensureTable(t) {
       SchemaName: schemaName(t.name, t.display),
       DisplayName: label(t.display), DisplayCollectionName: label(t.plural), Description: label(t.description ?? ""),
       OwnershipType: t.ownership === "org" ? "OrganizationOwned" : "UserOwned",
-      IsActivity: false, HasActivities: false, HasNotes: t.notes,
+      IsActivity: false, HasActivities: t.activities, HasNotes: t.notes,
       IsAuditEnabled: { Value: t.audit, CanBeChanged: true, ManagedPropertyLogicalName: "canmodifyauditsettings" },
       PrimaryNameAttribute: t.primary.name,
       Attributes: [attributeBody(t, primary, true)],
@@ -124,6 +126,8 @@ async function ensureTable(t) {
     if (textOf(full.DisplayCollectionName) !== t.plural) { full.DisplayCollectionName = label(t.plural); changed = true; }
     if ((textOf(full.Description) ?? "") !== (t.description ?? "")) { full.Description = label(t.description ?? ""); changed = true; }
     if (t.notes && !full.HasNotes) { full.HasNotes = true; changed = true; }
+    // D53: once on, activities can't be switched off, so this only ever switches them on.
+    if (t.activities && !full.HasActivities) { full.HasActivities = true; changed = true; }
     if (full.IsAuditEnabled.Value !== t.audit) { full.IsAuditEnabled.Value = t.audit; changed = true; }
     // D43: tables found by scanning in the app's search are in Dataverse search.
     if (t.search && !full.SyncToExternalSearchIndex) { full.SyncToExternalSearchIndex = true; changed = true; }
@@ -156,7 +160,9 @@ async function ensureAttribute(t, col, isPrimary = false) {
   const diffs = [];
   const set = (prop, want, have = full[prop]) => { if (JSON.stringify(have) !== JSON.stringify(want)) { diffs.push(prop); full[prop] = want; } };
   if (textOf(full.DisplayName) !== col.display) { diffs.push("DisplayName"); full.DisplayName = label(col.display); }
+  if ((textOf(full.Description) ?? "") !== (col.description ?? "")) { diffs.push("Description"); full.Description = label(col.description ?? ""); }
   if (full.RequiredLevel.Value !== REQ[col.required ?? "none"]) { diffs.push("RequiredLevel"); full.RequiredLevel.Value = REQ[col.required ?? "none"]; }
+  set("IsSecured", !!col.secured, !!full.IsSecured); // D52: column security (the maps key)
   if (["string", "memo"].includes(col.type)) set("MaxLength", col.maxLength);
   if (col.type === "string") set("AutoNumberFormat", col.autoNumber ?? "", full.AutoNumberFormat ?? "");
   if (col.type === "int") { set("MinValue", col.min); set("MaxValue", col.max); set("Format", col.format); }
@@ -298,8 +304,11 @@ try {
     for (const m of t.manyToMany ?? []) await ensureManyToMany(t, m);
     await ensureStatusReasons(t);
   }
-  // Lookups added to standard tables (account), which are otherwise left as they are.
-  for (const x of EXTENSIONS.filter((e) => !only.size || only.has(e.name))) for (const col of x.columns) await ensureLookup(x, col);
+  // Columns and lookups added to standard tables (account, queue), which are otherwise left as they are.
+  for (const x of EXTENSIONS.filter((e) => !only.size || only.has(e.name))) {
+    for (const col of x.columns.filter((c) => c.type !== "lookup")) await ensureAttribute(x, col);
+    for (const col of x.columns.filter((c) => c.type === "lookup")) await ensureLookup(x, col);
+  }
   log("Publishing customizations…");
   await publishAll();
   log(`Done. Created ${stats.created}, updated ${stats.updated}, unchanged ${stats.unchanged}.`);

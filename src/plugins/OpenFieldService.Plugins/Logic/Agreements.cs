@@ -467,9 +467,17 @@ namespace OpenFieldService.Plugins.Logic
                     ["ofs_resource"] = resource,
                     ["ofs_starttime"] = start,
                     ["ofs_endtime"] = start.AddMinutes(Math.Max(1, minutes)),
+                    ["ofs_plannedby"] = new OptionSetValue(Choices.PlannedBy.Agreement), // BL21.8
                 };
                 if (owner != null) booking["ownerid"] = owner;
                 _service.Create(booking);
+                done["ofs_resource"] = resource;
+            }
+            else if (setup.GetAttributeValue<bool>("ofs_autogeneratebooking") && resource != null && startTime == null && requirement != null)
+            {
+                // BL21.2 (D52): no start time, so the preferred resource gets the job within the visit's window
+                // and picks the time; Assigned On is set by the requirement's own plugin.
+                _service.Update(new Entity("ofs_resourcerequirement", requirement.Id) { ["ofs_assignedto"] = resource });
                 done["ofs_resource"] = resource;
             }
             _service.Update(done);

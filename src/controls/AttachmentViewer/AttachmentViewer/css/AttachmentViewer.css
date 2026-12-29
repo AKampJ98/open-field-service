@@ -1,0 +1,22 @@
+/* Open Field Service · attachment viewer (BL22.16). */
+.ofs-av { width: 100%; box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; color: #242424; text-align: left; }
+.ofs-av * { box-sizing: border-box; }
+.ofs-av-bar { display: flex; align-items: center; gap: 12px; min-height: 36px; }
+.ofs-av-summary { flex: 1; color: #616161; }
+.ofs-av-once { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.ofs-av-once input { width: 16px; height: 16px; margin: 0; accent-color: #0f6cbd; cursor: pointer; }
+.ofs-av-tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 32px; height: 32px; padding: 0 6px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #424242; font: inherit; cursor: pointer; }
+.ofs-av-tool:hover { background: #f0f0f0; color: #242424; }
+.ofs-av-tool:focus-visible, .ofs-av-card:focus-visible { outline: 2px solid #0f6cbd; outline-offset: 1px; }
+.ofs-av-heading { margin: 12px 0 8px; font-weight: 600; }
+.ofs-av-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; padding: 4px 0 8px; }
+.ofs-av-card { display: block; min-width: 0; padding: 0 0 8px; border: 1px solid #e0e0e0; border-radius: 6px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; }
+.ofs-av-card:hover { border-color: #0f6cbd; }
+.ofs-av-thumb { position: relative; display: flex; align-items: center; justify-content: center; height: 112px; margin-bottom: 8px; background: #f5f5f5; overflow: hidden; }
+.ofs-av-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.ofs-av-times { position: absolute; top: 6px; right: 6px; padding: 1px 7px; border-radius: 10px; background: rgba(36, 36, 36, 0.78); color: #fff; font-size: 12px; }
+.ofs-av-name { padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ofs-av-card .ofs-av-meta { padding: 0 10px; }
+.ofs-av-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 18px; color: #616161; }
+.ofs-av-empty { padding: 28px 12px; text-align: center; color: #616161; }
+.ofs-av-problem { color: #b10e1c; }

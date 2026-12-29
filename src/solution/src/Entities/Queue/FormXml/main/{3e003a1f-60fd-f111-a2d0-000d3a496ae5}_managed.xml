@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{3e003a1f-60fd-f111-a2d0-000d3a496ae5}</formid>
+    <IntroducedVersion>1.0.8.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="tab_general" id="{680dd04d-3ab5-519a-b647-8d0aea8144a0}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_queue" showlabel="true" showbar="false" locklevel="0" id="{9ea4eda8-1790-5806-8733-6798bc5ee0b0}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Queue" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{dac71aa8-2613-5039-b7e2-f5fd6856e01e}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Name" languagecode="1033" />
+                        </labels>
+                        <control id="name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="name" disabled="false" />
+                      </cell>
+                      <cell id="{66f09cff-c1c0-5534-9346-fc97d7977fbd}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Type" languagecode="1033" />
+                        </labels>
+                        <control id="queueviewtype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="queueviewtype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a1001eb8-4bf4-567a-8d75-084eef485986}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" disabled="false" />
+                      </cell>
+                      <cell id="{49fb8ba3-6033-532f-8b68-e0cbf7869bb5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Incoming Email" languagecode="1033" />
+                        </labels>
+                        <control id="emailaddress" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="emailaddress" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{92a0976b-d3e2-525e-8ccf-aefc8334f5cd}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Mailbox" languagecode="1033" />
+                        </labels>
+                        <control id="defaultmailbox" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="defaultmailbox" disabled="true" />
+                      </cell>
+                      <cell id="{968151d9-69ec-5aa1-be38-1c513af45d7d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Primary Email Status" languagecode="1033" />
+                        </labels>
+                        <control id="emailrouteraccessapproval" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="emailrouteraccessapproval" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{77dde8be-b430-56a5-9391-265504873f27}" showlabel="true" locklevel="0" colspan="2">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="description" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="description" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_cases" showlabel="true" showbar="false" locklevel="0" id="{fc05bf62-39ef-5848-8b38-02c76320e63f}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Cases" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0c89bd40-e430-57dd-8c17-43c6fe988640}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Create Cases" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_createcases" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_createcases" disabled="false" />
+                      </cell>
+                      <cell id="{eca7faa1-bd90-52da-a3b5-110e9de96503}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Convert Incoming Email To Activities" languagecode="1033" />
+                        </labels>
+                        <control id="incomingemailfilteringmethod" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="incomingemailfilteringmethod" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_automatic_reply" showlabel="true" showbar="false" locklevel="0" id="{70e61875-df69-523d-b33d-6884ae5567f7}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Automatic Reply" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{584ca726-36d0-5283-a098-3cb8772f924a}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_sendautomaticresponse" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_sendautomaticresponse" disabled="false" />
+                      </cell>
+                      <cell id="{f4e3b458-6a0d-5553-abce-f903423e3bce}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_responsetemplateid" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_responsetemplateid" disabled="false" uniqueid="{280ba5f3-07a6-5c1f-8041-1184ebe421cd}" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_replies_to_closed_cases" showlabel="true" showbar="false" locklevel="0" id="{086bd4f1-a933-579c-a47b-b43bab5fafed}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Replies to Closed Cases" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{3d918b62-d0ac-542d-aa46-bc1d68dffcad}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_replytoclosedcase" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="ofs_replytoclosedcase" disabled="false" />
+                      </cell>
+                      <cell id="{0a473d51-7ad0-5f7a-9c2e-edd0c3659924}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_resolvedsince" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ofs_resolvedsince" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <controlDescriptions>
+        <controlDescription forControl="{280ba5f3-07a6-5c1f-8041-1184ebe421cd}">
+          <customControl formFactor="0" name="ofs_OpenFieldService.EmailTemplate">
+            <parameters>
+              <value>ofs_responsetemplateid</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="ofs_OpenFieldService.EmailTemplate">
+            <parameters>
+              <value>ofs_responsetemplateid</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="ofs_OpenFieldService.EmailTemplate">
+            <parameters>
+              <value>ofs_responsetemplateid</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Case Queue" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A queue and whether its email becomes cases (D53, BL22.9). The Open Field Service app opens queues with this form." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

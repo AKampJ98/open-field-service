@@ -58,4 +58,48 @@
       </AttributeMap>
     </AttributeMaps>
   </EntityMap>
+  <EntityMap>
+    <EntitySource>ofs_case</EntitySource>
+    <EntityTarget>ofs_caseasset</EntityTarget>
+    <AttributeMaps>
+      <AttributeMap>
+        <AttributeSource>ofs_account</AttributeSource>
+        <AttributeTarget>ofs_account</AttributeTarget>
+      </AttributeMap>
+    </AttributeMaps>
+  </EntityMap>
+  <EntityMap>
+    <EntitySource>ofs_case</EntitySource>
+    <EntityTarget>ofs_workorder</EntityTarget>
+    <AttributeMaps>
+      <AttributeMap>
+        <AttributeSource>ofs_account</AttributeSource>
+        <AttributeTarget>ofs_serviceaccount</AttributeTarget>
+      </AttributeMap>
+      <AttributeMap>
+        <AttributeSource>ofs_agreement</AttributeSource>
+        <AttributeTarget>ofs_agreement</AttributeTarget>
+      </AttributeMap>
+      <AttributeMap>
+        <AttributeSource>ofs_contact</AttributeSource>
+        <AttributeTarget>ofs_reportedbycontact</AttributeTarget>
+      </AttributeMap>
+      <AttributeMap>
+        <AttributeSource>ofs_description</AttributeSource>
+        <AttributeTarget>ofs_workordersummary</AttributeTarget>
+      </AttributeMap>
+      <AttributeMap>
+        <AttributeSource>ofs_functionallocation</AttributeSource>
+        <AttributeTarget>ofs_functionallocation</AttributeTarget>
+      </AttributeMap>
+      <AttributeMap>
+        <AttributeSource>ofs_incidenttype</AttributeSource>
+        <AttributeTarget>ofs_primaryincidenttype</AttributeTarget>
+      </AttributeMap>
+      <AttributeMap>
+        <AttributeSource>ofs_priority</AttributeSource>
+        <AttributeTarget>ofs_priority</AttributeTarget>
+      </AttributeMap>
+    </AttributeMaps>
+  </EntityMap>
 </EntityMaps>

@@ -1,0 +1,5 @@
+/* Open Field Service · the case's Emails tab (BL22.17). */
+.ofs-ce { height: max(420px, calc(100vh - 340px)); }
+.ofs-ce-bar { display: flex; align-items: center; gap: 8px; min-height: 40px; padding-bottom: 8px; }
+.ofs-ce-count { flex: 1; color: #616161; }
+.ofs-em-narrow.ofs-em-reading .ofs-ce-bar { display: none; }

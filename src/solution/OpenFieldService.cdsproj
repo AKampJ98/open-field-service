@@ -57,6 +57,7 @@
     <ProjectReference Include="../controls/Inspection/Inspection.pcfproj" />
     <ProjectReference Include="../controls/InspectionDesigner/InspectionDesigner.pcfproj" />
     <ProjectReference Include="../controls/WorkOrderLines/WorkOrderLines.pcfproj" />
+    <ProjectReference Include="../controls/EmailTemplate/EmailTemplate.pcfproj" />
   </ItemGroup>
 
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- Geocode Missing (BL21.10): choose what to geocode, run it and see the result. Opened as a dialog by
+     the command on the Field Service Settings form (scripts/fieldservicesetting.js). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Geocode Missing</title>
+<style>
+  body { font: 14px/20px "Segoe UI", system-ui, sans-serif; color: #242424; background: #fff; margin: 0; padding: 4px 24px 20px; }
+  p { margin: 0 0 12px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { padding: 0; font-weight: 600; margin-bottom: 4px; }
+  label { display: grid; grid-template-columns: 24px 1fr auto; align-items: start; padding: 6px 0; border-bottom: 1px solid #ededed; cursor: pointer; }
+  input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: #0f6cbd; }
+  .hint { display: block; color: #616161; font-size: 12px; line-height: 16px; }
+  .count { font-variant-numeric: tabular-nums; }
+  #status { min-height: 40px; margin: 12px 0; }
+  .buttons { display: flex; justify-content: flex-end; gap: 8px; }
+  button { font: inherit; font-weight: 600; padding: 5px 16px; border: 1px solid #d1d1d1; border-radius: 4px; background: #fff; color: #242424; cursor: pointer; }
+  button.primary { background: #0f6cbd; border-color: #0f6cbd; color: #fff; }
+  button:disabled { background: #f0f0f0; border-color: #e0e0e0; color: #8a8a8a; cursor: default; }
+  .error { color: #b10e1c; }
+</style>
+</head>
+<body>
+<p>Finds the position of addresses that have none. An address whose position is already known is copied; the others are one call each to Azure Maps.</p>
+<fieldset id="choices"><legend>What to geocode</legend></fieldset>
+<p id="status" role="status" aria-live="polite">Counting…</p>
+<div class="buttons">
+  <button id="run" class="primary" disabled>Geocode</button>
+  <button id="close">Close</button>
+</div>
+<script>
+(function () {
+  "use strict";
+  // Of contacts and users only the resources count, as in the plugin: nobody else's position is used.
+  var KINDS = [
+    { table: "account", set: "accounts", id: "accountid", prefix: "address1_", street: "address1_line1", label: "Accounts", on: true },
+    { table: "ofs_functionallocation", set: "ofs_functionallocations", id: "ofs_functionallocationid", prefix: "ofs_", street: "ofs_address1", label: "Functional locations", on: true },
+    { table: "ofs_workorder", set: "ofs_workorders", id: "ofs_workorderid", prefix: "ofs_", street: "ofs_address1", label: "Work orders", on: true,
+      hint: "Copied from the location, customer or contact when the address is the same." },
+    { table: "ofs_organizationalunit", set: "ofs_organizationalunits", id: "ofs_organizationalunitid", prefix: "ofs_", street: "ofs_address1", label: "Organizational units", on: true },
+    { table: "contact", set: "contacts", id: "contactid", prefix: "address1_", street: "address1_line1", label: "Contacts who are resources", on: true, active: "statecode eq 0 and ofs_bookableresource_contactid/any(r:r/statecode eq 0)" },
+    { table: "systemuser", set: "systemusers", id: "systemuserid", prefix: "address1_", street: "address1_line1", label: "Users who are resources", on: true, active: "isdisabled eq false and ofs_bookableresource_userid/any(r:r/statecode eq 0)" },
+  ];
+  var LIMIT = 5000; // Geocode Missing takes at most this many of each kind at a time
+  var api = window.location.origin + "/api/data/v9.2/";
+  var el = function (id) { return document.getElementById(id); };
+  var status = el("status"), runButton = el("run"), busy = false;
+
+  function send(path, body) {
+    var headers = { Accept: "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" };
+    if (body) headers["Content-Type"] = "application/json; charset=utf-8";
+    return fetch(api + path, { method: body ? "POST" : "GET", headers: headers, credentials: "same-origin", body: body ? JSON.stringify(body) : undefined }).then(function (r) {
+      return r.json().then(function (json) {
+        if (!r.ok) throw new Error((json.error && json.error.message) || "The request failed (" + r.status + ").");
+        return json;
+      });
+    });
+  }
+
+  function say(text, isError) { status.textContent = text; status.className = isError ? "error" : ""; }
+  function chosen() { return KINDS.filter(function (k) { return k.box.checked && k.count > 0; }); }
+
+  function refresh() {
+    KINDS.forEach(function (k) { k.box.disabled = busy || !k.count; });
+    var total = chosen().reduce(function (n, k) { return n + k.count; }, 0);
+    runButton.disabled = busy || !total;
+    return total;
+  }
+
+  function announce() {
+    var total = refresh();
+    say(total ? "At most " + total + (total === 1 ? " call" : " calls") + " to Azure Maps." : "Nothing to geocode in what is ticked.");
+  }
+
+  function count() {
+    return Promise.all(KINDS.map(function (k) {
+      var filter = k.prefix + "latitude eq null and (" + k.street + " ne null or " + k.prefix + "city ne null or " + k.prefix + "postalcode ne null) and " + (k.active || "statecode eq 0");
+      return send(k.set + "?$select=" + k.id + "&$top=" + LIMIT + "&$filter=" + encodeURIComponent(filter)).then(function (r) {
+        k.count = r.value.length;
+        k.cell.textContent = k.count >= LIMIT ? LIMIT + " or more" : k.count + " without";
+      });
+    }));
+  }
+
+  /** Each call works for about 90 seconds and says what remains; Skip passes over those it couldn't place. */
+  function run(tables, totals) {
+    say("Looking up positions… " + totals.found + " found so far. Keep this window open.");
+    return send("ofs_GeocodeMissing", { Skip: totals.notFound + totals.failed, Tables: tables }).then(function (r) {
+      totals.found += r.Found; totals.copied += r.Copied; totals.notFound += r.NotFound; totals.failed += r.Failed;
+      // A call that got nowhere can't move on: stop rather than loop.
+      return r.Remaining > 0 && r.Found + r.NotFound + r.Failed > 0 ? run(tables, totals) : totals;
+    });
+  }
+
+  KINDS.forEach(function (k) {
+    var row = document.createElement("label"), text = document.createElement("span");
+    k.box = document.createElement("input"); k.box.type = "checkbox"; k.box.checked = !!k.on; k.box.disabled = true;
+    k.box.addEventListener("change", announce);
+    text.textContent = k.label;
+    if (k.hint) { var hint = document.createElement("span"); hint.className = "hint"; hint.textContent = k.hint; text.appendChild(hint); }
+    k.cell = document.createElement("span"); k.cell.className = "count"; k.cell.textContent = "…";
+    row.append(k.box, text, k.cell);
+    el("choices").appendChild(row);
+  });
+
+  runButton.addEventListener("click", function () {
+    var tables = chosen().map(function (k) { return k.table; }).join(",");
+    if (!tables || busy) return; // never call without a choice: that means everything
+    busy = true; refresh();
+    var result, failed = false;
+    run(tables, { found: 0, copied: 0, notFound: 0, failed: 0 }).then(function (t) {
+      result = t.found + " found" + (t.copied ? " (" + t.copied + " copied without a call)" : "") + ", " + t.notFound + " not found" + (t.failed ? ", " + t.failed + " failed (try again later)" : "") + ".";
+    }, function (e) { result = e.message; failed = true; }).then(count).catch(function () { /* the result matters more than new counts */ }).then(function () {
+      busy = false; refresh(); say(result, failed);
+    });
+  });
+  el("close").addEventListener("click", function () { window.close(); });
+  count().then(announce, function (e) { say(e.message, true); });
+})();
+</script>
+</body>
+</html>

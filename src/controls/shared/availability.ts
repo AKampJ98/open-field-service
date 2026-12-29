@@ -134,6 +134,11 @@ export function localDate(instant: number, zone: string): DateKey {
   return new Date(instant + offsetMinutes(instant, zone) * 60000).toISOString().slice(0, 10);
 }
 
+/** The local wall-clock time of a moment in a zone as "HH:mm", as a time input wants it: never the user's own format. */
+export function localTime(instant: number, zone: string): string {
+  return new Date(instant + offsetMinutes(instant, zone) * 60000).toISOString().slice(11, 16);
+}
+
 // ---------- BL13.1 · which template applies ----------
 
 export function assignmentFor(assignments: Assignment[], date: DateKey): Assignment | null {

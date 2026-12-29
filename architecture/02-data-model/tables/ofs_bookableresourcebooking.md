@@ -1,6 +1,6 @@
 # Bookable Resource Booking
 
-**Approved · project owner · 23 November 2026. Crew accepted and built with D46 · 4 December 2026.**
+**Approved · project owner · 23 November 2026. Crew accepted and built with D46 · 4 December 2026. Estimated Travel Duration and Distance added (D52) · 28 December 2026.**
 
 ## A. General information
 
@@ -22,10 +22,13 @@ A booking assigns one resource to a time interval against one resource requireme
 | Actual End Time | ofs_actualendtime | Date and time, User Local | Optional | None | — | None. Approved project column (D16). | Preserve in a destination extension column | Entered explicitly. Never stamped. |
 | Outcome Note | ofs_outcomenote | Multiline text, 2,000 | Optional | None | — | None. Approved project column (D21). | Preserve as a note or extension column | Result, follow-up need or cancellation reason for this visit. |
 | Crew | ofs_crew | Lookup | Optional | Set when the booking was made by booking a crew (BL20.3) | ofs_bookableresource | msdyn_crew | Map crew first | Links the members' bookings of one crew booking, so the board shows them as one bar and changes them together (BL20.4). Deleting the crew removes the link. |
+| Planned By | ofs_plannedby | Choice | Yes | Office | — | — (D52); Field Service's Booking Method (msdyn_bookingmethod) is the nearest | Map by label | Who chose the time: Office (the board and forms), Technician (Start or Plan on the phone) or Agreement (BL16.10). The board marks a technician's own visits (BL21.8). |
+| Estimated Travel Duration | ofs_estimatedtravelduration | Whole number, minutes | Optional | None | — | msdyn_estimatedtravelduration | Map | The drive to this visit from Azure Maps, with traffic, plus the Start-up Minutes. Filled by the system when Azure Maps Drive Times is on ([BL21.19](../../03-business-logic/bl21-flexible-planning.md)). Empty: the screens show the estimate, which isn't stored. |
+| Estimated Travel Distance | ofs_estimatedtraveldistance | Decimal, 1 decimal, km | Optional | None | — | None (D52). Field Service's Miles Traveled is entered by hand. | Not migrated | Kilometers by road to this visit, filled with the duration. |
 | Owner | ownerid | Owner | Yes | Calling user or dispatch team | systemuser / team | ownerid | Resolve | Execution rights follow assigned work and the security design. |
 | Status / Status Reason | statecode / statuscode | Standard choices | Yes | Active | — | statecode / statuscode | Map separately | Row administration, independent of booking status. |
 
-Field Service columns not included: bookingtype (required in Field Service, so the destination gets Solid), msdyn_estimatedarrivaltime, msdyn_estimatedtravelduration, msdyn_actualtravelduration, msdyn_basetravelduration, msdyn_milestraveled, msdyn_bookingmethod, msdyn_worklocation, msdyn_totalbreakduration, msdyn_totaldurationinprogress, msdyn_totalbillableduration, msdyn_allowoverlapping, msdyn_crewmembertype (the leader is marked on the crew membership, D46), msdyn_effort, msdyn_totalcost, header. [Base reference](https://learn.microsoft.com/en-us/dynamics365/developer/reference/entities/bookableresourcebooking) · [Field Service extension](https://learn.microsoft.com/en-us/dynamics365/field-service/developer/reference/entities/bookableresourcebooking)
+Field Service columns not included: bookingtype (required in Field Service, so the destination gets Solid), msdyn_estimatedarrivaltime, msdyn_actualtravelduration, msdyn_basetravelduration, msdyn_milestraveled, msdyn_bookingmethod, msdyn_worklocation, msdyn_totalbreakduration, msdyn_totaldurationinprogress, msdyn_totalbillableduration, msdyn_allowoverlapping, msdyn_crewmembertype (the leader is marked on the crew membership, D46), msdyn_effort, msdyn_totalcost, header. [Base reference](https://learn.microsoft.com/en-us/dynamics365/developer/reference/entities/bookableresourcebooking) · [Field Service extension](https://learn.microsoft.com/en-us/dynamics365/field-service/developer/reference/entities/bookableresourcebooking)
 
 **Booking form.** The form embeds the work order's timeline through a form component on the Work Order lookup (D24). A note written there is stored on the work order, so all visits share one history.
 

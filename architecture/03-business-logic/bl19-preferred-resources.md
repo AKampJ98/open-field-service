@@ -2,7 +2,7 @@
 
 **Purpose.** Customers often want the technician who knows their site. The dispatcher sees at once who that is when finding a time for the job.
 
-**Accepted by the project owner on 4 December 2026 (D45). Built the same day.** Only the Preferred kind: no Restricted or Must choose from, no expiry, and no hearts in the requirement list or on booking cards.
+**Accepted by the project owner on 4 December 2026 (D45). Built the same day.** Only the Preferred kind: no Restricted or Must choose from, no expiry, and no hearts in the requirement list or on booking cards. Since D52 (17 December 2026) a row's Preference Type can also be Restricted: the technician is never offered, assigned or shown the job ([BL21.5](bl21-flexible-planning.md)); the rules below are about Preferred rows.
 
 ## Field Service behavior
 
@@ -21,12 +21,12 @@
 ## Edge cases
 
 - **A preferred technician on leave:** with the Duration chip they drop out like anyone without free time. Removing the chip shows them again, with the heart.
-- **Agreements:** a booking setup's Preferred Resource books generated work orders automatically (BL16.10). It is a setting on the agreement, not a preference row, and doesn't give a heart.
+- **Agreements:** a booking setup's Preferred Resource books generated work orders automatically, or assigns them when the setup has no start time (BL16.10). It is a setting on the agreement, not a preference row, and doesn't give a heart.
 - **A resource that is someone's preference** can't be deleted; deactivate it instead. An inactive resource isn't on the board, so it gets no heart.
 
 ## Differences from Field Service
 
-- Only Preferred: no Restricted or Must choose from, and no expiry date or cascade setting (D45).
+- Preferred and, since D52, Restricted: no Must choose from, and no expiry date or cascade setting (D45).
 - Preferences are on the account and the work order, not on the requirement. Field Service can also hold them on a requirement.
 
 ## Open questions

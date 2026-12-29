@@ -61,7 +61,143 @@
             </column>
           </columns>
         </tab>
+        <tab name="tab_geocoding_and_travel" id="{4ba6b9e7-1921-53a1-9816-a4315ec9c499}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Geocoding and Travel" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_geocoding" showlabel="true" showbar="false" locklevel="0" id="{5dd6e444-d1a3-5bd2-b8ab-a0b687b10671}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Geocoding" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{dab42465-3ef2-5a59-9c5e-12f55aa7aba0}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_autogeocodeaddresses" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_autogeocodeaddresses" disabled="false" />
+                      </cell>
+                      <cell id="{7e8df6e7-11ff-537f-a288-2f02fb1020d9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_azuremapskey" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ofs_azuremapskey" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="section_travel" showlabel="true" showbar="false" locklevel="0" id="{7a9fa763-9028-5284-8fe5-7842cb8f3204}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Travel" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{8eb79e9e-8a12-5393-88f2-526f8e9a60fa}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_calculatetravel" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_calculatetravel" disabled="false" />
+                      </cell>
+                      <cell id="{0d068987-57b6-5cfa-b619-dc7a251b6af8}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_azuremapsdrivetimes" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_azuremapsdrivetimes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9150d71a-682f-55ec-b0d4-fe9cba9644e6}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_traveldetourfactor" classid="{C3EFE0C3-0EC6-42be-8349-CBD9079DFD8E}" datafieldname="ofs_traveldetourfactor" disabled="false" />
+                      </cell>
+                      <cell id="{b886a223-691a-5fba-9966-5b21a8446960}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_travelstartupminutes" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_travelstartupminutes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{dae97a07-85ba-5ffb-b096-2798bac19062}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_travelspeednear" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_travelspeednear" disabled="false" />
+                      </cell>
+                      <cell id="{a101ac4d-0d2d-5ac8-9b1c-b87fc6ad82b4}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_travelspeedfar" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_travelspeedfar" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5b898907-1e91-5ba1-a086-ed97cb69cc3f}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_travelallowance" classid="{C6D124CA-7EDA-4a60-AEA9-7FB8D318B68F}" datafieldname="ofs_travelallowance" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_planning" id="{26eacbc7-8c73-587e-bfb0-8191343dba18}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true" verticallayout="true">
+          <labels>
+            <label description="Planning" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="section_planning" showlabel="true" showbar="false" locklevel="0" id="{43152049-bced-50f0-93af-e279b70545e6}" IsUserDefined="0" layout="varwidth" columns="2" labelwidth="115" celllabelalignment="Left" celllabelposition="Left">
+                  <labels>
+                    <label description="Planning" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1f936fb1-7477-57ab-b595-97087ebf141c}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_assignedjobsandpickup" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="ofs_assignedjobsandpickup" disabled="false" />
+                      </cell>
+                      <cell id="{7ba994fc-d1ed-5d2f-a6c4-3e29b2544079}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ofs_startnowstatus" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ofs_startnowstatus" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
       </tabs>
+      <formLibraries>
+        <Library name="ofs_/scripts/fieldservicesetting.js" libraryUniqueId="{285ac3bc-153e-5162-9dfc-8d66aa190f42}" />
+      </formLibraries>
+      <events>
+        <event name="onchange" application="false" active="false" attribute="ofs_assignedjobsandpickup">
+          <Handlers>
+            <Handler functionName="OFS.Settings.onAssignedJobsChange" libraryName="ofs_/scripts/fieldservicesetting.js" handlerUniqueId="{322b1367-1e3b-5140-844b-cc3a0e989e1a}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+        <event name="onchange" application="false" active="false" attribute="ofs_azuremapsdrivetimes">
+          <Handlers>
+            <Handler functionName="OFS.Settings.onDriveTimesChange" libraryName="ofs_/scripts/fieldservicesetting.js" handlerUniqueId="{864ab825-f5b0-5c7c-b1fd-7b4675162100}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
       <DisplayConditions Order="0" FallbackForm="true">
         <Everyone />
       </DisplayConditions>

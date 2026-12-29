@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26112.164" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.164" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26112.00164">
+<ImportExportXml version="9.2.26113.166" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26113.166" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26113.00166">
   <SolutionManifest>
     <UniqueName>OpenFieldService</UniqueName>
     <LocalizedNames>
@@ -8,7 +8,7 @@
     <Descriptions>
       <Description description="Open Field Service: work orders, scheduling, work hours, technician app and invoice basis on Power Apps Premium." languagecode="1033" />
     </Descriptions>
-    <Version>1.0.8.0</Version>
+    <Version>1.0.12.0</Version>
     <Managed>2</Managed>
     <Publisher>
       <UniqueName>OpenFieldService</UniqueName>
@@ -85,6 +85,7 @@
       <RootComponent type="1" schemaName="account" behavior="1" />
       <RootComponent type="1" schemaName="annotation" behavior="1" />
       <RootComponent type="1" schemaName="contact" behavior="1" />
+      <RootComponent type="1" schemaName="email" behavior="1" />
       <RootComponent type="1" schemaName="ofs_agreement" behavior="0" />
       <RootComponent type="1" schemaName="ofs_agreementbookingdate" behavior="0" />
       <RootComponent type="1" schemaName="ofs_agreementbookingincident" behavior="0" />
@@ -104,6 +105,9 @@
       <RootComponent type="1" schemaName="ofs_businessclosure" behavior="0" />
       <RootComponent type="1" schemaName="ofs_businessclosurecalendar" behavior="0" />
       <RootComponent type="1" schemaName="ofs_calendarrule" behavior="0" />
+      <RootComponent type="1" schemaName="ofs_case" behavior="0" />
+      <RootComponent type="1" schemaName="ofs_caseasset" behavior="0" />
+      <RootComponent type="1" schemaName="ofs_casecategory" behavior="0" />
       <RootComponent type="1" schemaName="ofs_characteristic" behavior="0" />
       <RootComponent type="1" schemaName="ofs_customerasset" behavior="0" />
       <RootComponent type="1" schemaName="ofs_fieldservicesetting" behavior="0" />
@@ -119,6 +123,8 @@
       <RootComponent type="1" schemaName="ofs_inspectionresponse" behavior="0" />
       <RootComponent type="1" schemaName="ofs_invoice" behavior="0" />
       <RootComponent type="1" schemaName="ofs_invoicedetail" behavior="0" />
+      <RootComponent type="1" schemaName="ofs_knowledgearticle" behavior="0" />
+      <RootComponent type="1" schemaName="ofs_organizationalunit" behavior="0" />
       <RootComponent type="1" schemaName="ofs_postalcode" behavior="0" />
       <RootComponent type="1" schemaName="ofs_priority" behavior="0" />
       <RootComponent type="1" schemaName="ofs_product" behavior="0" />
@@ -144,9 +150,11 @@
       <RootComponent type="1" schemaName="ofs_workorderservicetask" behavior="0" />
       <RootComponent type="1" schemaName="ofs_workordersubstatus" behavior="0" />
       <RootComponent type="1" schemaName="ofs_workordertype" behavior="0" />
+      <RootComponent type="1" schemaName="queue" behavior="1" />
       <RootComponent type="1" schemaName="systemuser" behavior="1" />
       <RootComponent type="1" schemaName="territory" behavior="1" />
       <RootComponent type="161" id="{e6d76a34-dfec-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="20" id="{6e14ce1f-5efd-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="20" id="{e87d8791-90ec-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="20" id="{ea497c85-90ec-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="20" id="{fbdb7a8b-90ec-f111-84e7-000d3a496ae5}" behavior="0" />
@@ -154,10 +162,16 @@
       <RootComponent type="29" id="{7241cfd8-bfec-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="29" id="{9c7ef348-50b8-4c70-98f1-64653a180eb4}" behavior="0" />
       <RootComponent type="29" id="{aa90b2b1-aded-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="29" id="{bbe18655-5ffd-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="29" id="{f3bafbfe-60fd-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="300" schemaName="ofs_crewplanner_e1bf9" behavior="0" />
       <RootComponent type="300" schemaName="ofs_scheduleboard_c9d37" behavior="0" />
+      <RootComponent type="61" schemaName="ofs_/pages/geocodemissing.html" behavior="0" />
       <RootComponent type="61" schemaName="ofs_/scripts/agreement.js" behavior="0" />
       <RootComponent type="61" schemaName="ofs_/scripts/bookableresource.js" behavior="0" />
+      <RootComponent type="61" schemaName="ofs_/scripts/case.js" behavior="0" />
+      <RootComponent type="61" schemaName="ofs_/scripts/fieldservicesetting.js" behavior="0" />
+      <RootComponent type="61" schemaName="ofs_/scripts/planning.js" behavior="0" />
       <RootComponent type="61" schemaName="ofs_/scripts/servicetask.js" behavior="0" />
       <RootComponent type="61" schemaName="ofs_/scripts/timeentry.js" behavior="0" />
       <RootComponent type="61" schemaName="ofs_/scripts/workorder.js" behavior="0" />
@@ -165,13 +179,21 @@
       <RootComponent type="62" schemaName="ofs_OpenFieldService" behavior="0" />
       <RootComponent type="62" schemaName="ofs_OpenFieldServiceMobile" behavior="0" />
       <RootComponent type="66" schemaName="ofs_OpenFieldService.AgreementRecurrence" behavior="0" />
+      <RootComponent type="66" schemaName="ofs_OpenFieldService.AssetList" behavior="0" />
+      <RootComponent type="66" schemaName="ofs_OpenFieldService.AttachmentViewer" behavior="0" />
+      <RootComponent type="66" schemaName="ofs_OpenFieldService.CaseEmails" behavior="0" />
+      <RootComponent type="66" schemaName="ofs_OpenFieldService.CaseInbox" behavior="0" />
+      <RootComponent type="66" schemaName="ofs_OpenFieldService.Directions" behavior="0" />
+      <RootComponent type="66" schemaName="ofs_OpenFieldService.EmailTemplate" behavior="0" />
       <RootComponent type="66" schemaName="ofs_OpenFieldService.Inspection" behavior="0" />
       <RootComponent type="66" schemaName="ofs_OpenFieldService.InspectionDesigner" behavior="0" />
+      <RootComponent type="66" schemaName="ofs_OpenFieldService.MyWork" behavior="0" />
       <RootComponent type="66" schemaName="ofs_OpenFieldService.ScheduleBoard" behavior="0" />
       <RootComponent type="66" schemaName="ofs_OpenFieldService.TimeOnly" behavior="0" />
       <RootComponent type="66" schemaName="ofs_OpenFieldService.WorkHoursCalendar" behavior="0" />
       <RootComponent type="66" schemaName="ofs_OpenFieldService.WorkHoursEditor" behavior="0" />
       <RootComponent type="66" schemaName="ofs_OpenFieldService.WorkOrderLines" behavior="0" />
+      <RootComponent type="70" id="{02587800-e7f9-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="80" schemaName="ofs_OpenFieldService" behavior="0" />
       <RootComponent type="80" schemaName="ofs_OpenFieldServiceMobile" behavior="0" />
       <RootComponent type="9" schemaName="ofs_agreementsystemstatus" behavior="0" />
@@ -181,7 +203,6 @@
       <RootComponent type="91" id="{d0ebf830-88ec-f111-84e7-000d3a496ae5}" schemaName="OpenFieldService.Plugins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" behavior="0" />
       <RootComponent type="92" id="{059dd671-c1ef-f111-84ea-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{089dd671-c1ef-f111-84ea-000d3a496ae5}" behavior="0" />
-      <RootComponent type="92" id="{0c9dd671-c1ef-f111-84ea-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{0dd76e54-aaed-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{0f9dd671-c1ef-f111-84ea-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{11d76e54-aaed-f111-84e7-000d3a496ae5}" behavior="0" />
@@ -201,32 +222,61 @@
       <RootComponent type="92" id="{21d76e54-aaed-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{24d76e54-aaed-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{24db7dd2-84ed-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{2faa6325-c602-f211-b017-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{2fd3a9b1-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{30c7a981-11ef-f111-84e9-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{321a6b1f-c602-f211-b017-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{34d3a9b1-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{351a6b1f-c602-f211-b017-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{35aa6325-c602-f211-b017-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{38d3a9b1-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{3dd3a9b1-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{3ec7a981-11ef-f111-84e9-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{402be3f3-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{41c7a981-11ef-f111-84e9-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{41d3a9b1-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{432be3f3-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{45c7a981-11ef-f111-84e9-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{45d3a9b1-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{472be3f3-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{48c7a981-11ef-f111-84e9-000d3a496ae5}" behavior="0" />
-      <RootComponent type="92" id="{4ffd7da4-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{4b2be3f3-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{4e2be3f3-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{512be3f3-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{56685499-bb02-f211-b017-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{5917a689-34ef-f111-84e9-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{5d17a689-34ef-f111-84e9-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{60344d0b-12ef-f111-84e9-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{66344d0b-12ef-f111-84e9-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{7a386160-1efb-f111-a2cf-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{7a4d04fa-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{7d4d04fa-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{814d04fa-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{864d04fa-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{894d04fa-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{8c4d04fa-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{8f4d04fa-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{9077cdcd-18f7-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{90d2a9b1-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{924d04fa-e8f9-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{a56b6b19-c602-f211-b017-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{ac951659-5dfd-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{b4384472-5cfa-f111-a2cf-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{b4f2a6b7-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{b5442278-5dfd-f111-a2d0-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{b7384472-5cfa-f111-a2cf-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{b8442278-5dfd-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{b8f2a6b7-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{bbf2a6b7-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{bc442278-5dfd-f111-a2d0-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{bef2a6b7-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{c1c96d9e-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{c2cb6d9e-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
-      <RootComponent type="92" id="{c5cb6d9e-8eec-f111-84e7-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{dee3940c-bf02-f211-b017-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{e0c6a981-11ef-f111-84e9-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{e1e3940c-bf02-f211-b017-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{e69b0c43-c302-f211-b017-000d3a496ae5}" behavior="0" />
+      <RootComponent type="92" id="{ea9b0c43-c302-f211-b017-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{eec6a981-11ef-f111-84e9-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{f7d66e54-aaed-f111-84e7-000d3a496ae5}" behavior="0" />
       <RootComponent type="92" id="{fbd66e54-aaed-f111-84e7-000d3a496ae5}" behavior="0" />
@@ -249,6 +299,13 @@
           <package appName="msdynce_AppCommon" version="9.0.26112.10001">msdynce_AppCommonAnchor (9.0.26112.10001)</package>
         </Required>
         <Dependent type="80" schemaName="ofs_OpenFieldService" displayName="Open Field Service" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="acceptingentityid" displayName="Accepting Entity" parentSchemaName="email" parentDisplayName="Email" solution="msft_ActivitiesInfra_Extensions (9.2.0.81)">
+          <package appName="msdynce_Activities" version="9.0.26113.261124006">msdynce_EnableUCIByDefault (9.0.26113.261124006)</package>
+          <package appName="ActivitiesInfra Package" version="1.0.0.0">msft_ActivitiesInfra_Anchor (1.0.0.0)</package>
+        </Required>
+        <Dependent type="26" schemaName="Emails Not Linked to a Case" displayName="Emails Not Linked to a Case" parentSchemaName="email" parentDisplayName="Email" id="{c6f76ace-5ffd-f111-a2d0-000d3a496ae5}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="description" displayName="Description" parentSchemaName="territory" parentDisplayName="Territory" solution="msdynce_AppCommon (9.0.4.0066)">
@@ -341,32 +398,38 @@
         <Dependent type="80" schemaName="ofs_OpenFieldServiceMobile" displayName="Open Field Service Mobile" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.CardFeedContainer.CardFeedContainer" displayName="MscrmControls.CardFeedContainer.CardFeedContainer" solution="BaseCustomControlsCore (9.0.2611.2006)">
-          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        <Required type="66" schemaName="MscrmControls.CardFeedContainer.CardFeedContainer" displayName="MscrmControls.CardFeedContainer.CardFeedContainer" solution="BaseCustomControlsCore (9.0.2611.3009)">
+          <package appName="Base Custom Controls" version="9.0.2611.3009">BaseCustomControlsCore (9.0.2611.3009)</package>
         </Required>
         <Dependent type="60" displayName="Account" parentDisplayName="Account" id="{8448b78f-8f42-454e-8e2a-f8196b0419af}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.FieldControls.BarCodeScannerControl" displayName="MscrmControls.FieldControls.BarCodeScannerControl" solution="BaseCustomControlsCore (9.0.2611.2006)">
-          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        <Required type="66" schemaName="MscrmControls.FieldControls.BarCodeScannerControl" displayName="MscrmControls.FieldControls.BarCodeScannerControl" solution="BaseCustomControlsCore (9.0.2611.3009)">
+          <package appName="Base Custom Controls" version="9.0.2611.3009">BaseCustomControlsCore (9.0.2611.3009)</package>
         </Required>
         <Dependent type="60" displayName="Customer Asset" parentDisplayName="Customer Asset" id="{58a9cc04-a795-4465-ae78-d17442607392}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.FieldControls.BarCodeScannerControl" displayName="MscrmControls.FieldControls.BarCodeScannerControl" solution="BaseCustomControlsCore (9.0.2611.2006)">
-          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        <Required type="66" schemaName="MscrmControls.FieldControls.BarCodeScannerControl" displayName="MscrmControls.FieldControls.BarCodeScannerControl" solution="BaseCustomControlsCore (9.0.2611.3009)">
+          <package appName="Base Custom Controls" version="9.0.2611.3009">BaseCustomControlsCore (9.0.2611.3009)</package>
         </Required>
         <Dependent type="60" displayName="Product" parentDisplayName="Product" id="{6df2f6c2-e5c7-4447-a0c5-624987d2a36c}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2611.2006)">
-          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        <Required type="66" schemaName="MscrmControls.Grid.ReadOnlyGrid" displayName="MscrmControls.Grid.ReadOnlyGrid" solution="BaseCustomControlsCore (9.0.2611.3009)">
+          <package appName="Base Custom Controls" version="9.0.2611.3009">BaseCustomControlsCore (9.0.2611.3009)</package>
+        </Required>
+        <Dependent type="68" id="{aaa37386-0990-4251-8664-aaa843513b1e}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2611.3009)">
+          <package appName="Base Custom Controls" version="9.0.2611.3009">BaseCustomControlsCore (9.0.2611.3009)</package>
         </Required>
         <Dependent type="60" displayName="Bookable Resource Booking" parentDisplayName="Bookable Resource Booking" id="{0264b540-a65f-4b02-9d28-9b16e83852a9}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2611.2006)">
-          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2611.3009)">
+          <package appName="Base Custom Controls" version="9.0.2611.3009">BaseCustomControlsCore (9.0.2611.3009)</package>
         </Required>
         <Dependent type="60" displayName="Technician" parentDisplayName="Bookable Resource Booking" id="{36a83764-c0ec-f111-84e7-000d3a496ae5}" />
       </MissingDependency>

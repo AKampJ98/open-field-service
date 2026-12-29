@@ -16,6 +16,11 @@ export const OFFLINE_TABLES = [
   "account", "contact", "annotation",
   // Inspections (D42): the checklist, its versions, answers and photos work offline (BL17.6).
   "ofs_inspection", "ofs_inspectiondefinition", "ofs_inspectionresponse", "ofs_inspectionattachment",
+  // Flexible planning (D52): My work plans the technician's jobs offline from their work hours and start location (BL21.6).
+  "ofs_workhourassignment", "ofs_workhourtemplate", "ofs_calendarrule", "ofs_businessclosure", "ofs_requirementstatus",
+  "ofs_fieldservicesetting", "ofs_organizationalunit", "systemuser",
+  // Cases (D53): the case behind a booked work order, and the knowledge articles, read offline (BL22.14).
+  "ofs_case", "ofs_knowledgearticle", "ofs_casecategory",
 ];
 
 for (const t of OFFLINE_TABLES) {

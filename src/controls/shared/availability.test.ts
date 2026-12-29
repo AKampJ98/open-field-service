@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  cycleDay, localBlocks, assignmentFor, localToInstant, resourceTime, freeSlots, totalMinutes, ruleCoversDay,
+  cycleDay, localBlocks, assignmentFor, localTime, localToInstant, resourceTime, freeSlots, totalMinutes, ruleCoversDay,
   type Template, type ResourceData, type Interval,
 } from "./availability.ts";
 
@@ -127,4 +127,10 @@ test("BL13.5 a closure removes time only from templates that use its calendar", 
   assert.equal(totalMinutes(resourceTime(data, { start: day("2026-03-13").start, end: day("2026-04-03").end }).available.filter((i) => i.start < day("2026-03-13").end)), 12 * 60);
   assert.equal(totalMinutes(resourceTime(data, day("2026-04-02")).available), 0); // DK closure on Standard week
   assert.equal(totalMinutes(resourceTime(data, day("2026-04-01")).available), 8 * 60);
+});
+
+test("BL21.6 the start suggested in Book is a 24-hour time, whatever the user's format", () => {
+  assert.equal(localTime(Date.parse("2026-12-28T12:15:00Z"), "Europe/Copenhagen"), "13:15"); // a 12-hour format says 01:15 PM
+  assert.equal(localTime(Date.parse("2026-12-27T23:00:00Z"), "Europe/Copenhagen"), "00:00");
+  assert.equal(localTime(Date.parse("2026-07-01T06:30:00Z"), "Europe/Copenhagen"), "08:30"); // summer time
 });

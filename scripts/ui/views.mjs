@@ -9,10 +9,10 @@ export const VIEW_COLUMNS = {
   ofs_workorderproduct: { cols: ["ofs_name", "ofs_product", "ofs_linestatus", "ofs_quantity", "ofs_unit", "ofs_qtytobill", "ofs_unitamount", "ofs_totalamount"] },
   ofs_workorderservice: { cols: ["ofs_name", "ofs_service", "ofs_linestatus", "ofs_duration", "ofs_durationtobill", "ofs_unitamount", "ofs_totalamount"] },
   ofs_workorderservicetask: { cols: ["ofs_name", "ofs_tasktype", "statuscode", "ofs_estimatedduration", "ofs_actualduration", "ofs_percentcomplete", "ofs_inspectiontaskresult", "ofs_lineorder"] },
-  ofs_resourcerequirement: { cols: ["ofs_name", "ofs_workorder", "ofs_status", "ofs_priority", "ofs_duration", "ofs_fromdate", "ofs_todate", "ofs_territory", "ofs_isprimary"] },
+  ofs_resourcerequirement: { cols: ["ofs_name", "ofs_workorder", "ofs_status", "ofs_priority", "ofs_duration", "ofs_fromdate", "ofs_todate", "ofs_assignedto", "ofs_openforpickup", "ofs_territory", "ofs_isprimary"] },
   ofs_requirementcharacteristic: { cols: ["ofs_name", "ofs_characteristic", "ofs_resourcerequirement", "ofs_workorderincident"] },
   // Start Time second: a booking's name is its work order number, and lookups show the next column under it (finding F3).
-  ofs_bookableresourcebooking: { cols: ["ofs_name", "ofs_starttime", "ofs_resource", "ofs_bookingstatus", "ofs_endtime", "ofs_duration", "ofs_workorder", "ofs_crew"] },
+  ofs_bookableresourcebooking: { cols: ["ofs_name", "ofs_starttime", "ofs_resource", "ofs_bookingstatus", "ofs_endtime", "ofs_duration", "ofs_workorder", "ofs_crew", "ofs_plannedby"] },
   ofs_timeentry: { cols: ["ofs_description", "ofs_type", "ofs_bookableresource", "ofs_start", "ofs_end", "ofs_duration", "ofs_workorder", "ofs_entrystatus"], find: ["ofs_description"] },
   ofs_bookableresource: { cols: ["ofs_name", "ofs_resourcetype", "ofs_userid", "ofs_timezone"] },
   ofs_bookableresourcecategory: { cols: ["ofs_name", "ofs_description"] },
@@ -56,10 +56,12 @@ export const VIEW_COLUMNS = {
   // Territories (D44), preferred resources (D45) and crews (D46)
   ofs_resourceterritory: { cols: ["ofs_name", "ofs_resource", "ofs_territory"] },
   ofs_postalcode: { cols: ["ofs_name", "ofs_country", "ofs_serviceterritory"], find: ["ofs_name"] },
-  ofs_requirementresourcepreference: { cols: ["ofs_name", "ofs_bookableresource", "ofs_account", "ofs_workorder"] },
+  ofs_requirementresourcepreference: { cols: ["ofs_name", "ofs_bookableresource", "ofs_preferencetype", "ofs_account", "ofs_workorder"] },
   ofs_bookableresourcegroup: { cols: ["ofs_name", "ofs_parentresource", "ofs_childresource", "ofs_crewmembertype", "ofs_fromdate", "ofs_todate"] },
   // Warehouses (D50)
   ofs_warehouse: { cols: ["ofs_name", "ofs_description"] },
+  // Organizational units (D52)
+  ofs_organizationalunit: { cols: ["ofs_name", "ofs_city", "ofs_postalcode", "ofs_country"], find: ["ofs_name", "ofs_city"] },
   // Inspections (D42)
   ofs_inspection: { cols: ["ofs_name", "ofs_state", "ofs_version", "ofs_publishedon", "modifiedon"] },
   ofs_inspectiondefinition: { cols: ["ofs_name", "ofs_version", "ofs_isdefault", "ofs_parentinspectionid", "createdon"] },
@@ -67,24 +69,73 @@ export const VIEW_COLUMNS = {
   ofs_inspectionattachment: { cols: ["ofs_name", "ofs_inspectionquestionname", "ofs_inspectionresponseid", "createdon"] },
   ofs_question: { cols: ["ofs_name", "ofs_questiontext", "ofs_questiontype", "ofs_order", "ofs_inspectiondefinition"] },
   ofs_questionresponse: { cols: ["ofs_name", "ofs_response", "ofs_numericvalue", "ofs_row", "ofs_workorder", "ofs_customerasset", "ofs_serviceaccount", "ofs_resource", "ofs_submittedon"] },
+  // Cases (D53)
+  ofs_case: { cols: ["ofs_title", "ofs_ticketnumber", "ofs_account", "ofs_contact", "ofs_priority", "ofs_casecategory", "ofs_caseorigincode", "statuscode", "ownerid", "createdon"], find: ["ofs_title", "ofs_ticketnumber"] },
+  // BL22.6: in the order added, which is the order they become incidents; the work order each became, through its incident.
+  ofs_caseasset: { cols: ["ofs_customerasset", "ofs_incidenttype", "ofs_addtoworkorder", "ofs_description", "wi.ofs_workorder", "wi.ofs_incidentresolved"], order: "createdon",
+    links: `<link-entity name="ofs_workorderincident" from="ofs_workorderincidentid" to="ofs_workorderincident" link-type="outer" alias="wi"><attribute name="ofs_workorder" /><attribute name="ofs_incidentresolved" /></link-entity>` },
+  ofs_casecategory: { cols: ["ofs_name", "ofs_description"] },
+  ofs_knowledgearticle: { cols: ["ofs_title", "ofs_casecategory", "ofs_incidenttype", "modifiedon"], find: ["ofs_title"] },
 };
 
 const active = `<condition attribute="statecode" operator="eq" value="0" />`;
 const P = 583120000;
+/** Work orders still to do: Unscheduled, Scheduled or In Progress, not Completed, Posted or Canceled. */
+const openStatus = `<condition attribute="ofs_systemstatus" operator="in"><value>${P}</value><value>${P + 1}</value><value>${P + 2}</value></condition>`;
+/** D52, BL21.9: not assigned to a technician and not open for pickup. Rows from before D52 have no Open for Pickup value, which counts as No. */
+const unassigned = `<condition attribute="ofs_assignedto" operator="null" /><filter type="or"><condition attribute="ofs_openforpickup" operator="eq" value="0" /><condition attribute="ofs_openforpickup" operator="null" /></filter>`;
 
 // Additional views named by logic specifications. "fetch" is the inner XML of <entity>;
 // "cols" may name related columns as alias.column for link-entities with that alias.
 export const EXTRA_VIEWS = [
+  // BL22 · cases (D53)
+  { table: "ofs_case", name: "My Active Cases", description: "Active cases the current user owns.",
+    fetch: `<filter type="and">${active}<condition attribute="ownerid" operator="eq-userid" /></filter><order attribute="createdon" descending="true" />`,
+    cols: ["ofs_title", "ofs_ticketnumber", "ofs_account", "ofs_priority", "ofs_casecategory", "statuscode", "createdon"] },
+  { table: "ofs_case", name: "Cases in My Queues", description: "Active cases on a queue that the current user or one of their teams owns, and cases a team of theirs owns. Owner shows whether someone has taken the case (BL22.8).",
+    fetch: `<filter type="and">${active}<filter type="or"><condition attribute="ownerid" operator="eq-userteams" /><condition entityname="q" attribute="ownerid" operator="eq-useroruserteams" /></filter></filter><link-entity name="queue" from="queueid" to="ofs_queue" link-type="outer" alias="q" /><order attribute="createdon" />`,
+    cols: ["ofs_title", "ofs_ticketnumber", "ofs_account", "ofs_priority", "ofs_queue", "ownerid", "ofs_caseorigincode", "createdon"] },
+  // BL22.8: a team owns the case. The join asks for a team; a condition on owninguser or owningteam finds the wrong cases,
+  // because Dataverse keeps one owner id for both.
+  { table: "ofs_case", name: "Unassigned Cases", description: "Active cases that a team owns: nobody has taken them yet (BL22.8).",
+    fetch: `<filter type="and">${active}</filter><link-entity name="team" from="teamid" to="owningteam" link-type="any" /><order attribute="createdon" />`,
+    cols: ["ofs_title", "ofs_ticketnumber", "ofs_account", "ofs_priority", "ofs_queue", "ownerid", "ofs_caseorigincode", "createdon"] },
+  // BL22.18: shown by the Case Inbox control. A closed case is in it only while its newest email is unread.
+  { table: "ofs_case", name: "Case Inbox", description: "Cases with email, the newest email first: active cases, and closed cases with an unread email (BL22.18).",
+    fetch: `<filter type="and"><condition attribute="ofs_lastemailreceived" operator="not-null" /><filter type="or">${active}<condition attribute="ofs_unreademail" operator="eq" value="1" /></filter></filter><order attribute="ofs_lastemailreceived" descending="true" />`,
+    cols: ["ofs_title", "ofs_ticketnumber", "ofs_account", "ofs_contact", "ofs_priority", "ofs_queue", "ownerid", "statuscode", "ofs_lastemailreceived", "ofs_unreademail", "statecode"],
+    control: { name: "ofs_OpenFieldService.CaseInbox", dataSet: "cases" } },
+  { table: "ofs_case", name: "Cases Ready to Resolve", description: "Active cases with work orders, none of them still Unscheduled, Scheduled or In Progress (BL22.13).",
+    fetch: `<filter type="and">${active}</filter><link-entity name="ofs_workorder" from="ofs_servicerequest" to="ofs_caseid" link-type="any" /><link-entity name="ofs_workorder" from="ofs_servicerequest" to="ofs_caseid" link-type="not any"><filter type="and">${active}${openStatus}</filter></link-entity><order attribute="createdon" />`,
+    cols: ["ofs_title", "ofs_ticketnumber", "ofs_account", "ofs_priority", "ownerid", "createdon"] },
+  // BL22.10: the safety net. Email to a queue with Create Cases that is on no case 10 minutes after it came in: the flow is off or
+  // failed, or it was an automatic reply. Last 14 days.
+  { table: "email", name: "Emails Not Linked to a Case", description: "Received email to a queue with Create Cases that is regarding nothing after 10 minutes: the flow is off or failed, or it was an automatic reply (BL22.10).",
+    fetch: `<filter type="and"><condition attribute="directioncode" operator="eq" value="0" /><condition attribute="regardingobjectid" operator="null" /><condition attribute="createdon" operator="olderthan-x-minutes" value="10" /><condition attribute="createdon" operator="last-x-days" value="14" /></filter><link-entity name="queue" from="queueid" to="acceptingentityid" link-type="any"><filter type="and"><condition attribute="ofs_createcases" operator="eq" value="1" /></filter></link-entity><order attribute="createdon" descending="true" />`,
+    cols: ["subject", "sender", "acceptingentityid", "createdon"] },
+  { table: "queue", name: "Case Queues", description: "Queues whose email becomes cases, with Create Cases set to Yes (BL22.9).",
+    fetch: `<filter type="and">${active}<condition attribute="ofs_createcases" operator="eq" value="1" /></filter><order attribute="name" />`,
+    cols: ["name", "emailaddress", "ownerid", "ofs_sendautomaticresponse", "ofs_replytoclosedcase"] },
   // BL15.4 · schedule board requirement views
-  { table: "ofs_resourcerequirement", name: "Active Requirements", description: "Requirements still to schedule, most urgent first (BL15.4).",
-    fetch: `<filter type="and">${active}<condition attribute="ofs_status" operator="not-null" /></filter><link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs"><filter><condition attribute="ofs_status" operator="eq" value="${P}" /></filter></link-entity><link-entity name="ofs_priority" from="ofs_priorityid" to="ofs_priority" link-type="outer" alias="pr"><attribute name="ofs_priorityvalue" /><order attribute="ofs_priorityvalue" descending="true" /></link-entity><order attribute="ofs_fromdate" />`,
+  { table: "ofs_resourcerequirement", name: "Active Requirements", description: "Requirements still to schedule, most urgent first (BL15.4). Jobs assigned to a technician or open for pickup are left out (BL21.9).",
+    fetch: `<filter type="and">${active}<condition attribute="ofs_status" operator="not-null" />${unassigned}</filter><link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs"><filter><condition attribute="ofs_status" operator="eq" value="${P}" /></filter></link-entity><link-entity name="ofs_priority" from="ofs_priorityid" to="ofs_priority" link-type="outer" alias="pr"><attribute name="ofs_priorityvalue" /><order attribute="ofs_priorityvalue" descending="true" /></link-entity><order attribute="ofs_fromdate" />`,
     cols: ["ofs_name", "ofs_workorder", "ofs_priority", "ofs_duration", "ofs_fromdate", "ofs_todate", "ofs_status"] },
-  { table: "ofs_resourcerequirement", name: "Unscheduled Work Orders", description: "Active requirements of work orders that are Unscheduled (BL15.4).",
-    fetch: `<filter type="and">${active}</filter><link-entity name="ofs_workorder" from="ofs_workorderid" to="ofs_workorder" alias="wo"><filter><condition attribute="ofs_systemstatus" operator="eq" value="${P}" /></filter></link-entity><link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs"><filter><condition attribute="ofs_status" operator="eq" value="${P}" /></filter></link-entity><order attribute="ofs_fromdate" />`,
+  { table: "ofs_resourcerequirement", name: "Unscheduled Work Orders", description: "Active requirements of work orders that are Unscheduled (BL15.4), not assigned to a technician or open for pickup (BL21.9).",
+    fetch: `<filter type="and">${active}${unassigned}</filter><link-entity name="ofs_workorder" from="ofs_workorderid" to="ofs_workorder" alias="wo"><filter><condition attribute="ofs_systemstatus" operator="eq" value="${P}" /></filter></link-entity><link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs"><filter><condition attribute="ofs_status" operator="eq" value="${P}" /></filter></link-entity><order attribute="ofs_fromdate" />`,
     cols: ["ofs_name", "ofs_workorder", "ofs_priority", "ofs_duration", "ofs_fromdate", "ofs_todate"] },
   { table: "ofs_resourcerequirement", name: "Overdue Requirements", description: "Active requirements whose To Date has passed (BL15.4).",
     fetch: `<filter type="and">${active}<condition attribute="ofs_todate" operator="olderthan-x-days" value="1" /></filter><link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs"><filter><condition attribute="ofs_status" operator="eq" value="${P}" /></filter></link-entity><order attribute="ofs_todate" />`,
     cols: ["ofs_name", "ofs_workorder", "ofs_priority", "ofs_duration", "ofs_todate"] },
+  // BL21.3, BL21.4 · flexible planning (D52): the board's requirement tabs and the office's lists
+  { table: "ofs_resourcerequirement", name: "Requirements To Plan", description: "Active requirements with no one assigned, not open for pickup and no live booking (BL21.9). Rows from before D52 have no Open for Pickup value, which counts as No.",
+    fetch: `<filter type="and">${active}${unassigned}</filter><link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs"><filter><condition attribute="ofs_status" operator="eq" value="${P}" /></filter></link-entity><link-entity name="ofs_bookableresourcebooking" from="ofs_resourcerequirement" to="ofs_resourcerequirementid" link-type="not any" alias="live"><filter>${active}</filter><link-entity name="ofs_bookingstatus" from="ofs_bookingstatusid" to="ofs_bookingstatus" alias="lbs"><filter><condition attribute="ofs_status" operator="ne" value="${P + 2}" /></filter></link-entity></link-entity><order attribute="ofs_todate" />`,
+    cols: ["ofs_name", "ofs_workorder", "ofs_priority", "ofs_duration", "ofs_fromdate", "ofs_todate", "ofs_territory"] },
+  { table: "ofs_resourcerequirement", name: "Open for Pickup", description: "Active requirements open for pickup by any technician who may do them (BL21.4).",
+    fetch: `<filter type="and">${active}<condition attribute="ofs_openforpickup" operator="eq" value="1" /></filter><link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs"><filter><condition attribute="ofs_status" operator="eq" value="${P}" /></filter></link-entity><order attribute="ofs_todate" />`,
+    cols: ["ofs_name", "ofs_workorder", "ofs_priority", "ofs_duration", "ofs_fromdate", "ofs_todate", "ofs_territory"] },
+  { table: "ofs_resourcerequirement", name: "Assigned Jobs", description: "Active requirements assigned to a technician with nothing booked yet: the technician picks the time (BL21.2, BL21.3).",
+    fetch: `<filter type="and">${active}<condition attribute="ofs_assignedto" operator="not-null" /></filter><link-entity name="ofs_requirementstatus" from="ofs_requirementstatusid" to="ofs_status" alias="rs"><filter><condition attribute="ofs_status" operator="eq" value="${P}" /></filter></link-entity><link-entity name="ofs_bookableresourcebooking" from="ofs_resourcerequirement" to="ofs_resourcerequirementid" link-type="not any" alias="live"><filter>${active}</filter><link-entity name="ofs_bookingstatus" from="ofs_bookingstatusid" to="ofs_bookingstatus" alias="lbs"><filter><condition attribute="ofs_status" operator="ne" value="${P + 2}" /></filter></link-entity></link-entity><link-entity name="ofs_workorder" from="ofs_workorderid" to="ofs_workorder" link-type="outer" alias="wo"><attribute name="ofs_serviceaccount" /><attribute name="ofs_city" /></link-entity><order attribute="ofs_assignedto" /><order attribute="ofs_todate" />`,
+    cols: ["ofs_workorder", "wo.ofs_serviceaccount", "wo.ofs_city", "ofs_assignedto", "ofs_assignedon", "ofs_duration", "ofs_fromdate", "ofs_todate"] },
   // BL15.3 · booking card fields
   { table: "ofs_bookableresourcebooking", name: "Schedule board card", description: "The columns shown on a booking card on the schedule board, in order (BL15.3).",
     fetch: `<filter type="and">${active}</filter><link-entity name="ofs_workorder" from="ofs_workorderid" to="ofs_workorder" link-type="outer" alias="wo"><attribute name="ofs_serviceaccount" /><attribute name="ofs_city" /><attribute name="ofs_primaryincidenttype" /></link-entity>`,
@@ -93,11 +144,19 @@ export const EXTRA_VIEWS = [
   { table: "ofs_bookableresourcebooking", name: "My Bookings", description: "Active bookings of the current user's resource (BL11.2).",
     fetch: `<filter type="and">${active}</filter><link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" alias="res"><filter><condition attribute="ofs_userid" operator="eq-userid" /></filter></link-entity><order attribute="ofs_starttime" />`,
     cols: ["ofs_name", "ofs_starttime", "ofs_endtime", "ofs_bookingstatus", "ofs_workorder"] },
-  { table: "ofs_workorder", name: "My Booked Work Orders", description: "Work orders the current user is booked on (BL11.2).",
-    fetch: `<filter type="and">${active}</filter><link-entity name="ofs_bookableresourcebooking" from="ofs_workorder" to="ofs_workorderid" alias="bk" link-type="any"><filter>${active}</filter><link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" alias="bres"><filter><condition attribute="ofs_userid" operator="eq-userid" /></filter></link-entity></link-entity><order attribute="ofs_name" descending="true" />`,
+  { table: "ofs_workorder", name: "My Booked Work Orders", description: "Work orders the current user is booked on that are not completed, posted or canceled (BL11.2).",
+    fetch: `<filter type="and">${active}${openStatus}</filter><link-entity name="ofs_bookableresourcebooking" from="ofs_workorder" to="ofs_workorderid" alias="bk" link-type="any"><filter>${active}</filter><link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" alias="bres"><filter><condition attribute="ofs_userid" operator="eq-userid" /></filter></link-entity></link-entity><order attribute="ofs_name" descending="true" />`,
     cols: ["ofs_name", "ofs_serviceaccount", "ofs_primaryincidenttype", "ofs_systemstatus", "ofs_city"] },
-  { table: "ofs_workorder", name: "Unscheduled Work Orders", description: "Active work orders with System Status Unscheduled.",
-    fetch: `<filter type="and">${active}<condition attribute="ofs_systemstatus" operator="eq" value="${P}" /></filter><order attribute="createdon" descending="true" />`,
+  // D52, BL21.6: the work orders whose job is assigned to the current user's resource and not booked yet, in the technician app.
+  { table: "ofs_workorder", name: "My Assigned Work Orders", description: "Work orders with an active job assigned to the current user's resource and nothing booked yet (BL21.3). Booked, they are in My Booked Work Orders.",
+    fetch: `<filter type="and">${active}<condition attribute="ofs_systemstatus" operator="eq" value="${P}" /></filter><link-entity name="ofs_resourcerequirement" from="ofs_workorder" to="ofs_workorderid" alias="job" link-type="any"><filter>${active}</filter><link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_assignedto" alias="jres"><filter><condition attribute="ofs_userid" operator="eq-userid" /></filter></link-entity></link-entity><order attribute="ofs_name" descending="true" />`,
+    cols: ["ofs_name", "ofs_serviceaccount", "ofs_primaryincidenttype", "ofs_systemstatus", "ofs_city"] },
+  // BL11.2: the work orders the user was booked on that are done, newest first; the two lists above leave them out.
+  { table: "ofs_workorder", name: "My Completed Work Orders", description: "Work orders the current user is booked on that are completed or posted (BL11.2).",
+    fetch: `<filter type="and">${active}<condition attribute="ofs_systemstatus" operator="in"><value>${P + 3}</value><value>${P + 4}</value></condition></filter><link-entity name="ofs_bookableresourcebooking" from="ofs_workorder" to="ofs_workorderid" alias="bk" link-type="any"><filter>${active}</filter><link-entity name="ofs_bookableresource" from="ofs_bookableresourceid" to="ofs_resource" alias="bres"><filter><condition attribute="ofs_userid" operator="eq-userid" /></filter></link-entity></link-entity><order attribute="modifiedon" descending="true" />`,
+    cols: ["ofs_name", "ofs_serviceaccount", "ofs_primaryincidenttype", "ofs_systemstatus", "ofs_city"] },
+  { table: "ofs_workorder", name: "Unscheduled Work Orders", description: "Active work orders with System Status Unscheduled, except those whose job is assigned to a technician or open for pickup (BL21.9).",
+    fetch: `<filter type="and">${active}<condition attribute="ofs_systemstatus" operator="eq" value="${P}" /></filter><link-entity name="ofs_resourcerequirement" from="ofs_workorder" to="ofs_workorderid" link-type="not any" alias="taken"><filter type="and">${active}<filter type="or"><condition attribute="ofs_assignedto" operator="not-null" /><condition attribute="ofs_openforpickup" operator="eq" value="1" /></filter></filter></link-entity><order attribute="createdon" descending="true" />`,
     cols: ["ofs_name", "ofs_serviceaccount", "ofs_workordertype", "ofs_primaryincidenttype", "ofs_priority", "createdon"] },
   { table: "ofs_workorder", name: "Open Work Orders", description: "Active work orders that are not completed, posted or canceled.",
     fetch: `<filter type="and">${active}<condition attribute="ofs_systemstatus" operator="in"><value>${P}</value><value>${P + 1}</value><value>${P + 2}</value></condition></filter><order attribute="createdon" descending="true" />`,

@@ -5,6 +5,8 @@
 // incident type's Default Work Order Type, as in Field Service.
 // BL02.1–BL02.3: the service address follows the functional location, then the service
 // account, then the reported-by contact, copied as one unit.
+// BL22.4: a new work order opened from a case arrives with those lookups filled by the mapping, so it
+// fills its type and address on opening, as if they had been chosen on the form.
 // Uses Xrm.WebApi, so it also works offline in the technician app.
 /* global Xrm */
 var OFS = window.OFS || {};
@@ -85,7 +87,12 @@ OFS.WorkOrder = (function () {
   return {
     onLoad: function (executionContext) {
       var formContext = executionContext.getFormContext();
-      if (formContext.ui.getFormType() === 1) applyTypeRequirements(formContext);
+      if (formContext.ui.getFormType() !== 1) return;
+      applyTypeRequirements(formContext);
+      if (lookupId(formContext, "ofs_servicerequest")) {
+        fillDefaultType(formContext);
+        fillAddress(formContext);
+      }
     },
     onWorkOrderTypeChange: function (executionContext) {
       applyTypeRequirements(executionContext.getFormContext());

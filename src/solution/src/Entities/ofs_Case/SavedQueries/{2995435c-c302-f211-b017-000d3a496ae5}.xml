@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{2995435c-c302-f211-b017-000d3a496ae5}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_title" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_caseid">
+          <cell name="ofs_title" width="125" />
+          <cell name="ofs_ticketnumber" width="125" />
+          <cell name="ofs_account" width="125" />
+          <cell name="ofs_priority" width="125" />
+          <cell name="ofs_queue" width="125" />
+          <cell name="ownerid" width="125" />
+          <cell name="ofs_caseorigincode" width="125" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_case">
+          <attribute name="ofs_caseid" />
+          <attribute name="ofs_title" />
+          <attribute name="ofs_ticketnumber" />
+          <attribute name="ofs_account" />
+          <attribute name="ofs_priority" />
+          <attribute name="ofs_queue" />
+          <attribute name="ownerid" />
+          <attribute name="ofs_caseorigincode" />
+          <attribute name="createdon" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <link-entity name="team" from="teamid" to="owningteam" link-type="any" />
+          <order attribute="createdon" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.8.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Unassigned Cases" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Active cases that a team owns: nobody has taken them yet (BL22.8)." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="OpenFieldService" constructor="WorkOrderLines" version="1.0.6" display-name-key="Work Order Lines" description-key="Service tasks, products or services of a work order as a list for the technician: tick a task done or a line used, change a quantity, edit one chosen column, add several at once or scan a product, and open any row in a dialog (D49). Works offline." control-type="standard">
+  <control namespace="OpenFieldService" constructor="WorkOrderLines" version="1.0.9" display-name-key="Work Order Lines" description-key="Service tasks, products and services of a work order as lists for the technician: tick a task done or a line used, change a quantity, edit one chosen column, add several at once or scan a product, and open any row in a dialog (D49). With All, a work order with several incidents shows them under their asset (D55). Works offline." control-type="standard">
     <external-service-usage enabled="false" />
     <data-set name="lines" display-name-key="Lines" />
-    <property name="kind" display-name-key="Lines" description-key="Which lines the subgrid holds." of-type="Enum" usage="input" required="true" default-value="tasks">
+    <property name="kind" display-name-key="Lines" description-key="Which lines the list shows. All shows the three lists, and by asset when the work order has several incidents; use it on a subgrid of service tasks." of-type="Enum" usage="input" required="true" default-value="tasks">
       <value name="tasks" display-name-key="Service tasks">tasks</value>
       <value name="products" display-name-key="Products">products</value>
       <value name="services" display-name-key="Services">services</value>
+      <value name="all" display-name-key="All">all</value>
     </property>
-    <property name="editColumn" display-name-key="Editable column" description-key="Logical name of a column to show and edit on every row, for example ofs_description. Text, number, choice and yes or no columns. Leave empty for none." of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="editColumn" display-name-key="Editable column" description-key="Logical name of a column to show and edit on every row, for example ofs_description. Text, number, choice and yes or no columns. Leave empty for none. With All, the column of the service tasks." of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="productColumn" display-name-key="Editable column of products" description-key="With All, the same for the products. Leave empty for none." of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="serviceColumn" display-name-key="Editable column of services" description-key="With All, the same for the services. Leave empty for none." of-type="SingleLine.Text" usage="input" required="false" />
     <resources>
       <code path="index.ts" order="1" />
       <css path="css/WorkOrderLines.css" order="1" />

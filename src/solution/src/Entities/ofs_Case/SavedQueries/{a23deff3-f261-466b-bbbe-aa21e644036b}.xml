@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{a23deff3-f261-466b-bbbe-aa21e644036b}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ofs_title" select="1" icon="1" preview="1">
+        <row name="result" id="ofs_caseid">
+          <cell name="ofs_title" width="125" />
+          <cell name="ofs_ticketnumber" width="125" />
+          <cell name="ofs_account" width="125" />
+          <cell name="ofs_contact" width="125" />
+          <cell name="ofs_priority" width="125" />
+          <cell name="ofs_casecategory" width="125" />
+          <cell name="ofs_caseorigincode" width="125" />
+          <cell name="statuscode" width="125" />
+          <cell name="ownerid" width="125" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>1</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ofs_case">
+          <attribute name="ofs_caseid" />
+          <attribute name="ofs_title" />
+          <attribute name="ofs_ticketnumber" />
+          <attribute name="ofs_account" />
+          <attribute name="ofs_contact" />
+          <attribute name="ofs_priority" />
+          <attribute name="ofs_casecategory" />
+          <attribute name="ofs_caseorigincode" />
+          <attribute name="statuscode" />
+          <attribute name="ownerid" />
+          <attribute name="createdon" />
+          <order attribute="ofs_title" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.8.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Case Advanced Find View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
